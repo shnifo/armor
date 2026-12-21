@@ -1,5 +1,5 @@
 /// ARMOR & WEAPONS ///
-export const armorTable = [ /* crit = choose weapon type and gain random augmented effect. Augments add +50c value. +1 to all armor while pristine.
+export const armorTable = [ /* crit = Gain random augmented effect. Augments add +50c value. +1 to all armor while pristine.
 1. Light: Replenish one Influence on initiative and after being crit
 2. Earth: Gain 1 shield after initiative and after being crit
 3. Fire: Take an extra action on your first turn after initiative and immediately after being crit
@@ -38,11 +38,11 @@ export /* crit = choose weapon type and gain random augmented effect. Augments a
         [14, "Big Iron", "9 P", "small", "mid", "AGI", "70c"],
         [99, "Deadeye", "10 P", "small", "mid", "AGI", "80c"]],
         E2: [[6, "Taser", "6 N", "cell", "mid", "INT", "40c"],
-        [8, "Zap Pistol", "7 N", "cell", "mid", "INT", "50c"],
-        [10, "Static Pistol", "8 N", "cell", "mid", "INT", "60c"],
+        [8, "Static Pistol", "7 N", "cell", "mid", "INT", "50c"],
+        [10, "Shock Pistol", "8 N", "cell", "mid", "INT", "60c"],
         [12, "Arc Pistol", "9 N", "cell", "mid", "INT", "70c"],
         [14, "Gauss Pistol", "10 N", "cell", "mid", "INT", "80c"],
-        [99, "Zeus", "11 N", "cell", "mid", "INT", "90c"]],
+        [99, "Zeus Mk II", "11 N", "cell", "mid", "INT", "90c"]],
         E3: [[6, "Musket", "7 P", "large", "long", "AGI", "50c"],
         [8, "Carbine", "8 P", "large", "long", "AGI", "70c"],
         [10, "Hunting Rifle", "9 P", "large", "long", "AGI", "90c"],
@@ -106,11 +106,11 @@ export /* crit = choose weapon type and gain random augmented effect. Augments a
     };
 
 export const recipeTable = [ //gain a random magazoine on crit scavenge, unlocking the next recipe from that book in order. 
-    { book: "Gunsmith Magazine", recipe: "1 Gun Scrap + gun = auto mod: -1 dmg, 2x hits, +1 ammo" },
+    { book: "Gunsmith Magazine", recipe: "1 Gun Scrap + gun = auto mod: -1 dmg, 2x hits, +1 ammo cost" },
     { book: "Gunsmith Magazine", recipe: "1 Gun Scrap + gun = scope mod: Use action to aim down scope. next attack gains +1 dmg and is an aimed shot" },
     { book: "Gunsmith Magazine", recipe: "1 Armor Scrap + melee/fist = hydraulic mod: +1 dmg, 1 turn cooldown" },
     { book: "Gunsmith Magazine", recipe: "1 Tech Scrap + weapon = Underclock mod: -1 dmg, get an aimed shot on a 5." },
-    { book: "Gunsmith Magazine", recipe: "1 Tech Scrap + weapon = Overclock mod: +1 dmg, cannot get aimed shots. " },
+    { book: "Gunsmith Magazine", recipe: "1 Tech Scrap + weapon = Overclock mod: +1 dmg, cannot get aimed shots except from crits. " },
     { book: "Gunsmith Magazine", recipe: "1 Armor Scrap + gun + melee/fist = gunblade mod: -1 dmg to both, combine weapons, can attack with both weapons in same action" },
     { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 Armor Scrap = 1 molatov: 9 X Splash+burn, mid, STR, 25c" },
     { book: "Apocalypse Cookbook", recipe: "1 fuel + 3 water/rations = 3 cleaner water/rations (irradiated > dirty > clean)" },
@@ -118,12 +118,12 @@ export const recipeTable = [ //gain a random magazoine on crit scavenge, unlocki
     { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 mutant flesh = 1 ambrosia" },
     { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 human flesh = 1 adrenaline" },
     { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 serum  = 1 panacea: -1 to all statuses, addictive, 30c" },
-    { book: "Tinker's Digest", recipe: "Autojacker + 1 of each scrap = Harness: adds 3 item slots, does not take up inventory slot, 50c" },
-    { book: "Tinker's Digest", recipe: "Hackerator + 1 of each scrap = Scouter: before initiative, learn weapon+armor of 1 enemy, or search any tile to short range, bulky, 50c"},
-    { book: "Tinker's Digest", recipe: "Hammerator + 1 of each scrap = Helmet: +1 all armor, bulky, 50c" },
-    { book: "Tinker's Digest", recipe: "Generator + 1 of each scrap = Stabilizer: +10 max HP, bulky, 50c" },
-    { book: "Tinker's Digest", recipe: "Breatherator + 1 of each scrap = Regulator: heal 10% HP when sleeping, bulky, 50c" },
-    { book: "Tinker's Digest", recipe: "Illuminator + 1 of each scrap = Targeter: +1 dmg with weapons, bulky, 50c" }
+    { book: "Tinker's Digest", recipe: "Pristine Autojacker + 1 of each scrap = Harness: adds 3 item slots, does not take up inventory slot, 50c" },
+    { book: "Tinker's Digest", recipe: "Pristine Hackerator + 1 of each scrap = Scouter: before initiative, learn weapon+armor of 1 enemy, or search any tile to short range, bulky, 50c"},
+    { book: "Tinker's Digest", recipe: "Pristine Hammerator + 1 of each scrap = Helmet: +1 all armor, bulky, 50c" },
+    { book: "Tinker's Digest", recipe: "Pristine Generator + 1 of each scrap = Stabilizer: +10 max HP, bulky, 50c" },
+    { book: "Tinker's Digest", recipe: "Pristine Breatherator + 1 of each scrap = Regulator: heal 10% HP when sleeping, bulky, 50c" },
+    { book: "Tinker's Digest", recipe: "Pristine Illuminator + 1 of each scrap = Targeter: +1 dmg with weapons, bulky, 50c" }
 ];
 
 
@@ -149,7 +149,7 @@ export const grenadeTable = [
 export const perkData = {
     STRENGTH: [
         { name: "Big Back", desc: "Gain +1 heavy limit and you cannot be shoved or grappled." },
-        { name: "Berserker", desc: "Gain an extra action by skipping your next turn or after slaying an enemy." },
+        { name: "Action Surge", desc: "Skip your next turn or slay an enemy to take a second action on you turn." },
         { name: "Blacksmith", desc: "Repairing costs 1 fewer scrap." },
         { name: "Healing Factor", desc: "Remove 1 Injury when you sleep while at full HP." },
         { name: "Zero Waste", desc: "Harvesting a slain creature has a 50% chance to yield an additional scrap/flesh." },
@@ -157,7 +157,7 @@ export const perkData = {
         { name: "Boomer", desc: "Explosive splash damage splashes to short range with -2 damage." },
         { name: "Hidden Gem", desc: "When you scavenge you also find a heavy junk item with a 1d6x10c value." },
         { name: "Chiropractor", desc: "When you cripple an enemy limb, you can cripple another different limb." },
-        { name: "Iron Man", desc: "Your limbs cannot be crippled." },
+        { name: "Built Different", desc: "Your limbs cannot be crippled." },
         { name: "Saboteur", desc: "Your attacks always detonate explosive tiles and you automatially disarm traps you trigger." },
         { name: "Heavy Metal", desc: "Gain +1 energy armor for each heavy weapon you have." }
     ],
@@ -198,11 +198,11 @@ export const perkData = {
         { name: "Trash to Treasure", desc: "You can use broken items, applying the reversed bonus of their pristine versions." },
         { name: "Discerning Eye", desc: "You can reroll the type of scavenging complication you get once." },
         { name: "Gifted", desc: "You can replace two rolled 1s with a 6." }, 
-        { name: "Green Thumb", desc: "Plants gain +2 yield but are destroyed if removed from your inventory." },
+        { name: "Green Thumb", desc: "You can convert inventory slots into plant-only slots that give the plant +2 yield." },
         { name: "Cyberpunk", desc: "Using technology when scavenging gives an additional +1 dice to the roll." },
         { name: "Mastermind", desc: "All Influence effects can be used in place of one another." },
         { name: "Rare Hunter", desc: "Gain +1 reroll for scavenged loot or +3 rerolls if it was a critical success." },
-        { name: "Chip and Shatter", desc: "Aimed shots with guns can cripple armor, reducing the associated armor value by 1." },
+        { name: "Box of Scraps", desc: "You can repair items without a workbench." },
         { name: "Alchemist", desc: "When you repair an artifact or mutate a weapon, generate 2 dirty water." },
         { name: "Magnetic Field", desc: "Gain +1 radiation armor for every 2 Tech items you have." }
     ],
@@ -279,7 +279,7 @@ export const RuinsTable = { // abundant = +1 to roll, +1 reroll, and no multi-sc
 };
 
 // === Monster Data ===
-export const monsterData = { //flies = ignores rubble and has cover vs melee attacks. elite = 2x HP and +1 dmg. madness = CHA save or -5 HP, excess becomes Fatigue. Boss: 3x HP, +2 dmg and gain boss action
+export const monsterData = { //flies = ignores rubble and has cover vs melee attacks. elite = 2x HP and +1 dmg. madness = start/enter requires CHA save or -5 HP, excess becomes Fatigue. Boss: 3x HP, +2 dmg and gain boss action
     E1: { //boss action: alternate: mid range firebomb X trap damage + burns, mid range bear trap that applies on target immediately
         label: "Cannibals", notes: "special: hidden bear traps. Shove on 6. Loot: weapons, armor, human flesh", subs: [ 
             { name: "Raider", hp: 14, def: 8, notes: "scaled armor, scaled melee, 11 P trap + 2x cripple legs" }, // 1-6
@@ -311,23 +311,23 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     E4: { //boss action: Spawn burrow in melee and immediately enter and exit elsewhere. cooldown 1. 
-        label: "Burrowers", notes: "special: burrow, Loot: animal flesh", subs: [//burrowers can enter or exit a burrow once per turn as a free action, all burrows are connected.
+        label: "Burrowers", notes: "special: burrow, Loot: animal flesh", subs: [//burrowers can enter or exit a burrow once per turn as a free action, all burrows are connected, cannot attack burrowed creatures. Burrows can be stomped out as an action or destroyed with explosive damage. 
             { name: "Silverfish", hp: 10, def: 12, notes: "5 P+R, melee, flies (cover vs melee)" },//Giant silverfish that fly
             { name: "Wolpertinger", hp: 12, def: 17, notes: "6 P+psn, melee, grapples on 6" }, //rodents of unusual size
             { name: "Ninetails", hp: 14, def: 22, notes: "3x7 N, melee, +1 spd" }, //foxes with electrified tails
             { name: "Cerberus", hp: 16, def: 27, notes: "9 X splash + burn, short" }, //multiheaded burrowint mammals that spit fireballs
-            { name: "Widow", hp: 18, def: 32, notes: "11 P+psn, melee, +1 spd, grapples on 6" }, //giant spider 
-            { name: "Hydra", hp: 20, def: 37, notes: "3x11 P melee + poison," } //Giant snake with many heads
+            { name: "Widow", hp: 18, def: 32, notes: "11 P+psn, melee, +1 spd, grapples on 6" }, //giant spider body with human female upper body in place of the head. 
+            { name: "Hydra", hp: 20, def: 37, notes: "3x11 P melee + poison," } //A bunch of snakes fused together
         ]
     },
-    E5: { //boss action: fires 10+tier X XLong artillery weapon. only loses 25% on full cripple. 
+    E5: { //boss action: fires 10+tier X Long artillery weapon. only loses 25% on full cripple. 
         label: "Robots", notes: "special: explosive tile, loses 25% hp when crippled. Loot: Armor Scraps", subs: [
             { name: "Police Bot", hp: 12, def: 16, notes: "7 N short" },
             { name: "Watchdog", hp: 16, def: 21, notes: "8 P melee + bleed, +1 spd" },//robotic home security dog
             { name: "Medical Bot", hp: 20, def: 26, notes: "9 N + shock, short" }, //robot with 4 arms attached with several medical tools and coolant tanks, used in hospitals.
             { name: "Patriot", hp: 24, def: 31, notes: "2x9 X splash, long" }, //a mobile autonomous missile battery used for defense
             { name: "War Bot", hp: 28, def: 36, notes: "11 P+N mid" }, // armored robot with weaponized arms, each outfitted with rifles and lasers
-            { name: "Annihilator", hp: 32, def: 41, notes: "13 N+R, long, recharge 1" } //robot with a giant radar dish on its torso that emits high energy beams
+            { name: "Annihilator", hp: 32, def: 41, notes: "13 N+R, long, recharge 1" } //robot with a contained mini quasar in its torso that emits high energy beams
         ]
     },
     E6: { //boss action: designate row or column to fire piercing lasers next round for mines damage. 
