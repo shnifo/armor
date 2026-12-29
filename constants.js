@@ -158,7 +158,7 @@ export const perkData = {
         { name: "Hidden Gem", desc: "When you scavenge you also find a heavy junk item valued at 1d6x10c." },
         { name: "Chiropractor", desc: "When you cripple an enemy limb, you can cripple another different limb." },
         { name: "Built Different", desc: "Your limbs cannot be crippled." },
-        { name: "Saboteur", desc: "Your attacks always detonate explosive tiles and you automatially disarm traps you trigger." },
+        { name: "Saboteur", desc: "Your attacks always detonate volatile tiles with +1 stack. Traps you trigger are disarmed instead." },
         { name: "Heavy Metal", desc: "Gain +1 energy armor for each heavy weapon you have." }
     ],
 
