@@ -77,37 +77,40 @@
   }
   #statblocks {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 8px;
-    margin: 0 0 14px;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 4px;
+    margin: 0 0 10px;
+    font-size: 12px;
     text-align: left;
   }
+  .armor-key { grid-column: 1 / -1; text-align: center; }
+  .armor-key span { margin: 0 5px; }
   .statblock {
     background: #2a2a2a;
-    border: 1px solid #555;
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 0.85em;
+    border-radius: 6px;
+    padding: 4px 6px;
   }
-  .statblock h4 { margin: 0 0 6px; }
-  .statblock h5 { margin: 8px 0 4px; color: #9fd3ff; }
-  .fields {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px 8px;
-  }
-  .fields label { display: flex; flex-direction: column; color: #ccc; }
-  .fields .wide { grid-column: 1 / -1; }
-  .statblock input, .statblock textarea {
+  .stat-row { display: flex; align-items: center; gap: 3px; margin-bottom: 3px; }
+  .stat-row b { min-width: 22px; }
+  .statblock input {
     box-sizing: border-box;
-    width: 100%;
     background: #1e1e1e;
     color: white;
-    border: 1px solid #555;
-    border-radius: 4px;
-    padding: 4px;
+    border: 1px solid #777;
+    border-radius: 3px;
+    padding: 1px;
     font: inherit;
   }
+  .statblock .num {
+    width: 26px;
+    text-align: center;
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  .num::-webkit-inner-spin-button,
+  .num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .statblock .hp { margin-right: 6px; font-weight: bold; }
+  .statblock .attack { width: 100%; }
 </style>
 </head>
 <body>
@@ -287,79 +290,73 @@
   }
 
   // === Statblocks ===
-  const ARMOR_TYPES = ["Physical", "Energy", "Explosive", "Rad"];
+  const ARMOR_TYPES = [
+    { name: "Physical",  color: "#c8c8c8" },
+    { name: "Energy",    color: "#4db8ff" },
+    { name: "Explosive", color: "#ff9933" },
+    { name: "Rad",       color: "#7ddc4a" }
+  ];
 
   function renderStatblocks(subtype, count) {
     const container = document.getElementById("statblocks");
     container.innerHTML = "";
     const parsedDef = parseInt(subtype.def, 10) || 0;
 
-    // Any extra data on the monster (damage, range, etc.) is treated as attack info
-    const attackData = [];
-    for (const [key, value] of Object.entries(subtype)) {
-      if (!["name", "hp", "def", "notes"].includes(key)) flatten(key, value, attackData);
+    // Small key so the armor colors are readable
+    const key = document.createElement("div");
+    key.className = "armor-key";
+    for (const type of ARMOR_TYPES) {
+      const item = document.createElement("span");
+      item.textContent = `■ ${type.name}`;
+      item.style.color = type.color;
+      key.appendChild(item);
     }
-    if (!attackData.length) {
-      attackData.push(["Attack name", ""], ["Attacks per turn", 1], ["To hit", 0], ["Damage", 0], ["Range", 1]);
-    }
+    container.appendChild(key);
 
     for (let i = 1; i <= count; i++) {
       const card = document.createElement("div");
       card.className = "statblock";
-      card.appendChild(heading("h4", `${subtype.name} #${i}`));
 
       // Each enemy gets its own armor roll from the same DEF total
       const armor = parsedDef > 0 ? generateArmorDistribution(parsedDef) : [0, 0, 0, 0];
 
-      card.appendChild(fieldGroup([["HP", subtype.hp]]));
-      card.appendChild(heading("h5", "Armor"));
-      card.appendChild(fieldGroup(ARMOR_TYPES.map((type, n) => [type, armor[n]])));
-      card.appendChild(heading("h5", "Attack"));
-      card.appendChild(fieldGroup(attackData));
-      card.appendChild(heading("h5", "Notes"));
-      const notes = document.createElement("textarea");
-      notes.rows = 2;
-      notes.value = subtype.notes || "";
-      notes.setAttribute("aria-label", "Notes");
-      card.appendChild(notes);
+      const row = document.createElement("div");
+      row.className = "stat-row";
+      const number = document.createElement("b");
+      number.textContent = `#${i}`;
+      row.appendChild(number);
+
+      const hp = statInput("HP", subtype.hp);
+      hp.classList.add("hp");
+      row.appendChild(hp);
+
+      ARMOR_TYPES.forEach((type, n) => {
+        const box = statInput(`${type.name} armor`, armor[n]);
+        box.style.borderColor = type.color;
+        box.style.color = type.color;
+        row.appendChild(box);
+      });
+      card.appendChild(row);
+
+      const attack = document.createElement("input");
+      attack.className = "attack";
+      attack.value = subtype.notes || "";
+      attack.title = "Attack";
+      attack.setAttribute("aria-label", "Attack");
+      card.appendChild(attack);
 
       container.appendChild(card);
     }
   }
 
-  function flatten(label, value, out) {
-    if (value !== null && typeof value === "object") {
-      for (const [key, inner] of Object.entries(value)) {
-        const part = Array.isArray(value) ? Number(key) + 1 : key;
-        flatten(`${label} ${part}`, inner, out);
-      }
-    } else {
-      out.push([label, value]);
-    }
-  }
-
-  function heading(tag, text) {
-    const el = document.createElement(tag);
-    el.textContent = text;
-    return el;
-  }
-
-  function fieldGroup(fields) {
-    const group = document.createElement("div");
-    group.className = "fields";
-    for (const [name, value] of fields) {
-      const label = document.createElement("label");
-      label.textContent = name;
-      const input = document.createElement("input");
-      const text = String(value ?? "");
-      const isNumber = text.trim() !== "" && Number.isFinite(Number(text));
-      input.type = isNumber ? "number" : "text";
-      input.value = text;
-      if (!isNumber) label.className = "wide";
-      label.appendChild(input);
-      group.appendChild(label);
-    }
-    return group;
+  function statInput(name, value) {
+    const input = document.createElement("input");
+    input.className = "num";
+    input.type = "number";
+    input.value = parseInt(value, 10);
+    input.title = name;
+    input.setAttribute("aria-label", name);
+    return input;
   }
 
 
