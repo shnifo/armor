@@ -657,17 +657,17 @@ export const factions = [ // towns have 1d3 guards per player, rolled when gener
         desc: "Trying to rebuild society with hostorical best practice and science, democracy, weary, max tier android guards"
     },
     {
-        name: "The Listeners", //Faction that belives the aliens are benevolent and accept mutation as a gift from the divine, society mostly consists of friendly mutated creatures and those who want to help them. Often require indoctrination/baptism to join, and rules to follow. 
+        name: "The Listeners", //Faction that belives the aliens are benevolent and accept mutation as a gift from the divine, society mostly consists of friendly mutated creatures and those who want to help them. Often require indoctrination/baptism to join, and rules to follow. Skips final boss battle to become agents of corruption. 
         tag: "Water",
         desc: "Simple-life, rescue dregs of society/mutants, worship the aliens, theocracy, friendly, max tier cultist guards" 
     },
     {
-        name: "The Sundered Republic", //Faction that attempts to rebuild society as it was before.  Uses traditional representative government, beaurocratic processes, generally civilized and not violent. Slow to adapt, technologically stunted.
+        name: "The Sundered", //Faction that attempts to rebuild society as it was before.  Uses traditional representative republic government, beaurocratic processes, generally civilized and not violent. Slow to adapt, technologically stunted.
         tag: "Weapons",
         desc: "Bureaucratic progressive society, republic, weary, max tier scavenger guards"
     },
     {
-        name: "The Golden Empire",  //A warmongering civilization that uses antiquated brutal diplomacy and enacts a caste system, provides minimal due process for disagreeables. Believe technology is the cause of their downfall and outlaws it.  Strive to conquer the wasteland through force. Strong faction pride, share all resources with eachother. strong pride towards their emperor. 
+        name: "The Golden Path",  //A warmongering civilization that uses antiquated brutal diplomacy and enacts a caste system, provides minimal due process for disagreeables. Believe technology is the cause of their downfall and outlaws it.  Strive to conquer the wasteland through force. Strong faction pride, share all resources with eachother. strong pride towards their emperor. 
         tag: "Technology",
         desc: "Communist monarchy, caste system, hateful, max tier cannibal guards"
     },
