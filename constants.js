@@ -777,7 +777,7 @@ export const rationWaterTable = [
 ];
 
 export const moraleTable = [ //gain 1 morale by completing the main quest for a town.  Lose 1 morale by completing the quest for a rival town for contested quests, or by destroying the town. 
-  { value: "+5", effect: "Faction will march an assault agains the mothership" },
+  { value: "+5", effect: "Faction can march an assault agains the mothership" },
   { value: "+4", effect: "40% discount" },
   { value: "+3", effect: "upgrade faction shop" },
   { value: "+2", effect: "20% discount" },
