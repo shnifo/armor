@@ -42,25 +42,25 @@ export /* crit = choose weapon type and gain random augmented effect. Augments a
         [10, "Shock Pistol", "8 N", "cell", "mid", "INT", "60c"],
         [12, "Arc Pistol", "9 N", "cell", "mid", "INT", "70c"],
         [14, "Gauss Pistol", "10 N", "cell", "mid", "INT", "80c"],
-        [99, "Zeus Mk II", "11 N", "cell", "mid", "INT", "90c"]],
+        [99, "Zeus Pistol", "11 N", "cell", "mid", "INT", "90c"]],
         E3: [[6, "Musket", "7 P", "large", "long", "AGI", "50c"],
         [8, "Carbine", "8 P", "large", "long", "AGI", "70c"],
         [10, "Hunting Rifle", "9 P", "large", "long", "AGI", "90c"],
         [12, "Combat Rifle", "10 P", "large", "long", "AGI", "110c"],
         [14, "Assault Rifle", "11 P", "large", "long", "AGI", "130c"],
-        [99, "Furiosa", "12 P", "large", "long", "AGI", "150c"]],
+        [99, "Furiosa Rifle", "12 P", "large", "long", "AGI", "150c"]],
         E4: [[6, "Pulse Rifle", "2x5 N", "core", "long", "INT", "60c"],
         [8, "Photon Rifle", "2x6 N", "core", "long", "INT", "80c"],
         [10, "Electron Rifle", "2x7 N", "core", "long", "INT", "100c"],
         [12, "Ion Rifle", "2x8 N", "core", "long", "INT", "120c"],
         [14, "Plasma Rifle", "2x9 N", "core", "long", "INT", "140c"],
-        [99, "Neutrino", "2x10 N", "core", "long", "INT", "160c"]],
+        [99, "Neutrino Rifle", "2x10 N", "core", "long", "INT", "160c"]],
         E5: [[6, "Boomstick", "3x4 P", "small", "short", "AGI", "50c"],
         [8, "Hunting Shotgun", "3x5 P", "small", "short", "AGI", "60c"],
         [10, "Caravan Shotgun", "3x6 P", "small", "short", "AGI", "70c"],
         [12, "Combat Shotgun", "3x7 P", "small", "short", "AGI", "80c"],
         [14, "Riot Shotgun", "3x8 P", "small", "short", "AGI", "90c"],
-        [99, "Invictus", "3x9 P", "small", "short", "AGI", "100c"]],
+        [99, "Invictus Shotgun", "3x9 P", "small", "short", "AGI", "100c"]],
         E6: [[6, "Laser Cutter", "8 N", "energy", "short", "INT", "60c"],
         [8, "Capacitor Gun", "9 N", "energy", "short", "INT", "70c"],
         [10, "Volt Emitter", "10 N", "energy", "short", "INT", "80c"],
@@ -78,7 +78,7 @@ export /* crit = choose weapon type and gain random augmented effect. Augments a
         [10, "Stinger", "12 X splash", "fuel", "mid", "AGI", "130c"],
         [12, "Rocket Launcher", "13 X splash", "fuel", "mid", "AGI", "160c"],
         [14, "Bazooka", "14 X splash", "fuel", "mid", "AGI", "190c"],
-        [99, "Judgement", "15 X splash", "fuel", "mid", "AGI", "220c"]],
+        [99, "Meteorite", "15 X splash", "fuel", "mid", "AGI", "220c"]],
         O3: [[6, "Weak Melee", "6 P", "-", "melee", "STR", "30c"],
         [8, "Medium Melee", "7 P", "-", "melee", "STR", "50c"],
         [10, "Strong Melee", "8 P", "-", "melee", "STR", "70c"],
@@ -106,8 +106,8 @@ export /* crit = choose weapon type and gain random augmented effect. Augments a
     };
 
 export const recipeTable = [ //gain a random magazoine on crit scavenge, unlocking the next recipe from that book in order. 
-    { book: "Gunsmith Magazine", recipe: "1 Gun Scrap + gun = auto mod: -1 dmg, 2x hits, +1 ammo cost" },
-    { book: "Gunsmith Magazine", recipe: "1 Gun Scrap + gun = scope mod: Use action to aim down scope. next attack gains +1 dmg and is an aimed shot" },
+    { book: "Gunsmith Magazine", recipe: "1 Gun Scrap + gun = auto mod: -1 dmg, can attack twice per action" },
+    { book: "Gunsmith Magazine", recipe: "1 Gun Scrap + gun = scope mod: Use action to aim down scope. next attack gains +2 dmg and is an aimed shot" },
     { book: "Gunsmith Magazine", recipe: "1 Armor Scrap + melee/fist = hydraulic mod: +1 dmg, 1 turn cooldown" },
     { book: "Gunsmith Magazine", recipe: "1 Tech Scrap + weapon = Underclock mod: -1 dmg, get an aimed shot on a 5." },
     { book: "Gunsmith Magazine", recipe: "1 Tech Scrap + weapon = Overclock mod: +1 dmg, cannot get aimed shots except from crits. " },
@@ -155,7 +155,7 @@ export const perkData = {
         { name: "Zero Waste", desc: "Harvesting a slain creature has a 50% chance to yield an additional scrap/flesh." },
         { name: "Carnivore", desc: "Consuming flesh gives an extra -1 Hunger and heals 10% HP." },
         { name: "Boomer", desc: "Explosive splash damage splashes to short range with -2 damage." },
-        { name: "Hidden Gem", desc: "When you scavenge you also find a heavy junk item with a 1d6x10c value." },
+        { name: "Hidden Gem", desc: "When you scavenge you also find a heavy junk item valued at 1d6x10c." },
         { name: "Chiropractor", desc: "When you cripple an enemy limb, you can cripple another different limb." },
         { name: "Built Different", desc: "Your limbs cannot be crippled." },
         { name: "Saboteur", desc: "Your attacks always detonate explosive tiles and you automatially disarm traps you trigger." },
@@ -390,7 +390,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
             { name: "Abomination", hp: 18, def: 39, notes: "scaled physical weapons +2 dmg" }
         ]
     },
-    O6: { //boss action: throw firebomb to short range that explodes to deal mine damage short splash + burns 
+    O6: { //boss action: throw firebomb to mid range that explodes to deal mine damage short splash + burns 
         label: "Scavengers", notes: "special: hidden land mines, CHA to skip fight but -1 to scavenging. Loot: weapons, armor, human flesh", subs: [
             { name: "Wanderer", hp: 12, def: 8, notes: "scaled armor, scaled guns, 11X mines" }, // 1-6
             { name: "Vagabond", hp: 14, def: 13, notes: "scaled armor, scaled guns, 12X mines" }, // 7-8
@@ -401,6 +401,10 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     }
 };
+
+//{ name: "Pharyngophulor", hp: 50, def: 40, notes: "15 P/N/X/R+ailment , short splash, long, spawns a mouth within long, mouth applies double toxic zone within short,  aimed shot to destroy." }
+//{ name: "Gamaculazoth", hp: 50, def: 40, notes: "15 P/N/X/R+ailment, long line splash, spawns eye within long, eye shove melee 1/turn. aimed shot to destroy." }
+//{ name: "Unguivorathul", hp: 50, def: 40, notes: " 15 P/N/X/R+ailment all targets within mid, spawns hands within long, hand grapple 1/turn. aimed shot to destroy." }
 
 export const rationTypes = ["Armor/Clean", "Gun/Dirty", "Tech/Irradiated"];
 //crit workbench: scraps of your choice and a plant. 
@@ -746,8 +750,8 @@ export const colLabels = ["1", "2", "3", "4", "5"];
 export const fixedWeights = [1, 2, 2, 1, 3, 6];
 
 export const miscTable = [
-  { name: "Armor Scrap",  effect: "Repair melee weapons or armor, 5c" },
-  { name: "Weapon Scrap",  effect: "Repair guns, 5c" }, 
+  { name: "Armor Scrap",  effect: "Repair armor, 5c" },
+  { name: "Weapon Scrap",  effect: "Repair weapon, 5c" }, 
   { name: "Tech Scrap",  effect: "Repair tech, 5c" },
   { name: "Clean Flesh",  effect: "-1 Hunger, 5c" },    
   { name: "Animal Flesh",  effect: "-1 Hunger, dirty, 5c" },
@@ -756,7 +760,7 @@ export const miscTable = [
   { name: "Eldritch Coin",   effect: "Reroll 1 die from ANY roll except critical successes, 20c" },
   { name: "Eldritch Candle",  effect: "Make a stat roll result a 6 instead of rolling, 30c" },
   { name: "Eldritch Knife",  effect: "Duplicate any item, both copies are blessed and cannot be duplicated, 50c" },
-  { name: "Serum",   effect: "Gain +1 to all stat rolls for 1 day, addictive, 20c" },  
+  { name: "Serum",  effect: "Gain +1 to all stat rolls for 1 day, addictive, 20c" },  
     
 ];
 
@@ -773,7 +777,7 @@ export const rationWaterTable = [
 ];
 
 export const moraleTable = [ //gain 1 morale by completing the main quest for a town.  Lose 1 morale by completing the quest for a rival town for contested quests, or by destroying the town. 
-  { value: "+5", effect: "unlock quest to join faction (must defeat tier 6 boss battle)" },
+  { value: "+5", effect: "Faction will march an assault agains the mothership" },
   { value: "+4", effect: "40% discount" },
   { value: "+3", effect: "upgrade faction shop" },
   { value: "+2", effect: "20% discount" },
