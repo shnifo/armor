@@ -75,6 +75,37 @@
     .tile { font-size: 2.2em; }
     .label { font-size: 1.4em; }
   }
+  #initiative {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    margin: 0 0 6px;
+  }
+  .init {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 38px;
+  }
+  .init input {
+    box-sizing: border-box;
+    width: 100%;
+    background: #1e1e1e;
+    color: white;
+    border: 1px solid #777;
+    border-radius: 3px;
+    padding: 1px 0;
+    font-size: 12px;
+    text-align: center;
+  }
+  .init.player input { border-color: #e6c200; }
+  .calc.hit::placeholder {
+    color: #ff3b3b;
+    font-weight: bold;
+    opacity: 1;
+  }
   #statblocks {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -85,6 +116,7 @@
   }
   .statblock {
     background: #2a2a2a;
+    border: 2px solid #555;
     border-radius: 6px;
     padding: 4px 6px;
     display: flex;
@@ -139,6 +171,7 @@
 
 <h3 id="Ruins-display" style="margin:12px 0;">Ruins: —</h3>
 <h3 id="monster-display" style="margin:12px 0;">Monsters: —</h3>
+<div id="initiative"></div>
 <div id="statblocks"></div>
 <div id="grid"></div>
 
@@ -302,6 +335,7 @@
     document.getElementById("monster-display").textContent = `${lines.join(" · ")}`;
 
     renderStatblocks(subtype, totalEnemies);
+    renderInitiative(players, totalEnemies);
   }
 
   // === Statblocks ===
@@ -362,7 +396,7 @@
     const input = document.createElement("input");
     input.className = "num";
     input.type = "number";
-    input.value = parseInt(value, 10);
+    input.defaultValue = parseInt(value, 10);
     input.title = name;
     input.setAttribute("aria-label", name);
     return input;
@@ -388,13 +422,82 @@
       const armorBox = row.querySelectorAll(".num:not(.hp)")[index];
       const damage = Math.max(0, Number(match[1]) - (Number(armorBox.value) || 0));
       hp.value = Math.max(0, (Number(hp.value) || 0) - damage);
-      card.classList.toggle("down", Number(hp.value) === 0);
+      updateHealth(card, hp);
       calc.value = "";
+      calc.classList.add("hit");
       calc.placeholder = `-${damage}`;
     });
 
-    hp.addEventListener("input", () => card.classList.toggle("down", hp.value === "0"));
+    hp.addEventListener("input", () => updateHealth(card, hp));
     return calc;
+  }
+
+  // Border turns red below half of starting HP, deeper as HP drops
+  function updateHealth(card, hp) {
+    const max = Number(hp.defaultValue) || 0;
+    const current = hp.value === "" ? max : Number(hp.value);
+    const ratio = max > 0 ? current / max : 1;
+    card.classList.toggle("down", current <= 0);
+    if (ratio < 0.5) {
+      const strength = Math.min(1, Math.max(0, 1 - ratio * 2));
+      const fade = Math.round(70 - 70 * strength);
+      card.style.borderColor = `rgb(${Math.round(170 + 85 * strength)}, ${fade}, ${fade})`;
+    } else {
+      card.style.borderColor = "";
+    }
+  }
+
+  // === Initiative tracker ===
+  function renderInitiative(players, monsters) {
+    const tracker = document.getElementById("initiative");
+    // Keep the player symbols you've typed from the last encounter
+    const symbols = [...tracker.querySelectorAll(".player .symbol")]
+      .sort((a, b) => a.dataset.slot - b.dataset.slot)
+      .map(input => input.value);
+    tracker.innerHTML = "";
+
+    for (let i = 1; i <= monsters; i++) {
+      const roll = rollDie(6) + rollDie(6);
+      tracker.appendChild(initiativeEntry(`#${i}`, roll, false, i));
+    }
+    for (let i = 1; i <= players; i++) {
+      tracker.appendChild(initiativeEntry(symbols[i - 1] ?? `P${i}`, "", true, i));
+    }
+    sortInitiative();
+  }
+
+  function initiativeEntry(symbol, roll, isPlayer, slot) {
+    const entry = document.createElement("div");
+    entry.className = isPlayer ? "init player" : "init";
+
+    const name = document.createElement("input");
+    name.className = "symbol";
+    name.value = symbol;
+    name.dataset.slot = slot;
+    name.setAttribute("aria-label", "Symbol");
+
+    const number = document.createElement("input");
+    number.className = "roll";
+    number.inputMode = "numeric";
+    number.value = roll;
+    number.setAttribute("aria-label", "Initiative roll");
+    number.addEventListener("change", sortInitiative);
+
+    entry.append(name, number);
+    return entry;
+  }
+
+  // Highest first. Monsters get a hidden +0.5 so they win ties.
+  // Uses CSS order, so the box you're typing in never loses focus.
+  function sortInitiative() {
+    const score = entry => {
+      const roll = parseFloat(entry.querySelector(".roll").value);
+      if (Number.isNaN(roll)) return -Infinity;
+      return roll + (entry.classList.contains("player") ? 0 : 0.5);
+    };
+    [...document.querySelectorAll("#initiative .init")]
+      .sort((a, b) => score(b) - score(a))
+      .forEach((entry, position) => { entry.style.order = position; });
   }
 
   // === Scaled items (same rolls as items.html, at the current party level) ===
