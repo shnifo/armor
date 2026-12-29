@@ -106,6 +106,14 @@
     monsterData
   } from './constants.js';
 
+  // Each explosive tile is swapped for one of these, chosen at random
+  const volatileTypes = [
+    { name: "Bleed",  symbol: "🩸", color: "#8b1e2d" },
+    { name: "Burn",   symbol: "🔥", color: "#c2540a" },
+    { name: "Shock",  symbol: "⚡", color: "#2563a8" },
+    { name: "Poison", symbol: "☠️", color: "#3f7d2a" }
+  ];
+
   function generateGrid() {
     const totalWeight = fixedWeights.reduce((a, b) => a + b, 0);
     const probabilities = fixedWeights.map(w => w / totalWeight);
@@ -124,11 +132,15 @@
       gridContainer.appendChild(createLabel(rowLabels[r]));
 
       for (let c = 0; c < 5; c++) {
-        const tileType = weightedRandom(tileTypes, probabilities);
+        let tileType = weightedRandom(tileTypes, probabilities);
+        if (/explosive/i.test(tileType.name)) {
+          tileType = volatileTypes[Math.floor(Math.random() * volatileTypes.length)];
+        }
         const tile = document.createElement("div");
         tile.className = "tile";
         tile.style.backgroundColor = tileType.color;
         tile.textContent = tileType.symbol;
+        tile.title = tileType.name;
         if (tileType.name === "Special") tile.classList.add("special-glow");
         gridContainer.appendChild(tile);
       }
