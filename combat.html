@@ -77,22 +77,24 @@
   }
   #statblocks {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 4px;
     margin: 0 0 10px;
     font-size: 12px;
     text-align: left;
   }
-  .armor-key { grid-column: 1 / -1; text-align: center; }
-  .armor-key span { margin: 0 5px; }
   .statblock {
     background: #2a2a2a;
     border-radius: 6px;
     padding: 4px 6px;
+    display: flex;
+    gap: 4px;
   }
+  .statblock.down { opacity: 0.45; }
+  .stats { flex: 1; min-width: 0; }
   .stat-row { display: flex; align-items: center; gap: 3px; margin-bottom: 3px; }
   .stat-row b { min-width: 22px; }
-  .statblock input {
+  .statblock input, .statblock textarea {
     box-sizing: border-box;
     background: #1e1e1e;
     color: white;
@@ -110,7 +112,19 @@
   .num::-webkit-inner-spin-button,
   .num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
   .statblock .hp { margin-right: 6px; font-weight: bold; }
-  .statblock .attack { width: 100%; }
+  .statblock .attack {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    resize: vertical;
+  }
+  .statblock .calc {
+    width: 48px;
+    align-self: stretch;
+    text-align: center;
+    font-size: 14px;
+    text-transform: uppercase;
+  }
 </style>
 </head>
 <body>
@@ -136,7 +150,9 @@
     rowLabels,
     colLabels,
     RuinsTable,
-    monsterData
+    monsterData,
+    armorTable,
+    weapons
   } from './constants.js';
 
   // Each explosive tile is swapped for one of these, chosen at random
@@ -280,8 +296,7 @@
 
     const lines = [
       `${cat.label} — ${cat.notes || ""}`,
-      `${totalEnemies}× ${subtype.name} (${subtype.hp} HP, ${subtype.def} DEF)`,
-      subtype.notes ? `(${subtype.notes})` : ""
+      `${totalEnemies}× ${subtype.name} (${subtype.hp} HP, ${subtype.def} DEF)`
     ].filter(Boolean);
 
     document.getElementById("monster-display").textContent = `${lines.join(" · ")}`;
@@ -301,17 +316,6 @@
     const container = document.getElementById("statblocks");
     container.innerHTML = "";
     const parsedDef = parseInt(subtype.def, 10) || 0;
-
-    // Small key so the armor colors are readable
-    const key = document.createElement("div");
-    key.className = "armor-key";
-    for (const type of ARMOR_TYPES) {
-      const item = document.createElement("span");
-      item.textContent = `■ ${type.name}`;
-      item.style.color = type.color;
-      key.appendChild(item);
-    }
-    container.appendChild(key);
 
     for (let i = 1; i <= count; i++) {
       const card = document.createElement("div");
@@ -336,14 +340,19 @@
         box.style.color = type.color;
         row.appendChild(box);
       });
-      card.appendChild(row);
+      const stats = document.createElement("div");
+      stats.className = "stats";
+      stats.appendChild(row);
 
-      const attack = document.createElement("input");
+      const attack = document.createElement("textarea");
       attack.className = "attack";
-      attack.value = subtype.notes || "";
+      attack.rows = 2;
+      attack.value = fillScaledItems(subtype.notes || "");
       attack.title = "Attack";
       attack.setAttribute("aria-label", "Attack");
-      card.appendChild(attack);
+      stats.appendChild(attack);
+      card.appendChild(stats);
+      card.appendChild(damageCalculator(card, hp, row));
 
       container.appendChild(card);
     }
@@ -360,6 +369,88 @@
   }
 
 
+
+  // === Damage calculator ===
+  // Type a number and then P, N, X or R. Armor of that type is subtracted first.
+  function damageCalculator(card, hp, row) {
+    const calc = document.createElement("input");
+    calc.className = "calc";
+    calc.placeholder = "dmg";
+    calc.autocomplete = "off";
+    calc.title = "Damage, then P, N, X or R";
+    calc.setAttribute("aria-label", calc.title);
+
+    calc.addEventListener("input", () => {
+      const match = calc.value.trim().match(/^(\d+)\s*([PNXR])$/i);
+      if (!match) return;
+      // Box order in the row: Physical, Energy (N), Explosive, Rad
+      const index = "PNXR".indexOf(match[2].toUpperCase());
+      const armorBox = row.querySelectorAll(".num:not(.hp)")[index];
+      const damage = Math.max(0, Number(match[1]) - (Number(armorBox.value) || 0));
+      hp.value = Math.max(0, (Number(hp.value) || 0) - damage);
+      card.classList.toggle("down", Number(hp.value) === 0);
+      calc.value = "";
+      calc.placeholder = `-${damage}`;
+    });
+
+    hp.addEventListener("input", () => card.classList.toggle("down", hp.value === "0"));
+    return calc;
+  }
+
+  // === Scaled items (same rolls as items.html, at the current party level) ===
+  function rollDie(sides) {
+    return Math.floor(Math.random() * sides) + 1;
+  }
+
+  function partyLevel() {
+    return Math.max(1, parseInt(document.getElementById("partyLevel").value) || 1);
+  }
+
+  function fillScaledItems(notes) {
+    const pattern = /scaled (armor|melee|guns|energy weapons|mutated weapons|physical weapons)(?:\s*([+-]\d+)(?:\s*dmg)?)?/gi;
+    return notes.replace(pattern, (whole, kind, modifier) => {
+      const bonus = parseInt(modifier, 10) || 0;
+      const type = kind.toLowerCase();
+      return type === "armor" ? scaledArmor(bonus) : scaledWeapon(type, bonus);
+    });
+  }
+
+  function scaledArmor(bonus) {
+    const roll = Math.min(16, rollDie(6) + partyLevel());
+    const entry = armorTable.find(a => a.roll === roll);
+    const match = entry && entry.text.match(/^([^:]+):\s*\+(\d+)\s*def/i);
+    if (!match) return "armor";
+    const heavy = /heavy/i.test(entry.text) || rollDie(6) <= 2;
+    const def = Number(match[2]) + (heavy ? 4 : 0) + bonus;
+    return `${heavy ? "(H) " : ""}${match[1]} +${def} def`;
+  }
+
+  function scaledWeapon(kind, bonus) {
+    let chosen = null;
+    for (let attempt = 0; attempt < 100 && !chosen; attempt++) {
+      const d1 = rollDie(6), d2 = rollDie(6);
+      const table = weapons[(d1 % 2 === 0 ? "E" : "O") + d2];
+      if (!table) continue;
+      const tierRoll = rollDie(6) + partyLevel();
+      const weapon = table.find(e => tierRoll <= e[0]) || table[table.length - 1];
+      const melee = weapon[4] === "melee";
+      const matches =
+        kind === "melee" ? melee :
+        kind === "guns" ? !melee :
+        kind === "energy weapons" ? /\bN\b/.test(weapon[2]) :
+        kind === "physical weapons" ? /\bP\b/.test(weapon[2]) :
+        true; // mutated weapons can be anything
+      if (matches) chosen = weapon;
+    }
+    if (!chosen) return kind;
+
+    const heavy = Math.random() < 1 / 3;
+    const extra = bonus + (heavy ? 1 : 0);
+    let damage = chosen[2].replace(/^(\d+x)?(\d+)/, (m, hits, amount) => `${hits || ""}${Number(amount) + extra}`);
+    // Mutated weapons deal radiation damage
+    if (kind === "mutated weapons") damage = damage.replace(/\b[PNX]\b/, "R");
+    return `${heavy ? "(H) " : ""}${chosen[1]} ${damage} ${chosen[4]}`;
+  }
 
   // === Generate Everything ===
   function generateAll() {
