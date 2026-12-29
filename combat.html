@@ -75,8 +75,38 @@
     .tile { font-size: 2.2em; }
     .label { font-size: 1.4em; }
   }
-  .armor-line {
-    color: #9fd3ff;
+  #statblocks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 8px;
+    margin: 0 0 14px;
+    text-align: left;
+  }
+  .statblock {
+    background: #2a2a2a;
+    border: 1px solid #555;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.85em;
+  }
+  .statblock h4 { margin: 0 0 6px; }
+  .statblock h5 { margin: 8px 0 4px; color: #9fd3ff; }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 8px;
+  }
+  .fields label { display: flex; flex-direction: column; color: #ccc; }
+  .fields .wide { grid-column: 1 / -1; }
+  .statblock input, .statblock textarea {
+    box-sizing: border-box;
+    width: 100%;
+    background: #1e1e1e;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 4px;
+    padding: 4px;
+    font: inherit;
   }
 </style>
 </head>
@@ -92,7 +122,7 @@
 
 <h3 id="Ruins-display" style="margin:12px 0;">Ruins: —</h3>
 <h3 id="monster-display" style="margin:12px 0;">Monsters: —</h3>
-<div id="monster-armor-display" style="margin:0 0 12px; font-size:0.85em; color:#9fd3ff; line-height:1.5;"></div>
+<div id="statblocks"></div>
 <div id="grid"></div>
 
 <script type="module" src="constants.js"></script>
@@ -253,19 +283,83 @@
 
     document.getElementById("monster-display").textContent = `${lines.join(" · ")}`;
 
-    // Each individual enemy gets its own independent armor roll,
-    // even though they share the same base DEF value.
-    const armorDisplay = document.getElementById("monster-armor-display");
-    const parsedDef = parseInt(subtype.def, 10);
-    if (isNaN(parsedDef) || parsedDef <= 0) {
-      armorDisplay.innerHTML = "";
-    } else {
-      const enemyArmorLines = [];
-      for (let i = 1; i <= totalEnemies; i++) {
-        enemyArmorLines.push(generateArmorDistribution(parsedDef).join("/"));
-      }
-      armorDisplay.innerHTML = enemyArmorLines.join(" &nbsp;·&nbsp; ");
+    renderStatblocks(subtype, totalEnemies);
+  }
+
+  // === Statblocks ===
+  const ARMOR_TYPES = ["Physical", "Energy", "Explosive", "Rad"];
+
+  function renderStatblocks(subtype, count) {
+    const container = document.getElementById("statblocks");
+    container.innerHTML = "";
+    const parsedDef = parseInt(subtype.def, 10) || 0;
+
+    // Any extra data on the monster (damage, range, etc.) is treated as attack info
+    const attackData = [];
+    for (const [key, value] of Object.entries(subtype)) {
+      if (!["name", "hp", "def", "notes"].includes(key)) flatten(key, value, attackData);
     }
+    if (!attackData.length) {
+      attackData.push(["Attack name", ""], ["Attacks per turn", 1], ["To hit", 0], ["Damage", 0], ["Range", 1]);
+    }
+
+    for (let i = 1; i <= count; i++) {
+      const card = document.createElement("div");
+      card.className = "statblock";
+      card.appendChild(heading("h4", `${subtype.name} #${i}`));
+
+      // Each enemy gets its own armor roll from the same DEF total
+      const armor = parsedDef > 0 ? generateArmorDistribution(parsedDef) : [0, 0, 0, 0];
+
+      card.appendChild(fieldGroup([["HP", subtype.hp]]));
+      card.appendChild(heading("h5", "Armor"));
+      card.appendChild(fieldGroup(ARMOR_TYPES.map((type, n) => [type, armor[n]])));
+      card.appendChild(heading("h5", "Attack"));
+      card.appendChild(fieldGroup(attackData));
+      card.appendChild(heading("h5", "Notes"));
+      const notes = document.createElement("textarea");
+      notes.rows = 2;
+      notes.value = subtype.notes || "";
+      notes.setAttribute("aria-label", "Notes");
+      card.appendChild(notes);
+
+      container.appendChild(card);
+    }
+  }
+
+  function flatten(label, value, out) {
+    if (value !== null && typeof value === "object") {
+      for (const [key, inner] of Object.entries(value)) {
+        const part = Array.isArray(value) ? Number(key) + 1 : key;
+        flatten(`${label} ${part}`, inner, out);
+      }
+    } else {
+      out.push([label, value]);
+    }
+  }
+
+  function heading(tag, text) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    return el;
+  }
+
+  function fieldGroup(fields) {
+    const group = document.createElement("div");
+    group.className = "fields";
+    for (const [name, value] of fields) {
+      const label = document.createElement("label");
+      label.textContent = name;
+      const input = document.createElement("input");
+      const text = String(value ?? "");
+      const isNumber = text.trim() !== "" && Number.isFinite(Number(text));
+      input.type = isNumber ? "number" : "text";
+      input.value = text;
+      if (!isNumber) label.className = "wide";
+      label.appendChild(input);
+      group.appendChild(label);
+    }
+    return group;
   }
 
 
@@ -291,6 +385,7 @@
 	window.generateMonsters = generateMonsters;
 	window.generateAll = generateAll;
 	window.generateArmorDistribution = generateArmorDistribution;
+	window.renderStatblocks = renderStatblocks;
 </script>
 </body>
 </html>
