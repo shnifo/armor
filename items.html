@@ -321,7 +321,7 @@ function generateTown() {
 
   const professions = Object.keys(professionQuests);
   const chosenProf = professions[Math.floor(Math.random() * professions.length)];
-  output += `<b>Sidequest (${chosenProf}):</b> ${professionQuests[chosenProf][Math.floor(Math.random() * 3)]}<div class="section-spacer"></div>`;
+  output += `<b>Sidequest (${chosenProf}):</b> ${professionQuests[chosenProf][Math.floor(Math.random() * professionQuests[chosenProf].length)]}<div class="section-spacer"></div>`;
 
   const signatureShop = shopTypes.find(s => s.name.toLowerCase().includes(faction.tag.toLowerCase())) || shopTypes[0];
   const signatureSlot = Math.floor(Math.random() * 3);
@@ -413,7 +413,7 @@ window.generateTown = generateTown;
 <div id="histPanel" hidden></div>
 
 <script>
-// Keeps the last 5 generator clicks (cleared on reload)
+// Keeps the last 50 generator clicks, saved in this browser
 (() => {
   const outputs = {
     generateArmor: "armorTitle", generateWeapon: "weaponResult",
@@ -424,7 +424,14 @@ window.generateTown = generateTown;
   };
   const button = document.getElementById("histBtn");
   const panel = document.getElementById("histPanel");
-  const history = [];
+  const LIMIT = 50;
+  const KEY = "itemGeneratorHistory";
+
+  let history = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if (Array.isArray(saved)) history = saved.slice(0, LIMIT);
+  } catch (e) { /* storage blocked or unreadable: start empty */ }
 
   const render = () => {
     panel.innerHTML = history.map(entry => `<div>${entry}</div>`).join("") || "<div>No history yet</div>";
@@ -444,7 +451,10 @@ window.generateTown = generateTown;
     }
     if (!result) return;
     history.unshift(result);
-    history.length = Math.min(history.length, 5);
+    history.length = Math.min(history.length, LIMIT);
+    try {
+      localStorage.setItem(KEY, JSON.stringify(history));
+    } catch (e) { /* storage full or blocked: keep history for this visit only */ }
     render();
   });
 
