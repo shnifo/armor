@@ -436,7 +436,7 @@ export const medTable = [ //crit = find chosen med and also find 2d3 Serum (+1 t
     { name: "Adrenaline", effect: "-1 Fatigue, +10% HP, 10c" }, // a stimulant that reenergizes the body
     { name: "Stimpak", effect: "-2 Injury, +20% HP (Addictive), 10c" }, //an injected concoction that rapidly regenerates damaged cells
     { name: "Ambrosia", effect: "-2 Mutation, +20% HP (Addictive), 10c" }, //the fruit of mutated trees that is much more potent than the resin 
-    { name: "Ketamine", effect: "Removes addiction, +10% HP, 10c" } //a psychoactive drug that instantly breaks the hold of any addictions
+    { name: "D-Tox", effect: "Removes addiction, +10% HP, 10c" } //a psychoactive drug that instantly breaks the hold of any addictions
 ];
 
 export const techTable = [ //crit = find chosen tech and also find random alien artifact that you do not have
