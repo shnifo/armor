@@ -1,5 +1,5 @@
 /// ARMOR & WEAPONS ///
-export const armorTable = [ /* crit = Gain random augmented effect. Augments add +50c value. +1 to all armor while pristine.
+export const armorTable = [ /* crit = Gain random augmented effect. Augments add +50c value. +1 to all defense while pristine.
 1. Light: Replenish one Influence on initiative and after being crit
 2. Earth: Gain 1 shield after initiative and after being crit
 3. Fire: Take an extra action on your first turn after initiative and immediately after being crit
@@ -120,7 +120,7 @@ export const recipeTable = [ //gain a random magazoine on crit scavenge, unlocki
     { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 serum  = 1 panacea: -1 to all statuses, addictive, 30c" },
     { book: "Tinker's Digest", recipe: "Pristine Autojacker + 1 of each scrap = Harness: adds 3 item slots, does not take up inventory slot, 50c" },
     { book: "Tinker's Digest", recipe: "Pristine Hackerator + 1 of each scrap = Scouter: before initiative, learn weapon+armor of 1 enemy, or search any tile to short range, bulky, 50c"},
-    { book: "Tinker's Digest", recipe: "Pristine Hammerator + 1 of each scrap = Helmet: +1 all armor, bulky, 50c" },
+    { book: "Tinker's Digest", recipe: "Pristine Hammerator + 1 of each scrap = Helmet: +1 all defense, bulky, 50c" },
     { book: "Tinker's Digest", recipe: "Pristine Generator + 1 of each scrap = Stabilizer: +10 max HP, bulky, 50c" },
     { book: "Tinker's Digest", recipe: "Pristine Breatherator + 1 of each scrap = Regulator: heal 10% HP when sleeping, bulky, 50c" },
     { book: "Tinker's Digest", recipe: "Pristine Illuminator + 1 of each scrap = Targeter: +1 dmg with weapons, bulky, 50c" }
@@ -159,7 +159,7 @@ export const perkData = {
         { name: "Chiropractor", desc: "When you cripple an enemy limb, you can cripple another different limb." },
         { name: "Built Different", desc: "Your limbs cannot be crippled." },
         { name: "Saboteur", desc: "Your attacks always detonate volatile tiles with +1 stack. Traps you trigger are disarmed instead." },
-        { name: "Heavy Metal", desc: "Gain +1 energy armor for each heavy weapon you have." }
+        { name: "Heavy Metal", desc: "Gain +1 energy defense for each heavy weapon you have." }
     ],
 
     AGILITY: [
@@ -174,12 +174,12 @@ export const perkData = {
         { name: "Jack of All Trades", desc: "Gain another Background and another Skill with different stats from your first Skill." },
         { name: "Quantum Clip", desc: "Each turn a random ammo type will not be consumed by your weapon attacks." },
         { name: "Secret Technique", desc: "Aimed shots with a chosen damage type apply its associated ailment." },
-        { name: "Gun Fu", desc: "Gain +1 physical armor for each enemy in melee range." }
+        { name: "Gun Fu", desc: "Gain +1 physical defense for each enemy in melee range." }
     ],
 
     ENDURANCE: [
         { name: "Mirror Force", desc: "When you lose HP while Defending or from a crit, the attacker loses the same amount." },
-        { name: "Fast Metabolism", desc: "Gain +10 max HP and immunity to ailments." },
+        { name: "Fast Metabolism", desc: "Gain +10 max HP, and when ailment stacks on you are halved, they are removed instead." },
         { name: "Acquired Taste", desc: "Treat irradiated food and drink as dirty instead." },
         { name: "Second Wind", desc: "Status removal effects are twice as effective when the affected status is above 5." },
         { name: "All-nighter", desc: "You can scavenge a settlement instead of sleeping." },
@@ -204,7 +204,7 @@ export const perkData = {
         { name: "Rare Hunter", desc: "Gain +1 reroll for scavenged loot or +3 rerolls if it was a critical success." },
         { name: "Box of Scraps", desc: "You can repair items without a workbench." },
         { name: "Alchemist", desc: "When you repair an artifact or mutate a weapon, generate 2 dirty water." },
-        { name: "Magnetic Field", desc: "Gain +1 radiation armor for every 2 Tech items you have." }
+        { name: "Magnetic Field", desc: "Gain +1 radiation defense for every 2 Tech items you have." }
     ],
 
     CHARISMA: [
@@ -219,12 +219,12 @@ export const perkData = {
         { name: "Technophile", desc: "Heal 10% HP when you use or repair a technology." },
         { name: "Art of the Deal", desc: "Haggling gives items a 10% better buy or sell value." },                                                                                                                                                                                     
         { name: "Oh Baby a Triple", desc: "You can replace any rolled triples with a 6." },
-        { name: "Cool Guys Don't Look at Explosions", desc: "Gain +3 explosive armor." }
+        { name: "Cool Guys Don't Look at Explosions", desc: "Gain +3 explosive defense." }
     ]
 };
 
 export const backgroundData = [
-    { name: "Technician", desc: "Repairing weapons takes 1 fewer scrap and does not require a roll." },
+    { name: "Hunter", desc: "Repairing weapons takes 1 fewer scrap and does not require a roll." },
     { name: "Mechanic", desc: "Repairing armor takes 1 fewer scrap and does not require a roll." },
     { name: "Farmer", desc: "You can purify rations 3:2 (irradiated → dirty → clean)." },
     { name: "Chef", desc: "You can convert any 2 flesh into 1 Fuel." },
@@ -261,7 +261,7 @@ export const RuinsTable = { // abundant = +1 to roll, +1 reroll, and no multi-sc
     41: "Army Base: Scavenging weapons is abundant.",
     42: "Restaurant: Scavenging rations is abundant",
     43: "Quarry: Scavenges contain a heavy ore deposit worth 1d6×20c, can be excavated with a grenade or hammerator.",
-    44: "Crashed Ship: Contains an elite max tier aberration that attacks after combat. flees below half hp. 1/6 to attack after any combat with +1 dmg and all armor. harvest for augmented biogel (make item augmented)",
+    44: "Crashed Ship: Contains an elite max tier aberration that attacks after combat. flees below half hp. 1/6 to attack after any combat with +1 dmg and all def. harvest for augmented biogel (make item augmented)",
     45: "Outpost: Scavenging ammo is abundant.",
     46: "Foundry: Can upgrade one Tinker's Digest crafted item to heavy with doubled effect",
     51: "Stadium: Generates a settlement 3 hexes away from one of three random factions.",
@@ -402,9 +402,10 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
     }
 };
 
-//{ name: "Pharyngophulor", hp: 50, def: 40, notes: "15 P/N/X/R+ailment , short splash, long, spawns a mouth within long, mouth applies double toxic zone within short,  aimed shot to destroy." }
-//{ name: "Gamaculazoth", hp: 50, def: 40, notes: "15 P/N/X/R+ailment, long line splash, spawns eye within long, eye shove melee 1/turn. aimed shot to destroy." }
-//{ name: "Unguivorathul", hp: 50, def: 40, notes: " 15 P/N/X/R+ailment all targets within mid, spawns hands within long, hand grapple 1/turn. aimed shot to destroy." }
+//heart of corruption has a random tier 6 battle with 2 of each monster. After defeat, the party can regroup then fight the final boss which is randomly rolled from below. 
+//{ name: "Pharyngophulor", hp: 50, def: 40, notes: "15 P/N/X/R+ailment , short splash, long, spawns mouth within long, mouth: applies double toxic zone within short,  aimed shot to destroy." }
+//{ name: "Gamaculazoth", hp: 50, def: 40, notes: "15 P/N/X/R+ailment, long line splash, spawns eye within long, eye: shove melee 1/turn. aimed shot to destroy." }
+//{ name: "Unguivorathul", hp: 50, def: 40, notes: " 15 P/N/X/R+ailment all targets within mid, spawns hands within long, hand: grapple 1/turn. aimed shot to destroy." }
 
 export const rationTypes = ["Armor/Clean", "Gun/Dirty", "Tech/Irradiated"];
 //crit workbench: scraps of your choice and a plant. 
@@ -649,32 +650,32 @@ export const factions = [ // towns have 1d3 guards per player, rolled when gener
     {
         name: "The Metallion", //Militaristic faction that vows to retake the wasteland by building the ultimate machine to assert control over the commoners. Strong dislike of mutated creatures and the weak. government runs on promotion through contribution towards the goal. secretly lead by a leader who wishes to become a metalmorph and uses the party to help them achieve this.  
         tag: "Armor",
-        desc: "Militaristic, hate the weak and tickers (mutants), meritocracy, hateful, max tier scavenger guards" 
+        desc: "Militaristic, hate the weak and tickers (mutants), meritocracy, hateful, max tier scavenger guards" // Win con: +3 morale, wipe out listeners and 1 other faction, defeat heart of corruption. 
     },
     {
         name: "Terra Nova", //Demoractic society that uses aptitude testing to allow citizens to contribute the most optimal way towards the revival of society, use historical best practice to improve efficincy and minimize corruption.  Strongly leverage technology and reliance on science. Low emphasis on military, easily manipulated. 
         tag: "Meds",
-        desc: "Trying to rebuild society with hostorical best practice and science, democracy, weary, max tier android guards"
+        desc: "Trying to rebuild society with hostorical best practice and science, democracy, weary, max tier android guards" // Win con: +5 morale, defeat heart of corruption. 
     },
     {
-        name: "The Listeners", //Faction that belives the aliens are benevolent and accept mutation as a gift from the divine, society mostly consists of friendly mutated creatures and those who want to help them. Often require indoctrination/baptism to join, and rules to follow. Skips final boss battle to become agents of corruption. 
+        name: "The Listeners", //Faction that belives the aliens are benevolent and accept mutation as a gift from the divine, society mostly consists of friendly mutated creatures and those who want to help them. Often require indoctrination/baptism to join, and rules to follow. 
         tag: "Water",
-        desc: "Simple-life, rescue dregs of society/mutants, worship the aliens, theocracy, friendly, max tier cultist guards" 
+        desc: "Simple-life, rescue dregs of society/mutants, worship the aliens, theocracy, friendly, max tier cultist guards" //win con: +5 morale, final battle is with an enemy faction minions + boss battle at the heart of corruption. Joins the heart to become agents of corruption. 
     },
     {
         name: "The Sundered", //Faction that attempts to rebuild society as it was before.  Uses traditional representative republic government, beaurocratic processes, generally civilized and not violent. Slow to adapt, technologically stunted.
         tag: "Weapons",
-        desc: "Bureaucratic progressive society, republic, weary, max tier scavenger guards"
+        desc: "Bureaucratic progressive society, republic, weary, max tier scavenger guards" // // Win con: +3 morale, and two other factions at +3 morale.  defeat heart of corruption
     },
     {
         name: "The Golden Path",  //A warmongering civilization that uses antiquated brutal diplomacy and enacts a caste system, provides minimal due process for disagreeables. Believe technology is the cause of their downfall and outlaws it.  Strive to conquer the wasteland through force. Strong faction pride, share all resources with eachother. strong pride towards their emperor. 
         tag: "Technology",
-        desc: "Communist monarchy, caste system, hateful, max tier cannibal guards"
+        desc: "Communist monarchy, caste system, hateful, max tier cannibal guards" // Win con: 3 other factions are wiped out, defeat heart of corruption. 
     },
     {
-        name: "The Alliance", //This faction is splintered groups of settlements that rely on eachother for trade but do not officially unite.  Most unogranized faction, but also most welcoming with no requirements of its members. Every man for himself. Have a strong army. Believe too large a society becomes an easy target for otherworldly Influences, prefer to keep small towns.
+        name: "The Alliance", //This faction is splintered groups of settlements that rely on eachother for trade but do not officially unite.  Most unogranized faction, but also most welcoming with no requirements of its members. Every man for himself. Have a strong army. Believe too large a society becomes an easy target for otherworldly Influences, prefer to keep small towns.  
         tag: "Rations",
-        desc: "Small town commune, anarchy, friendly, max tier scavenger guards"
+        desc: "Small town commune, anarchy, friendly, max tier scavenger guards" // Win con:  +4 morale, and a second faction at +4 morale, defeat heart of corruption
     }
 ];
 
@@ -777,7 +778,6 @@ export const rationWaterTable = [
 ];
 
 export const moraleTable = [ //gain 1 morale by completing the main quest for a town.  Lose 1 morale by completing the quest for a rival town for contested quests, or by destroying the town. 
-  { value: "+5", effect: "Faction can march an assault agains the heart of corruption" },
   { value: "+4", effect: "40% discount" },
   { value: "+3", effect: "upgrade faction shop" },
   { value: "+2", effect: "20% discount" },
