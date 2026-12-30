@@ -897,7 +897,7 @@
   <div id="indexContent" style="padding:0 16px 40px;"></div>
 </div>
 <script type="module">
-  import { statNames, armorTypes, statAbbrev, negNames, perkData, backgroundData, weapons, recipeTable, ammoTable, grenadeTable, medTable, techTable, artifacts, plants, armorTable, miscTable, rationWaterTable, moraleTable, factions } from './constants.js';
+  import { statNames, armorTypes, statAbbrev, negNames, perkData, backgroundData, weapons, recipeTable, ammoTable, grenadeTable, medTable, techTable, artifacts, plants, armorTable, miscTable, rationWaterTable, moraleTable } from './constants.js';
 
 const STORAGE_KEY = "fallout_character_v10";
 
@@ -1754,7 +1754,7 @@ window.copyToClipboard = copyToClipboard;
 function indexTable(headers, rows) {
   let t = `<table class="index-table"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>`;
   rows.forEach(r => {
-    const fullText = r.join(" | ").replace(/<br>/g, "; ");
+    const fullText = r.join(" | ");
     const safe = fullText.replace(/'/g, "\\'");
     t += `<tr class="index-copyable" onclick="indexCopy(this,'${safe}')">${r.map(c=>`<td>${c}</td>`).join("")}</tr>`;
   });
@@ -1826,10 +1826,6 @@ function buildIndexUI() {
   // MORALE
   html += indexSection("MORALE", indexTable(["Value","Effect"],
     moraleTable.map(m => [m.value, m.effect])));
-
-  // FACTIONS & WIN CONDITIONS
-  html += indexSection("FACTIONS", indexTable(["Faction","Win Condition"],
-    factions.map(f => [f.name, [].concat(f.winCon || "Not set").join("<br>").replace(/"/g, "”")])));
 
   el.innerHTML = html;
 }
