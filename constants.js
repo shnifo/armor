@@ -686,7 +686,7 @@ export const factions = [ // towns have 1d3 guards per player, rolled when gener
         name: "The Listeners", //Faction that belives the aliens are benevolent and accept mutation as a gift from the divine, society mostly consists of friendly mutated creatures and those who want to help them. Often require indoctrination/baptism to join, and rules to follow.
         tag: "Water",
         desc: "Simple-life, rescue dregs of society/mutants, worship the aliens, theocracy, friendly, max tier cultist guards",
-        winCon: ["Reach +5 morale, Wipe out The Metallion, Final battle: random enemy faction minions + boss at the Heart of Corruption, Join the Heart and become agents of corruption"]
+        winCon: ["Reach +5 morale, Wipe out The Metallion, fight random enemy faction minions + boss at the Heart of Corruption, Join the Heart and become agents of corruption"]
     },
     {
         name: "The Sundered Republic", //Faction that attempts to rebuild society as it was before.  Uses traditional representative republic government, beaurocratic processes, generally civilized and not violent. Slow to adapt, technologically stunted.
@@ -698,13 +698,13 @@ export const factions = [ // towns have 1d3 guards per player, rolled when gener
         name: "The Golden Path",  //A warmongering civilization that uses antiquated brutal diplomacy and enacts a caste system, provides minimal due process for disagreeables. Believe technology is the cause of their downfall and outlaws it.  Strive to conquer the wasteland through force. Strong faction pride.
         tag: "Technology",
         desc: "Communist monarchy, caste system, hateful, max tier cannibal guards",
-        winCon: ["Collapse and assimilate 3 other factions, Defeat the Heart of Corruption"]
+        winCon: ["Reach +3 morale, Collapse 3 other factions, Defeat the Heart of Corruption"]
     },
     {
         name: "The Alliance", //This faction is splintered groups of settlements that rely on eachother for trade but do not officially unite.  Most unogranized faction, but also most welcoming with no requirements of its members. Every man for himself. Have a strong army. Believe too large a society becomes an easy target for otherworldly Influences, prefer to keep small towns.
         tag: "Rations",
         desc: "Small town commune, anarchy, friendly, max tier scavenger guards",
-        winCon: ["Reach +3 morale, Have 3 other factions at exactly +3 morale, Defeat the Heart of Corruption"]
+        winCon: ["Reach +3 morale, Have 3 other factions at +3 morale, Defeat the Heart of Corruption"]
     }
 ];
 
