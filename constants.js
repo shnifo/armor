@@ -61,12 +61,12 @@ export /* crit = choose weapon type and gain random augmented effect. Augments a
         [12, "Combat Shotgun", "3x7 P", "small", "short", "AGI", "80c"],
         [14, "Riot Shotgun", "3x8 P", "small", "short", "AGI", "90c"],
         [99, "Invictus Shotgun", "3x9 P", "small", "short", "AGI", "100c"]],
-        E6: [[6, "Laser Cutter", "8 N", "energy", "short", "INT", "60c"],
-        [8, "Capacitor Gun", "9 N", "energy", "short", "INT", "70c"],
-        [10, "Volt Emitter", "10 N", "energy", "short", "INT", "80c"],
-        [12, "Plasma Chamber", "11 N", "energy", "short", "INT", "90c"],
-        [14, "Gamma Array", "12 N", "energy", "short", "INT", "100c"],
-        [99, "Hyperbeam", "13 N", "energy", "short", "INT", "110c"]],
+        E6: [[6, "Laser Cutter", "8 N", "cell", "short", "INT", "60c"],
+        [8, "Capacitor Gun", "9 N", "cell", "short", "INT", "70c"],
+        [10, "Volt Emitter", "10 N", "cell", "short", "INT", "80c"],
+        [12, "Plasma Chamber", "11 N", "cell", "short", "INT", "90c"],
+        [14, "Gamma Array", "12 N", "cell", "short", "INT", "100c"],
+        [99, "Hyperbeam", "13 N", "cell", "short", "INT", "110c"]],
         O1: [[6, "Catapult", "11 X splash next round", "fuel", "extra long", "AGI", "80c"],
         [8, "Trebuchet", "12 X splash next round", "fuel", "extra long", "AGI", "110c"],
         [10, "Ballista", "13 X splash next round", "fuel", "extra long", "AGI", "140c"],
@@ -671,7 +671,7 @@ export const professionQuests = { // prof quest rewards = 2d6 x 5c
 // ===== FACTIONS =====
 export const factions = [ // towns have 1d3 guards per player, rolled when generating the town. total population is 6d6. 
     {
-        name: "The Metallion", //Militaristic faction that vows to retake the wasteland by building the ultimate machine to assert control over the commoners. Strong dislike of mutated creatures and the weak. government runs on promotion through contribution towards the goal. secretly lead by a leader who wishes to become a metalmorph and uses the party to help them achieve this.  
+        name: "The Metallion", //Militaristic faction that vows to retake the wasteland by building the ultimate machine to assert control over the commoners. Strong dislike of mutated creatures and the weak. government runs on promotion through contribution towards the goal. secretly lead by a metalmorph that wants to use the alien tech for himself.  
         tag: "Armor",
         desc: "Militaristic, hate the weak and tickers (mutants), meritocracy, hateful, max tier scavenger guards" // Win con: +3 morale, wipe out listeners and 1 other faction, defeat heart of corruption. 
     },
@@ -683,22 +683,22 @@ export const factions = [ // towns have 1d3 guards per player, rolled when gener
     {
         name: "The Listeners", //Faction that belives the aliens are benevolent and accept mutation as a gift from the divine, society mostly consists of friendly mutated creatures and those who want to help them. Often require indoctrination/baptism to join, and rules to follow. 
         tag: "Water",
-        desc: "Simple-life, rescue dregs of society/mutants, worship the aliens, theocracy, friendly, max tier cultist guards" //win con: +5 morale, wipe out The Metallion, final battle is with an enemy faction minions + boss battle at the heart of corruption. Joins the heart to become agents of corruption. 
+        desc: "Simple-life, rescue dregs of society/mutants, worship the aliens, theocracy, friendly, max tier cultist guards" //win con: +5 morale, wipe out The Metallion, final battle is with a random enemy faction minions + boss battle at the heart of corruption. Joins the heart to become agents of corruption. 
     },
     {
         name: "The Sundered", //Faction that attempts to rebuild society as it was before.  Uses traditional representative republic government, beaurocratic processes, generally civilized and not violent. Slow to adapt, technologically stunted.
         tag: "Weapons",
-        desc: "Bureaucratic progressive society, republic, weary, max tier scavenger guards" // // Win con: +3 morale, and two other factions at +3 morale.  defeat heart of corruption
+        desc: "Bureaucratic progressive society, republic, weary, max tier scavenger guards" // Win con: +4 morale, and a second faction at +4 morale, defeat heart of corruption
     },
     {
         name: "The Golden Path",  //A warmongering civilization that uses antiquated brutal diplomacy and enacts a caste system, provides minimal due process for disagreeables. Believe technology is the cause of their downfall and outlaws it.  Strive to conquer the wasteland through force. Strong faction pride, share all resources with eachother. strong pride towards their emperor. 
         tag: "Technology",
-        desc: "Communist monarchy, caste system, hateful, max tier cannibal guards" // Win con: 3 other factions are wiped out, defeat heart of corruption. 
+        desc: "Communist monarchy, caste system, hateful, max tier cannibal guards" // Win con: collapse 3 other factions, which become assimilated. defeat heart of corruption. 
     },
     {
         name: "The Alliance", //This faction is splintered groups of settlements that rely on eachother for trade but do not officially unite.  Most unogranized faction, but also most welcoming with no requirements of its members. Every man for himself. Have a strong army. Believe too large a society becomes an easy target for otherworldly Influences, prefer to keep small towns.  
         tag: "Rations",
-        desc: "Small town commune, anarchy, friendly, max tier scavenger guards" // Win con:  +4 morale, and a second faction at +4 morale, defeat heart of corruption
+        desc: "Small town commune, anarchy, friendly, max tier scavenger guards" // Win con: +3 morale, and two other factions at +3 morale.  defeat heart of corruption
     }
 ];
 
