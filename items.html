@@ -281,7 +281,7 @@ function generateTech() {
 
 function generateArtifact() {
   const artifact = artifacts[Math.floor(Math.random() * artifacts.length)];
-  document.getElementById("artifactOutput").innerHTML = `<b>${artifact.name}</b><br>${artifact.effect}<br><small>(action to use, 6 = no HP cost, crit = heal 3 hp instead)</small>`;
+  document.getElementById("artifactOutput").innerHTML = `<b>${artifact.name}</b><br>${artifact.effect}<br><small>(action to use, cost 6-roll HP, crit = trigger twice)</small>`;
 }
 
 function generatePlant() {
