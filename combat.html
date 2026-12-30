@@ -157,10 +157,16 @@
     font-size: 14px;
     text-transform: uppercase;
   }
+  #histBtn { position:fixed; top:6px; right:6px; margin:0; padding:2px 8px; font-size:1rem; background:#2a2a2a; color:#bbb; z-index:11; }
+  #histPanel { position:fixed; top:36px; right:6px; width:min(300px,90vw); max-height:60vh; overflow-y:auto; background:#2a2a2a; border:1px solid #555; border-radius:8px; font-size:12px; text-align:left; z-index:10; }
+  #histPanel div { padding:6px 8px; border-bottom:1px solid #444; cursor:pointer; }
+  #histPanel div.current { background:#3a3a3a; }
 </style>
 </head>
 <body>
 <h1>5×5 Encounter Generator</h1>
+<button id="histBtn" title="History" aria-label="History">&#8634;</button>
+<div id="histPanel" hidden></div>
 
 <div style="display:flex; justify-content:center; gap:12px; margin:12px 0;">
   <label>Party Level: <input id="partyLevel" type="number" value="5" min="1" style="width:60px; text-align:center;"></label>
@@ -574,8 +580,124 @@
 
   document.getElementById("generate").addEventListener("click", generateAll);
 
-  // Initial generation
-  generateAll();
+  // === History: last 50 encounters, saved in this browser ===
+  const HISTORY_KEY = "combatHistory";
+  const HISTORY_LIMIT = 50;
+  const byId = id => document.getElementById(id);
+  const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+  let log = { entries: [], current: 0 };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(HISTORY_KEY));
+    if (saved && Array.isArray(saved.entries)) log = saved;
+  } catch (e) { /* storage blocked or unreadable: start empty */ }
+
+  function snapshot() {
+    return {
+      level: byId("partyLevel").value,
+      players: byId("numPlayers").value,
+      ruins: byId("Ruins-display").textContent,
+      monsters: byId("monster-display").textContent,
+      grid: byId("grid").innerHTML,
+      initiative: all("#initiative .init").map(entry => ({
+        symbol: entry.querySelector(".symbol").value,
+        roll: entry.querySelector(".roll").value,
+        player: entry.classList.contains("player")
+      })),
+      cards: all("#statblocks .statblock").map(card => ({
+        maxHp: card.querySelector(".hp").defaultValue,
+        hp: card.querySelector(".hp").value,
+        armor: all(".num:not(.hp)", card).map(input => input.value),
+        conditions: card.querySelector(".conditions").value,
+        attack: card.querySelector(".attack").value
+      }))
+    };
+  }
+
+  function restore(data) {
+    byId("partyLevel").value = data.level;
+    byId("numPlayers").value = data.players;
+    byId("Ruins-display").textContent = data.ruins;
+    byId("monster-display").textContent = data.monsters;
+    byId("grid").innerHTML = data.grid;
+
+    // Build blank cards and initiative boxes, then fill in the saved values
+    const players = data.initiative.filter(e => e.player).length;
+    renderStatblocks({ name: "", hp: 0, def: 0, notes: "" }, data.cards.length);
+    all("#statblocks .statblock").forEach((card, i) => {
+      const saved = data.cards[i];
+      const hp = card.querySelector(".hp");
+      hp.defaultValue = saved.maxHp;
+      hp.value = saved.hp;
+      all(".num:not(.hp)", card).forEach((input, n) => { input.value = saved.armor[n]; });
+      card.querySelector(".conditions").value = saved.conditions;
+      card.querySelector(".attack").value = saved.attack;
+      updateHealth(card, hp);
+    });
+
+    renderInitiative(players, data.initiative.length - players);
+    all("#initiative .init").forEach((entry, i) => {
+      entry.querySelector(".symbol").value = data.initiative[i].symbol;
+      entry.querySelector(".roll").value = data.initiative[i].roll;
+    });
+    sortInitiative();
+  }
+
+  function store() {
+    try {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(log));
+    } catch (e) { /* storage full or blocked: keep history for this visit only */ }
+  }
+
+  function renderHistory() {
+    const panel = byId("histPanel");
+    panel.innerHTML = "";
+    log.entries.forEach((data, i) => {
+      const row = document.createElement("div");
+      row.textContent = `${data.ruins} | ${data.monsters}`;
+      if (i === log.current) row.className = "current";
+      row.addEventListener("click", () => {
+        log.current = i;
+        restore(data);
+        store();
+        renderHistory();
+        panel.hidden = true;
+      });
+      panel.appendChild(row);
+    });
+  }
+
+  function addToHistory() {
+    log.entries.unshift(snapshot());
+    log.entries.length = Math.min(log.entries.length, HISTORY_LIMIT);
+    log.current = 0;
+    store();
+    renderHistory();
+  }
+
+  // Save HP, conditions, rolls and other edits as you make them
+  function saveEdits() {
+    if (!log.entries[log.current]) return;
+    log.entries[log.current] = snapshot();
+    store();
+    renderHistory();
+  }
+  document.addEventListener("input", saveEdits);
+  document.addEventListener("change", saveEdits);
+
+  byId("histBtn").addEventListener("click", () => {
+    byId("histPanel").hidden = !byId("histPanel").hidden;
+  });
+  byId("generate").addEventListener("click", addToHistory);
+
+  // On load, bring back the last encounter you had open
+  if (log.entries[log.current]) {
+    restore(log.entries[log.current]);
+    renderHistory();
+  } else {
+    generateAll();
+    addToHistory();
+  }
 
 	
 	window.generateGrid = generateGrid;
