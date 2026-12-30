@@ -23,7 +23,7 @@ export const armorTable = [ /* crit = Gain random augmented effect. Augments add
     { roll: 16, text: "Titan armor: +28 def, 200c" }
 ];
 
-export /* crit = choose weapon type and gain random augmented effect. Augments add +50c value. +1 damage while pristine.
+export /* crit = roll from chosen weapon type and then roll augmented effect. Augments add +50c value. +1 damage while pristine.
 1. Incendiary: adds burn 
 2. Toxic: adds poison 
 3. Destructive: converted to explosive splash (or adds +1 splash range)
@@ -158,7 +158,7 @@ export const perkData = {
         { name: "Hidden Gem", desc: "When you scavenge you also find a heavy junk item valued at 1d6x10c." },
         { name: "Chiropractor", desc: "When you cripple an enemy limb, you can cripple another different limb." },
         { name: "Built Different", desc: "Your limbs cannot be crippled." },
-        { name: "Saboteur", desc: "Your attacks always detonate volatile tiles with +1 stack. Traps you trigger are disarmed instead." },
+        { name: "Saboteur", desc: "All attacks are aimed shots when attacking terrain. Traps you trigger are disarmed instead." },
         { name: "Heavy Metal", desc: "Gain +1 energy defense for each heavy weapon you have." }
     ],
 
@@ -169,7 +169,7 @@ export const perkData = {
         { name: "Gotta Go Fast", desc: "Sprint moves +1 distance and if you do not attack it also grants you Defend." },
         { name: "Ninja", desc: "You can move while sneaking and can attempt to sneak on any terrain." },
         { name: "Guerrilla", desc: "Rubble is instead treated as cover for you." },
-        { name: "Sniper", desc: "Attacks ignore cover and weapons with long or extra long range gain +1 range." },
+        { name: "Sniper", desc: "Your ranged attacks ignore cover and obstructions." },
         { name: "Perfectionist", desc: "Restore Luck and heal 10% HP when you roll a critical success." },
         { name: "Jack of All Trades", desc: "Gain another Background and another Skill with different stats from your first Skill." },
         { name: "Quantum Clip", desc: "Each turn a random ammo type will not be consumed by your weapon attacks." },
@@ -291,7 +291,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     E2: { //boss action: Leap strike: short range move+slam 10+tier P short splash other. cooldown 1. 
-        label: "Beasts", notes: "special: lair (beast has defend and +2 dmg in lair) Loot: animal flesh", subs: [ 
+        label: "Beasts", notes: "special: lair (while beast is in lair, roll +1 attack dice and take -1 attack dice) Loot: animal flesh", subs: [ 
             { name: "Kappa", hp: 8, def: 14, notes: "5 X + madness, mid" }, //Sea creatures that spit volatile fluids and scream, resembles a lobster
             { name: "Wildcat", hp: 10, def: 19, notes: "7 P melee+bld, +1 spd" }, //wild cats, unchaged by evolution
             { name: "Raptor", hp: 12, def: 24, notes: " 8 P melee, grapple on 6, +1 spd" }, //lab grown dinosaurs
@@ -301,7 +301,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     E3: { //boss action: Spawn 4 eggs in short range around self. cooldown 1.
-        label: "Nesters", notes: "special: eggs, Loot: animal flesh", subs: [ // eggs have 50% to hatch into swarmer each round, swarmers have 0 armor, 1 HP, -1 dmg, no loot. standing on or attacking eggs breaks them
+        label: "Nesters", notes: "special: eggs, Loot: animal flesh", subs: [ // eggs have 50% to hatch into swarmer each round, swarmers have 0 armor, 1 HP, -1 dmg, no loot. Eggs can be stomped out in melee as an action or destroyed with aimed shot. 
             { name: "Gator", hp: 10, def: 12, notes: "6 P melee + bleed, grapple on 6" },
             { name: "Bubbler", hp: 12, def: 17, notes: "7 N short, regen 2: disabled 1 round by E dmg" }, //giant aggressive lobsters that spew high pressure bubbles
             { name: "Salamander", hp: 14, def: 22, notes: "8 X + burn, short" }, //Giant reptiles that spew fire
@@ -311,7 +311,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     E4: { //boss action: Spawn burrow in melee and immediately enter and exit elsewhere. cooldown 1. 
-        label: "Burrowers", notes: "special: burrow, Loot: animal flesh", subs: [//burrowers can enter or exit a burrow once per turn as a free action, all burrows are connected, cannot attack burrowed creatures. Burrows can be stomped out as an action or destroyed with explosive damage. 
+        label: "Burrowers", notes: "special: burrow, Loot: animal flesh", subs: [//burrowers can enter or exit a burrow once per turn as a free action, all burrows are connected, cannot attack burrowed creatures. Burrows can be stomped out in melee as an action or destroyed with aimed shot.  
             { name: "Silverfish", hp: 10, def: 12, notes: "5 P+R, melee, flies (cover vs melee)" },//Giant silverfish that fly
             { name: "Wolpertinger", hp: 12, def: 17, notes: "6 P+psn, melee, grapples on 6" }, //rodents of unusual size
             { name: "Ninetails", hp: 14, def: 22, notes: "3x7 N, melee, +1 spd" }, //foxes with electrified tails
@@ -321,17 +321,17 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     E5: { //boss action: fires 10+tier X Long artillery weapon. only loses 25% on full cripple. 
-        label: "Robots", notes: "special: explosive tile, loses 25% hp when crippled. Loot: Armor Scraps", subs: [
-            { name: "Police Bot", hp: 12, def: 16, notes: "7 N short" },
+        label: "Robots", notes: "special: sensors, loses 25% hp when hit by aimed shot. Loot: Armor Scraps, 1 random tech", subs: [ // sensors cause players to take +1 attack dice when within short range and cannot sneak in those areas. Sensors can be smashed in melee as an action or destroyed with aimed shot. 
+            { name: "Police Bot", hp: 12, def: 16, notes: "7 N short" }, //standard bipedal mechanized police
             { name: "Watchdog", hp: 16, def: 21, notes: "8 P melee + bleed, +1 spd" },//robotic home security dog
-            { name: "Medical Bot", hp: 20, def: 26, notes: "9 N + shock, short" }, //robot with 4 arms attached with several medical tools and coolant tanks, used in hospitals.
+            { name: "MedBot", hp: 20, def: 26, notes: "9 N + shock, short" }, //robot with 4 arms attached with several medical tools and coolant tanks, used in hospitals.
             { name: "Patriot", hp: 24, def: 31, notes: "2x9 X splash, long" }, //a mobile autonomous missile battery used for defense
             { name: "War Bot", hp: 28, def: 36, notes: "11 P+N mid" }, // armored robot with weaponized arms, each outfitted with rifles and lasers
             { name: "Annihilator", hp: 32, def: 41, notes: "13 N+R, long, recharge 1" } //robot with a contained mini quasar in its torso that emits high energy beams
         ]
     },
     E6: { //boss action: designate row or column to fire piercing lasers next round for mines damage. 
-        label: "Androids", notes: "special: hidden pulse mines. Loot: Tech Scrap", subs: [ // humanoid robots built for war and espionage, weapons are part of their bodies
+        label: "Androids", notes: "special: hidden pulse mines. Loot: Tech Scrap, 1 random tech", subs: [ // humanoid robots built for war and espionage, weapons are part of their bodies
             { name: "Sentry", hp: 10, def: 12, notes: "scaled energy weapons, 11N mines" },
             { name: "Patroller", hp: 12, def: 17, notes: "scaled energy weapons, 12N mines" },
             { name: "Trooper", hp: 14, def: 22, notes: "scaled energy weapons +1 dmg, 13N mines" },
@@ -341,7 +341,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     O1: { //boss action: apply effects of any two artifacts to long range. 
-        label: "Cultists", notes: "special: madness tile, uses mutated weapons, 1 also has random artifact. Loot: weapons, artifact, human flesh", subs: [ // mutated weapons = uses CHA to attack, damage converted to radiation
+        label: "Cultists", notes: "special: madness tile, uses mutated weapons, 1 also has random artifact. Loot: weapons, artifact, human flesh", subs: [ // mutated weapons = uses CHA to attack, damage converted to radiation. Madness tiles are mutated growths made from eyeballs that can be stomped out in melee as an action or destroyed with aimed shot. 
             { name: "Initiate", hp: 10, def: 8, notes: "scaled mutated weapons" },
             { name: "Acolyte", hp: 12, def: 13, notes: "scaled mutated weapons" },
             { name: "Disciple", hp: 14, def: 18, notes: "scaled mutated weapons +1 dmg" },
@@ -351,7 +351,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     O2: { //boss action: create cover on self and regenerate 1 shield (up to 3). 
-        label: "Drones", notes: "special: rubble, flies, have 3 shield (ignores first 3 damaging hits), Loot: Gun Scraps", subs: [ //robots deployed by aliens that look like biblically accurate angels
+        label: "Drones", notes: "special: rubble, flies, have 3 shield (ignores first 3 damaging hits), Loot: Gun Scraps, 1 random tech", subs: [ //robots deployed by aliens that look like biblically accurate angels
             { name: "Observer", hp: 10, def: 6,  notes: "2x5 N, mid" },
             { name: "Excavator", hp: 12, def: 11, notes: "2x6 X, mid" },
             { name: "Assimilator", hp: 14, def: 16, notes: "7 R+madness, short" },
@@ -360,18 +360,18 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
             { name: "Invader", hp: 20, def: 31, notes: "13 R splash+burn, long" }
         ]
     },
-    O3: { //boss action: create toxic zone on self and 1 adjacent tile that applies +2 dmg taken and -2 dmg dealt for players
-        label: "Revenants", notes: "special: cover, +1 spd, can't lose more than 3 HP per hit,  Loot: mutant flesh", subs: [ //dead humans that were reanimated into eldritch horrors
-            { name: "Lifemarked", hp: 10, def: 6, notes: "5 P+R melee, grapples on 6" },
-            { name: "Chaosmarked", hp: 12, def: 11, notes: "8 P + madness, melee" },
-            { name: "Toxinmarked", hp: 14, def: 16, notes: "9 R splash+poison other, melee" },
-            { name: "Bloodmarked", hp: 16, def: 21, notes: "10 P splash+bleed other, melee " },
-            { name: "Firemarked", hp: 18, def: 26, notes: "11 X splash+burn other, melee" },
-            { name: "Voltmarked", hp: 20, def: 31, notes: "12 N splash+shock other, melee" }
+    O3: { //boss action: create toxic zone on self short splash, players inside roll -1 attack dice and are attacked with +1 attack dice. cooldown 1. 
+        label: "Revenants", notes: "special: cover, +1 spd, can't lose more than 3 HP per hit, Loot: mutant flesh", subs: [ //dead humans that were reanimated into eldritch horrors
+            { name: "Lifemarked", hp: 8, def: 6, notes: "5 P+R melee, grapples on 6" },
+            { name: "Chaosmarked", hp: 10, def: 11, notes: "8 P + madness, melee" },
+            { name: "Toxinmarked", hp: 12, def: 16, notes: "9 R splash+poison other, melee" },
+            { name: "Bloodmarked", hp: 14, def: 21, notes: "10 P splash+bleed other, melee " },
+            { name: "Firemarked", hp: 16, def: 26, notes: "11 X splash+burn other, melee" },
+            { name: "Voltmarked", hp: 18, def: 31, notes: "12 N splash+shock other, melee" }
         ]
     },
     O4: { //boss action: create madness tile within short range 
-        label: "Aberrations", notes: "special: madness tile. regenerate 2 hp per round, Loot: mutant flesh", subs: [ //madness tile = start of each round, make madness roll if in area
+        label: "Aberrations", notes: "special: madness tile. regenerate 2 hp per round, Loot: mutant flesh", subs: [ 
             { name: "Fleshling", hp: 6, def: 12, notes: "7 P melee, grapples on 6" }, //a ball of slimy tentacles 
             { name: "Crawler", hp: 8, def: 17, notes: "8 R melee, ignores rubble, +1 spd" }, //giant centipede made out of human arms 
             { name: "Chimaera", hp: 10, def: 22, notes: "9 N/R+shock short, flies" }, //giant flying amalgamation of mouths that spits chemicals
