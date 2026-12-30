@@ -686,7 +686,7 @@ export const factions = [ // towns have 1d3 guards per player, rolled when gener
         desc: "Simple-life, rescue dregs of society/mutants, worship the aliens, theocracy, friendly, max tier cultist guards" //win con: +5 morale, wipe out The Metallion, final battle is with a random enemy faction minions + boss battle at the heart of corruption. Joins the heart to become agents of corruption. 
     },
     {
-        name: "The Sundered", //Faction that attempts to rebuild society as it was before.  Uses traditional representative republic government, beaurocratic processes, generally civilized and not violent. Slow to adapt, technologically stunted.
+        name: "The Sundered Republic", //Faction that attempts to rebuild society as it was before.  Uses traditional representative republic government, beaurocratic processes, generally civilized and not violent. Slow to adapt, technologically stunted.
         tag: "Weapons",
         desc: "Bureaucratic progressive society, republic, weary, max tier scavenger guards" // Win con: +4 morale, a second faction at +4 morale, collapse the golden path,  defeat heart of corruption
     },
