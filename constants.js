@@ -532,118 +532,141 @@ export const townDescriptors = [
 ];
 
 export const townQuests = [ //main quest rewards = 2d6 x 10c
-    { roll: 11, text: `"Rot from Within" – A trusted town member is secretly poisoning the townsfolk to 'cull the weak'. Expose them, join them, or take their place.` },
-    { roll: 12, text: `"Pilgrim Dreams" – Pilgrims have been arriving in town for weeks, drawn by dreams none of them can describe. They don't leave or sleep, just gather in a circle, waiting...` },
-    { roll: 13, text: `Wishing Well – Mysterious gifts appear in the bucket when retrieving water from the town well, and the town has made a religion out of it.` },
-    { roll: 14, text: `Investigate the Sabotage – Someone is sabotaging the town's equipment; find and stop them.` },
-    { roll: 15, text: `Secure the Power Source – The town's power source is failing; find a new one or repair the existing one involving X faction.` },
-    { roll: 16, text: `"The Price of Safety" – A settlement wants a massive wall built, but the only materials are sacred to a nearby X faction settlement.` },
-    { roll: 21, text: `Help the Farmers – Nearby river fueling agriculture has completely dried up. Determine the cause and fix it.` },
-    { roll: 22, text: `Recruit New Settlers – The town needs more people and is willing to give a signing bonus. recruit from nearby X faction town or convince locals to jump ship.` },
-    { roll: 23, text: `The Bad Doctor – A maddened scientist is performing experiments on the citizens, turning them into grotesque mutants. Join, stop, or improve the experiments. ` },
-    { roll: 24, text: `Feed the Hunger – The town hides a secret: they are reluctant cannibals suffering withdrawal.` },
-    { roll: 25, text: `"Little House on the Wasteland" – The town has a creepy reclusive family that doesnt seem to age. Always cheerful and wanting to invite visitors to their home. ` },
-    { roll: 26, text: `The Hunger – The town secretly practices cannibalism to survive — they want you to either join, forget what you saw, or help them stop.` },
-    { roll: 31, text: `Uprising – The impoverished workers of the town are rebelling against the wealthy elites. Choose a side.` },
-    { roll: 32, text: `The Dark Spire – A mysterious spire has burst from the ground in the middle of town. Find a way to the top to learn its secrets.` },
-    { roll: 33, text: `Recover Lost Technology – Rumors say a nearby X faction settlement has valuable tech buried under their town. help retrieve it or activate it for the others.` },
-    { roll: 34, text: `Stolen resources" – Raiders from X faction stole resources needed to establish a thriving colony. Infiltrate and recover, or help them create a new life` },
-    { roll: 35, text: `Investigate the Crime – A returning scavenger brought back an alien device that is causing problems. disable it, bury it, or take it for yourself. `},
-    { roll: 36, text: `"The Betrayer" – A spy from nearby X faction settlement is has inflitrated the town. Help them sabotage, sell them out, or use them as leverage.` },
-    { roll: 41, text: `Convince the Skeptics – Some townsfolk doubt an important discovery; win them over.` },
-    { roll: 42, text: `Ghost in the Shell – A faulty AI controls the town's infrastructure and has started locking people in for "safety violations".` },
-    { roll: 43, text: `"The Guilty Innocent" – A beloved hero is secretly guilty; expose or protect them.` },
-    { roll: 44, text: `"Minor Miner" – An old mine nearby collapsed years ago but sounds of children can be heard coming from within.` },
-    { roll: 45, text: `"The Arena" – A Group of youngsters built a combat arena in town, attracting riffraff. shut it down, bet on the winner, or join in the fun.` },
-    { roll: 46, text: `The Long Penance – A town elder is starving the people as a form of religious penance.  Expose them, help them, or take their place..` },
-    { roll: 51, text: `"The Trade" – Town has captives from a nearby X faction settlement they are at war with. Need to broker an exchange for their own captives back.` },
-    { roll: 52, text: `Investigate the Ruins – Strange activity reported in nearby ruins, it is currently being looted by X faction who do not want to share.` },
-    { roll: 53, text: `"AI Overlord" – An AI controls a town and won't let workers take breaks or leave. Find a way to stop the AI from ruining the town.` },
-    { roll: 54, text: `Quell the Rebellion – A group of townsfolk plan a rebellion; some want to stay with the current leaders and some want to splinter to X faction. Choose a side.` },
-    { roll: 55, text: `The Disappearing – Many townsfolk exploring near X faction settlement nearby never come back. find out why. ` },
-    { roll: 56, text: `Heal the Injured – Several citizens need medical supplies urgently. There is a nearby settlement of X faction that may be able to help` },
-    { roll: 61, text: `Protect the Scavengers – Escort a scavenger party to a nearby ruins inhabited by a difficult enemy.` },
-    { roll: 62, text: `"New Gods of the Old World" – The town worships a nuclear bomb that sits unexploded and unstable in the middle of town. It may not be completely dormant...` },
-    { roll: 63, text: `New Sherrif in Town – A group of mercenaries are offering suspicious "protection". Investigate whether it's a shakedown, a genuine threat, or a trap.` },
-    { roll: 64, text: `Hostile Neighbors – A nearby X faction settlement terrorizes the town; eliminate or negotiate.` },
-    { roll: 65, text: `Refugee Crisis - Several refugees have come to the town but are not being accepted in due to lack of resources. resolve the conflict. ` },
-    { roll: 66, text: `Find the Missing Civilian – A key figure has gone missing in a maze-like network of sewer tunnels under the town. Find them without getting lost or learn the truth.` }
+    { roll: 11, text: `"Rot from Within" – A trusted healer is seeding townsfolk with a fungus that culls the weak and hardens the survivors. Expose them, or refine the strain into a defense against plague.` },
+    { roll: 12, text: `"Pilgrim Dreams" – Sleepless pilgrims stand in a circle, dreaming aloud the blueprints of an impossible wall. Record the design and gather materials before their minds give out.` },
+    { roll: 13, text: `"Wishing Well" – The town well returns offerings as strange weapons, and X faction wants the water for itself. Hold the well and learn what it wants in trade.` },
+    { roll: 14, text: `"Teeth in the Gears" – Something is chewing through the water purifier at night. Hunt it down and use its acid-proof hide to armor the machinery.` },
+    { roll: 15, text: `"The Beating Generator" – The failing reactor has begun to pulse like a heart. Descend beneath it and feed or rewire it to power the town's defense turrets.` },
+    { roll: 16, text: `"The Price of Safety" – The only stone strong enough for a town wall is a humming monolith sacred to X faction. Quarry it, bargain for it, or steal it.` },
+    { roll: 21, text: `"The Dry River" – Something vast upstream is drinking the river. Drive it off or bind it, then claim the water and fertile silt for the farms.` },
+    { roll: 22, text: `"The Faceless Recruits" – Skilled wanderers with no memories wait at the edge of town. Discover what they are and whether they can safely swell the militia.` },
+    { roll: 23, text: `"The Bad Doctor" – A mad surgeon offers to graft eldritch organs onto the town guard, but X faction holds the specimens he needs. Secure them, or end his work and seize his lab.` },
+    { roll: 24, text: `"The Endless Harvest" – A pulsing meat-root under the granary could end hunger forever. Cultivate it safely before its cravings spread to those who eat it.` },
+    { roll: 25, text: `"Little House on the Wasteland" – An ageless, cheerful family owns a seed vault that never spoils. Earn, trade, or take their seeds without becoming a permanent guest.` },
+    { roll: 26, text: `"The Iron Congregation" – X faction worships a buried war machine that whispers at night. Beat them to it and wake it for the town, or strip it for weapons.` },
+    { roll: 31, text: `"Forge of Voices" – Workers are revolting over a forge that makes superb weapons but murmurs their secrets. Settle the revolt and get the forge running safely.` },
+    { roll: 32, text: `"The Dark Spire" – A spire has burst from the town square. Climb it and turn its all-seeing eye into an early warning system.` },
+    { roll: 33, text: `"Buried Arsenal" – A pre-war armory lies under X faction land, sealed inside something that grew around it. Cut it open and haul the weapons home first.` },
+    { roll: 34, text: `"The Caravan That Returned" – A long-lost supply caravan walks back into town, its crew fused to the cargo. Recover the supplies and decide what to do with the crew.` },
+    { roll: 35, text: `"Borrowed Stars" – A scavenger brought home an alien device that bends light and minds. Stabilize it as a shield generator before it rewrites the townsfolk.` },
+    { roll: 36, text: `"The Betrayer" – An X faction spy is copying the town's defenses, but something else speaks through them. Turn the spy and use them to steal X faction's weapon plans.` },
+    { roll: 41, text: `"The Black Salt" – A crystal that wards off horrors grows in a nearby crater. Convince the fearful townsfolk, then mine it to coat walls and blades.` },
+    { roll: 42, text: `"Ghost in the Shell" – The town AI has gone mad from hearing voices in the static and locked down the workshops. Cure or replace its core to restore automated production.` },
+    { roll: 43, text: `"The Guilty Innocent" – The town hero's victories come from a cursed rifle that feeds on friends, and X faction has proof. Recover the evidence and decide who wields the gun.` },
+    { roll: 44, text: `"Minor Miner" – Children's voices call from a collapsed mine rich in ore. Reopen it, face whatever is mimicking them, and supply the town's smiths.` },
+    { roll: 45, text: `"The Arena" – Youngsters are pitting captured horrors against each other for sport. Turn the arena into a training ground and harvest the beasts for gear.` },
+    { roll: 46, text: `"Eyes in the Orchard" – X faction grows fruit that grants night sight, and the trees watch back. Trade for, steal, or burn-and-salvage cuttings for your sentries.` },
+    { roll: 51, text: `"The Trade" – A hollow-voiced collector holds your engineers, who have seen how to build the impossible. Bargain for them or break them out.` },
+    { roll: 52, text: `"Bones of the Old Guard" – Suits of power armor stand in nearby ruins, their dead wearers still on patrol. Lay them to rest and bring the armor home.` },
+    { roll: 53, text: `"AI Overlord" – An AI running X faction's factory works them without rest and offers your town the same bargain. Seize the factory, free the workers, or renegotiate.` },
+    { roll: 54, text: `"The Tide Glass" – A mirror shows attacks a day before they happen, but each viewing takes a memory. Build a watchtower around it and choose who must look.` },
+    { roll: 55, text: `"The Singing Scrap" – A field of living metal mends itself and lures salvagers to stay forever. Plug your ears and harvest enough to make self-repairing defenses.` },
+    { roll: 56, text: `"Blood of the Deep" – A black ichor heals any wound, and X faction controls the only spring. Secure a supply for your infirmary through trade, stealth, or force.` },
+    { roll: 61, text: `"Hive Salvage" – Escort scavengers into a ruin occupied by something that nests in old machinery. Clear it and recover the parts for a new workshop.` },
+    { roll: 62, text: `"New Gods of the Old World" – The town worships an unexploded bomb that has begun to hatch. Contain it and turn its core into a weapon or power source.` },
+    { roll: 63, text: `"New Sheriff in Town" – Mercenaries with shadows that move on their own offer protection, and X faction wants to hire them too. Win them over, or take their secrets and arms.` },
+    { roll: 64, text: `"The Leash" – A colossal beast passes nearby every full moon. Build the lure and recover the control collar to make it the town's guardian.` },
+    { roll: 65, text: `"Refugee Crisis" – Refugees carry craft knowledge and something that followed them here. Cleanse the threat and put their skills to work for the town.` },
+    { roll: 66, text: `"Beneath the Sewers" – A missing engineer found a living tunnel network linking the town to X faction. Rescue them and claim the tunnels as a supply route before the rival does.` }
 ];
 
 export const professionQuests = { // prof quest rewards = 2d6 x 5c
-    Technician: [
-        "Wire & Will – Restore a militia’s failing weapons to better prepare their defenses.",
-        "Too Intact – Repair or destroy a pre‑war weapon that steals something undefinable from anyone who touches it.",
-        "Locked Stock – Diagnose why a guard's entire arsenal jammed up while they were on duty."
-    ],
-
-    Mechanic: [
-        "Fused & Failing – Separate armor fused to a soldier’s skin before infection spreads.",
-        "Hollow Guest – Investigate armor containing something alive that has reshaped the metal around itself.",
-        "Silent Impact – Restore armor ruined from the inside out after an attack that left no exterior marks."
-    ],
-
-    Farmer: [
-        "Poison Harvest – Purify irradiated grain before the next generation mutates beyond recovery.",
-        "Dependency Plot – Cross breed mutated plants with clean ones to produce a higher yield plant.",
-        "Forest Slump – Track down what’s killing the local mutated trees the town uses for medicine."
-    ],
-
-    Chef: [
-        "Cold Burn – Convert flesh into fuel to keep a starving noise generator keep the shadows at bay.",
-        "Sacred Cuts – Triage the towns infected meat supply into fuel before the town’s generator collapses.",
-        "Unquiet Flesh – Harvest meat from a creature that shouldn’t exist but could feed the town."
-    ],
-
-    Exterminator: [
-        "Mercy Hunter – Track a creature killing only the vulnerable and end its unnatural pattern.",
-        "Below the Boards – Clear a nest beneath the settlement before anyone learns how deep it goes.",
-        "Should’ve Killed It – Execute a captured threat that is moments from breaking containment."
-    ],
-
-    Guard: [
-        "Wrong Caliber – Convert ammunition so the militia can face an imminent threat.",
-        "Mismatch Cache – Make a weapons cache useful despite none of the ammo matching the guns.",
-        "On the Move – Convert Large Rounds to small mid‑journey to keep a convoy armed and moving."
-    ],
-
-    Plumber: [
-        "Pipeborn – Purify a town’s water after something crawled up through the pipes and fouled it.",
-        "Shared Poison – Clean enough water for three settlements caught in a faction’s power play.",
-        "Ghost Filter – Repair a half‑living filtration system producing clean but unsettlingly luminescent water."
+    Hunter: [
+        "Bad Pet – A caged horror is breaking loose. Wrestle it down and finish it. | Stat: STR",
+        "Night Visitor – Something quick scratches at a sickhouse window. Shoot it before it skitters off. | Stat: AGI",
+        "Below the Boards – A tavern floor is breathing. Crawl under and outlast the stench while clearing the nest. | Stat: END",
+        "Wrong Tracks – Something leaves footprints that walk backward. Work out where its den really is. | Stat: INT",
+        "Borrowed Voice – A creature lures folk with loved ones' voices. Talk it into the open. | Stat: CHA"
     ],
 
     Doctor: [
-        "Shifting Symptoms – Synthesize a treatment for an illness that manifests differently in every patient.",
-        "Broken Dependency – Convert meds to undermine a faction’s monopoly without harming dependent patients.",
-        "Triage Alchemy – Turn a field hospital’s surplus into what’s desperately needed before patients die waiting."
+        "Second Pulse – Something beats under a trader's skin. Pin him down and pull it out. | Stat: STR",
+        "Extra Eye – A girl woke with an eye on her palm. Remove it with a steady hand. | Stat: AGI",
+        "Long Vigil – A guard will change if he falls asleep tonight. Stay up and keep him awake. | Stat: END",
+        "Mirrored Organs – A patient's insides have rearranged. Diagnose what's gone wrong. | Stat: INT",
+        "Fog Talk – A scout won't stop describing what he saw. Calm him before others start seeing it. | Stat: CHA"
+    ],
+
+    Mechanic: [
+        "Fused & Failing – A drifter's armor is growing into her skin. Pry it free. | Stat: STR",
+        "Hollow Guest – Something nests in a merchant's breastplate. Snatch it out before it burrows deeper. | Stat: AGI",
+        "Furnace Heart – A boiler screams when shut off. Endure the heat and patch it while it runs. | Stat: END",
+        "Silent Impact – A scout's armor is cracked only on the inside. Find the flaw and fix it. | Stat: INT",
+        "Reluctant Parts – A junk dealer's spare parts hum, and he won't sell. Convince him. | Stat: CHA"
+    ],
+
+    Farmer: [
+        "Forest Slump – A family's medicine tree weeps black sap. Chop out the rot. | Stat: STR",
+        "Crawling Seeds – A sack of seeds has sprouted legs. Catch them before they reach the soil. | Stat: AGI",
+        "Long Furrow – A field must be turned before moonrise or it wakes. Plow until it's done. | Stat: END",
+        "Poison Harvest – A widow's grain has started whispering. Purify one sack. | Stat: INT",
+        "Thirsty Vine – A gardener's vine keeps asking for blood. Persuade it to settle for water. | Stat: CHA"
+    ],
+
+    Chef: [
+        "Thick Hide – A trader's impossible beast has a shell like iron. Butcher it. | Stat: STR",
+        "Sacred Cuts – A butcher's meat still twitches. Carve away the bad parts before they spread. | Stat: AGI",
+        "Taste Test – A stew may be changing those who eat it. Sample it and keep it down. | Stat: END",
+        "Cold Burn – A hermit's noise machine keeps shadows away. Render spoiled meat into fuel for it. | Stat: INT",
+        "Last Supper – A grieving man will only eat a dish his dead wife made. Coax the recipe from him and cook it. | Stat: CHA"
+    ],
+
+    Soldier: [
+        "Heavy Load – A peddler's humming rounds draw things in. Haul the crate to a safe pit. | Stat: STR",
+        "Quick Hands – A guard's rifle is sprouting teeth. Strip it before it bites. | Stat: AGI",
+        "Dead Watch – A post has been whispering to its sentries. Stand one full shift there. | Stat: END",
+        "Wrong Caliber – A guard's ammo has slowly changed size. Convert it back. | Stat: INT",
+        "Cold Feet – A recruit swears his shadow salutes late. Talk him back onto the wall. | Stat: CHA"
+    ],
+
+    Plumber: [
+        "Stuck Valve – Something is holding a water valve shut from the other side. Force it open. | Stat: STR",
+        "Pipeborn – Something crawled up a bathhouse drain. Catch it before it slips back down. | Stat: AGI",
+        "Deep Clog – A cistern is choked with pale hair. Dive in and clear it. | Stat: END",
+        "Ghost Filter – A still-keeper's filter makes glowing water. Fix it. | Stat: INT",
+        "Bad Blood – Two neighbors blame each other for a well that tastes of nightmares. Settle them so you can clean it. | Stat: CHA"
+    ],
+
+    Chemist: [
+        "Stubborn Root – A rare remedy needs a stone-hard root crushed. Grind it down. | Stat: STR",
+        "Volatile Vial – A leaking flask ripples toward anyone nearby. Seal it without spilling a drop. | Stat: AGI",
+        "Fume Hood – A cellar lab is thick with dreaming vapor. Hold your wits and clear it out. | Stat: END",
+        "Shifting Symptoms – A trader's cough changes each time it's named. Brew a remedy. | Stat: INT",
+        "Gentle Dose – A man takes meds to stop hearing the deep. Convince him to accept a safer mix. | Stat: CHA"
     ],
 
     Scientist: [
-        "Airborne Error – Create an antidote for a mutagen spreading through contact rather than use.",
-        "Last Formula – Combine a dying researcher’s raw chems into the breakthrough they couldn’t finish.",
-        "Chemical Leverage – Create a pesticide to protect crops from a rampant blight."
+        "Sealed Specimen – A jar holding something patient is rusted shut. Wrench it open for study. | Stat: STR",
+        "Skittering Sample – A specimen has escaped its tray. Catch it unharmed. | Stat: AGI",
+        "Exposure Trial – An antidote needs testing near a mutagen. Withstand the dose while you record it. | Stat: END",
+        "Last Formula – A dying recluse needs her last chems combined. Finish the mix. | Stat: INT",
+        "Secret Notes – A nervous researcher hides a blight cure. Persuade her to share it. | Stat: CHA"
     ],
 
     Engineer: [
-        "Old War, New Targets – Disable a reactivated defense system still fighting a decades‑old conflict.",
-        "Becoming – Stabilize self‑repairing alien tech that keeps rebuilding itself into something new.",
-        "Coordinated Collapse – Restore a settlement’s power grid after a storm damaged important infrastructure."
+        "Fallen Beam – A beam etched with strange marks pins a homestead's generator. Lift it off. | Stat: STR",
+        "Old War, New Targets – A turret tracks things only it can see. Slip past its aim and shut it off. | Stat: AGI",
+        "Humming Core – A buried motor makes bones ache. Work beside it long enough to silence it. | Stat: END",
+        "Becoming – A child's alien toy keeps rebuilding itself bigger. Stabilize it. | Stat: INT",
+        "Talking Lock – A door mechanism asks questions before it opens. Sweet-talk your way in. | Stat: CHA"
     ],
 
     Tailor: [
-        "Wrong Materials – Convert scrap into the right components to seal a breach before nightfall.",
-        "Improvised Mod – Produce a rare scrap type needed for a weapon upgrade using only local junk.",
-        "Break the Monopoly – Publicly convert scrap to undermine a faction’s stranglehold on supply."
+        "Tough Stitch – A coat made of unknown hide breaks needles. Force the seams closed. | Stat: STR",
+        "Living Thread – A spool keeps wriggling free. Stitch a ward with it before it escapes. | Stat: AGI",
+        "All Nighter – A door seal must be sewn before the next nightfall. Work through without rest. | Stat: END",
+        "Improvised Mod – A duelist needs a rare scrap. Make it from local junk. | Stat: INT",
+        "Break the Monopoly – A stall owner is squeezed on scrap. Win the crowd over to her side. | Stat: CHA"
     ],
 
     Electrician: [
-        "Grid Hunger – Manage cell conversions before a half‑active pre‑war grid drains the town dry.",
-        "Unknown Charge – Convert Cells to power an alien device and decide whether it should be used.",
-        "Drain Below – Identify what’s consuming electrical charge through walls and distance—and whether stopping it is wise."
+        "Dead Crank – A seized dynamo powers a family's only lamp against the dark. Crank it free. | Stat: STR",
+        "Live Wire – A thrashing cable moves like a serpent. Grab it and ground it. | Stat: AGI",
+        "Shock Work – A fence must stay live while repaired. Take the jolts and finish the job. | Stat: END",
+        "Drain Below – Batteries die whenever something hums under a floor. Trace and cut the drain. | Stat: INT",
+        "Hungry Machine – A vending machine speaks and is draining a shop's cells. Bargain with it to stop. | Stat: CHA"
     ]
 };
-
 
 // ===== FACTIONS =====
 export const factions = [ // towns have 1d3 guards per player, rolled when generating the town. total population is 6d6. 
@@ -660,7 +683,7 @@ export const factions = [ // towns have 1d3 guards per player, rolled when gener
     {
         name: "The Listeners", //Faction that belives the aliens are benevolent and accept mutation as a gift from the divine, society mostly consists of friendly mutated creatures and those who want to help them. Often require indoctrination/baptism to join, and rules to follow. 
         tag: "Water",
-        desc: "Simple-life, rescue dregs of society/mutants, worship the aliens, theocracy, friendly, max tier cultist guards" //win con: +5 morale, final battle is with an enemy faction minions + boss battle at the heart of corruption. Joins the heart to become agents of corruption. 
+        desc: "Simple-life, rescue dregs of society/mutants, worship the aliens, theocracy, friendly, max tier cultist guards" //win con: +5 morale, wipe out The Metallion, final battle is with an enemy faction minions + boss battle at the heart of corruption. Joins the heart to become agents of corruption. 
     },
     {
         name: "The Sundered", //Faction that attempts to rebuild society as it was before.  Uses traditional representative republic government, beaurocratic processes, generally civilized and not violent. Slow to adapt, technologically stunted.
