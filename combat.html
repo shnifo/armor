@@ -108,7 +108,7 @@
   }
   #statblocks {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
     gap: 4px;
     margin: 0 0 10px;
     font-size: 12px;
@@ -126,7 +126,7 @@
   .stats { flex: 1; min-width: 0; }
   .stat-row { display: flex; align-items: center; gap: 3px; margin-bottom: 3px; }
   .stat-row b { min-width: 22px; }
-  .statblock input, .statblock textarea {
+  .statblock input {
     box-sizing: border-box;
     background: #1e1e1e;
     color: white;
@@ -148,7 +148,6 @@
     box-sizing: border-box;
     display: block;
     width: 100%;
-    resize: vertical;
   }
   .statblock .calc {
     width: 48px;
@@ -378,9 +377,8 @@
       stats.className = "stats";
       stats.appendChild(row);
 
-      const attack = document.createElement("textarea");
+      const attack = document.createElement("input");
       attack.className = "attack";
-      attack.rows = 2;
       attack.value = fillScaledItems(subtype.notes || "");
       attack.title = "Attack";
       attack.setAttribute("aria-label", "Attack");
@@ -456,8 +454,10 @@
       .map(input => input.value);
     tracker.innerHTML = "";
 
+    const rolls = Array.from({ length: monsters }, () => rollDie(6) + rollDie(6))
+      .sort((a, b) => b - a);
     for (let i = 1; i <= monsters; i++) {
-      const roll = rollDie(6) + rollDie(6);
+      const roll = rolls[i - 1];
       tracker.appendChild(initiativeEntry(`#${i}`, roll, false, i));
     }
     for (let i = 1; i <= players; i++) {
