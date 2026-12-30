@@ -6,7 +6,7 @@ export const armorTable = [ /* crit = Gain random augmented effect. Augments add
 4. Water: Heal 10% after initiative and after being crit
 5. Wind: Gain cover against melee attacks 
 6. Dark: Enemies on your tile are considered to be in rubble   */ 
-    { roll: 2, text: "Junk armor: +5 def, 60c" },
+    { roll: 2, text: "Junk armor: +5 def, 60c" }, 
     { roll: 3, text: "Scrap armor: +6 def, 70c" },
     { roll: 4, text: "Leather armor: +7 def, 80c" },
     { roll: 5, text: "Chain armor: +8 def, 90c" },
