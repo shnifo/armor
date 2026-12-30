@@ -113,7 +113,7 @@ export const recipeTable = [ //gain a random magazoine on crit scavenge, unlocki
     { book: "Gunsmith Magazine", recipe: "1 Tech Scrap + weapon = Overclock mod: +1 dmg, cannot get aimed shots except from crits. " },
     { book: "Gunsmith Magazine", recipe: "1 Armor Scrap + gun + melee/fist = gunblade mod: -1 dmg to both, combine weapons, can attack with both weapons in same action" },
     { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 Armor Scrap = 1 molatov: 9 X Splash+burn, mid, STR, 25c" },
-    { book: "Apocalypse Cookbook", recipe: "1 fuel + 3 water/rations = 3 cleaner water/rations (irradiated > dirty > clean)" },
+    { book: "Apocalypse Cookbook", recipe: "1 fuel + 3 water/rations = 3 cleaner water/rations (Corrupted > tainted > clean)" },
     { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 animal flesh = 1 stimpak" },
     { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 mutant flesh = 1 ambrosia" },
     { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 human flesh = 1 adrenaline" },
@@ -180,7 +180,7 @@ export const perkData = {
     ENDURANCE: [
         { name: "Mirror Force", desc: "When you lose HP while Defending or from a crit, the attacker loses the same amount." },
         { name: "Fast Metabolism", desc: "Gain +10 max HP, and when ailment stacks on you are halved, they are removed instead." },
-        { name: "Acquired Taste", desc: "Treat irradiated food and drink as dirty instead." },
+        { name: "Acquired Taste", desc: "Treat Corrupted food and drink as tainted instead." },
         { name: "Second Wind", desc: "Status removal effects are twice as effective when the affected status is above 5." },
         { name: "All-nighter", desc: "You can scavenge a settlement instead of sleeping." },
         { name: "Glorious Evolution", desc: "Serum lasts two days and suppresses the effects of statuses above 5." },
@@ -203,7 +203,7 @@ export const perkData = {
         { name: "Mastermind", desc: "All Influence effects can be used in place of one another." },
         { name: "Rare Hunter", desc: "Gain +1 reroll for scavenged loot or +3 rerolls if it was a critical success." },
         { name: "Box of Scraps", desc: "You can repair items without a workbench." },
-        { name: "Alchemist", desc: "When you repair an artifact or mutate a weapon, generate 2 dirty water." },
+        { name: "Alchemist", desc: "When you repair an artifact or mutate a weapon, generate 2 tainted water." },
         { name: "Magnetic Field", desc: "Gain +1 radiation defense for every 2 Tech items you have." }
     ],
 
@@ -226,13 +226,13 @@ export const perkData = {
 export const backgroundData = [
     { name: "Hunter", desc: "Repairing weapons takes 1 fewer scrap and does not require a roll." },
     { name: "Mechanic", desc: "Repairing armor takes 1 fewer scrap and does not require a roll." },
-    { name: "Farmer", desc: "You can purify rations 3:2 (irradiated → dirty → clean)." },
+    { name: "Farmer", desc: "You can purify rations 3:2 (Corrupted → tainted → clean)." },
     { name: "Chef", desc: "You can convert any 2 flesh into 1 Fuel." },
     { name: "Doctor", desc: "You can convert 2 Armor Scraps into 1 Bandage." },
     { name: "Soldier", desc: "You can convert Gun Scraps into Small Rounds and 3 Small Rounds ↔ 2 Large Rounds." },
-    { name: "Plumber", desc: "You can purify water 3:2 (irradiated → dirty → clean)." },
+    { name: "Plumber", desc: "You can purify water 3:2 (Corrupted → tainted → clean)." },
     { name: "Chemist", desc: "You can convert any 3 Medicine into 2 of another Medicine." },
-    { name: "Scientist", desc: "You can convert any 3 irradiated items into 1 Serum." },
+    { name: "Scientist", desc: "You can convert any 3 corrupted items into 1 Serum." },
     { name: "Engineer", desc: "Repairing technology takes 1 fewer scrap and does not require a roll." },
     { name: "Tailor", desc: "You can convert any 3 scrap into 2 of another scrap." },
     { name: "Electrician", desc: "You can convert Tech Scraps into Energy Cells and 3 Energy Cells ↔ 2 Energy Cores." }
@@ -267,7 +267,7 @@ export const RuinsTable = { // abundant = +1 to roll, +1 reroll, and no multi-sc
     51: "Stadium: Generates a settlement 3 hexes away from one of three random factions.",
     52: "Observatory: Generates a Ruins from 5 choices 3 hexes away.",
     53: "Airport: Pay 10c per player to fast travel to any cleared hex.",
-    54: "Resort: Generates adjacent irradiated lake (+1 Mutation each way) with uninhabited island (+3 to scavenging). use breatherator to avoid Mutation.",
+    54: "Resort: Generates adjacent corrupted lake (+1 Mutation each way) with uninhabited island (+3 to scavenging). use breatherator to avoid Mutation.",
     55: "Subway: Generates another Subway 5 hexes away. You can fast travel between cleared Subways.",
     56: "Laboratory: Contains a random Serum roll.",
     61: "Hospital: Scavenging meds is abundant.",
@@ -407,10 +407,10 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
 //{ name: "Gamaculazoth", hp: 50, def: 40, notes: "15 P/N/X/R+ailment, long line splash, spawns eye within long, eye: shove melee 1/turn. aimed shot to destroy." }
 //{ name: "Unguivorathul", hp: 50, def: 40, notes: " 15 P/N/X/R+ailment all targets within mid, spawns hands within long, hand: grapple 1/turn. aimed shot to destroy." }
 
-export const rationTypes = ["Armor/Clean", "Gun/Dirty", "Tech/Irradiated"];
+export const rationTypes = ["Armor/Clean", "Gun/Tainted", "Tech/Corrupted"];
 //crit workbench: scraps of your choice and a plant. 
-//crit water: all waters upgraded 1 tier: irradiated->dirty->clean->healthy, also find offering bowl covered in eyes. insert up to 10 of any flesh, including your own (+1 injury): converts 2:1 eldritch coin (fleshy coin made from a flattened eyeball)
-//crit food: all food upgraded 1 tier: irradiated->dirty->clean->healthy, also find sculpted from several dismembered hands. insert up to 9 flesh, including your own (+1 injury): converts 3:1 to eldritch candle (candle made from a fleshy finger)
+//crit water: all waters upgraded 1 tier: corrupted->tainted->clean->healthy, also find offering bowl covered in eyes. insert up to 10 of any flesh, including your own (+1 injury): converts 2:1 eldritch coin (fleshy coin made from a flattened eyeball)
+//crit food: all food upgraded 1 tier: corrupted->tainted->clean->healthy, also find sculpted from several dismembered hands. insert up to 9 flesh, including your own (+1 injury): converts 3:1 to eldritch candle (candle made from a fleshy finger)
 //artifacts look like fleshy geometric shapes covered in eyes, mouths, and being cradled by a pair of hands. Assemble all 6 pristine relics to create a ritual circle that consumes them to manifest a messenger who will imbue each player with any perk ignoring stat limits. 
 export const artifacts = [ // "action to use, reduce cost equal to roll. While pristine, -1 HP cost. Crit = trigger twice. Can spend 20 HP to repair, or to mutate a weapon into a CHA rad damage weapon. 
     {name: "Red Artifact", effect: "Cripple a creature, 6 HP, mid, 100c"},
@@ -479,10 +479,10 @@ export const complications = [ //When rolling complications, if the bracketed te
     ["+1/2 Fatigue", "END", "Low oxygen area (breatherator)"],
     ["+1/2 Fatigue", "STR", "Exhaustion from climbing elevator shafts (generator)"],
     ["+1/2 Mutation", "STR", "Scavenge through heavy toxic waste barrel dump (autojacker)"],
-    ["+1/2 Mutation", "END", "Treks through irradiated water (breatherator)"],
+    ["+1/2 Mutation", "END", "Treks through corrupted water (breatherator)"],
     ["+1/2 Mutation", "AGI", "Navigating large area full of radiation (illuminator)"],
     ["+1/2 Mutation", "CHA", "encounter Wandering radiation cleanup bots (hackerator)"],
-    ["+1/2 Mutation", "END", "Loot is buried in an irradiated area (hammerator)"],
+    ["+1/2 Mutation", "END", "Loot is buried in an corrupted area (hammerator)"],
     ["+1/2 Mutation", "INT", "activate radiation filtration system (generator)"],
     ["+1/2 Injury", "INT", "Able to hack and disable a security turret (hackerator)"],
     ["+1/2 Injury", "AGI", "Have to squeeze through tight gap (hammerator)"],
@@ -726,7 +726,7 @@ export const npcTable = [
   { roll: 43, name: "Scarred Pit Fighter", desc: "Proud of every scar, constantly seeks challenges, loves to duel." },
   { roll: 44, name: "Injured Veteran", desc: "Always talking about their battles, drinks to remember, and to forget." },
   { roll: 45, name: "Animal Whisperer", desc: "Has a pet, talks to animals as if they respond." },
-  { roll: 46, name: "Irradiated Prophet", desc: "Speaks in riddles, claims radiation gives him true visions." },
+  { roll: 46, name: "corrupted Prophet", desc: "Speaks in riddles, claims radiation gives him true visions." },
   { roll: 51, name: "Hoarder", desc: "Collects all manner of junk, claims it has value and use." },
   { roll: 52, name: "Traveling Preacher", desc: "Member of the cult that rambles about aliens being real." },
   { roll: 53, name: "Retired Raider", desc: "Heavily scarred. Calm now, but still jittery, misses the savage life." },
@@ -778,8 +778,8 @@ export const miscTable = [
   { name: "Weapon Scrap",  effect: "Repair weapon, 5c" }, 
   { name: "Tech Scrap",  effect: "Repair tech, 5c" },
   { name: "Clean Flesh",  effect: "-1 Hunger, 5c" },    
-  { name: "Animal Flesh",  effect: "-1 Hunger, dirty, 5c" },
-  { name: "Mutant Flesh",  effect: "-1 Hunger, -1 Injury, irradiated, 5c" },
+  { name: "Animal Flesh",  effect: "-1 Hunger, tainted, 5c" },
+  { name: "Mutant Flesh",  effect: "-1 Hunger, -1 Injury, corrupted, 5c" },
   { name: "Human Flesh",   effect: "-1 Hunger, addictive, 5c" },
   { name: "Eldritch Coin",   effect: "Reroll 1 die from ANY roll except critical successes, 20c" },
   { name: "Eldritch Candle",  effect: "Make a stat roll result a 6 instead of rolling, 30c" },
@@ -789,12 +789,12 @@ export const miscTable = [
 ];
 
 export const rationWaterTable = [
-  { name: "Irradiated Water",  effect: "-1 Thirst, +1 Mutation, 5c" },
-  { name: "Dirty Water",       effect: "-1 Thirst, END save or +1 Mutation, 5c" },
+  { name: "Corrupted Water",  effect: "-1 Thirst, +1 Mutation, 5c" },
+  { name: "Tainted Water",       effect: "-1 Thirst, END save or +1 Mutation, 5c" },
   { name: "Clean Water",       effect: "-1 Thirst, 5c" },
   { name: "Healthy Water",     effect: "-1 Thirst, -1 Fatigue, +10% HP, 10c" },
-  { name: "Irradiated Ration", effect: "-1 Hunger, +1 Mutation, 5c" },
-  { name: "Dirty Ration",      effect: "-1 Hunger, END save or +1 Mutation, 5c" },
+  { name: "Corrupted Ration", effect: "-1 Hunger, +1 Mutation, 5c" },
+  { name: "Tainted Ration",      effect: "-1 Hunger, END save or +1 Mutation, 5c" },
   { name: "Clean Ration",      effect: "-1 Hunger, 5c" },
   { name: "Healthy Ration",    effect: "-1 Hunger, -1 Mutation, +10% HP, 10c" },
   
