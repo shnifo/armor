@@ -671,14 +671,14 @@ export const professionQuests = { // prof quest rewards = 2d6 x 5c
 // ===== FACTIONS =====
 export const factions = [ // towns have 1d3 guards per player, rolled when generating the town. total population is 6d6. 
     {
-        name: "The Metallion", //Militaristic faction that vows to retake the wasteland by building the ultimate machine to assert control over the commoners. Strong dislike of mutated creatures and the weak. government runs on promotion through contribution towards the goal. secretly lead by a metalmorph that wants to use the alien tech for himself.  
+        name: "The Metallion", //Militaristic faction that vows to retake the wasteland by building asserting militray dominance. Strong dislike of mutated creatures and the weak. government runs on promotion through contribution towards the goal. secretly lead by a metalmorph that wants to use the alien tech for himself.  
         tag: "Armor",
         desc: "Militaristic, hate the weak and tickers (mutants), meritocracy, hateful, max tier scavenger guards" // Win con: +3 morale, wipe out listeners and 1 other faction, defeat heart of corruption. 
     },
     {
         name: "Terra Nova", //Demoractic society that uses aptitude testing to allow citizens to contribute the most optimal way towards the revival of society, use historical best practice to improve efficincy and minimize corruption.  Strongly leverage technology and reliance on science. Low emphasis on military, easily manipulated. 
         tag: "Meds",
-        desc: "Trying to rebuild society with hostorical best practice and science, democracy, weary, max tier android guards" // Win con: +5 morale, defeat heart of corruption. 
+        desc: "Trying to rebuild society with hostorical best practice and science, democracy, weary, max tier android guards" // Win con: +5 morale, donate 1 of each pristine tech to faction. defeat heart of corruption. 
     },
     {
         name: "The Listeners", //Faction that belives the aliens are benevolent and accept mutation as a gift from the divine, society mostly consists of friendly mutated creatures and those who want to help them. Often require indoctrination/baptism to join, and rules to follow. 
@@ -688,17 +688,17 @@ export const factions = [ // towns have 1d3 guards per player, rolled when gener
     {
         name: "The Sundered", //Faction that attempts to rebuild society as it was before.  Uses traditional representative republic government, beaurocratic processes, generally civilized and not violent. Slow to adapt, technologically stunted.
         tag: "Weapons",
-        desc: "Bureaucratic progressive society, republic, weary, max tier scavenger guards" // Win con: +4 morale, and a second faction at +4 morale, defeat heart of corruption
+        desc: "Bureaucratic progressive society, republic, weary, max tier scavenger guards" // Win con: +4 morale, a second faction at +4 morale, collapse the golden path,  defeat heart of corruption
     },
     {
-        name: "The Golden Path",  //A warmongering civilization that uses antiquated brutal diplomacy and enacts a caste system, provides minimal due process for disagreeables. Believe technology is the cause of their downfall and outlaws it.  Strive to conquer the wasteland through force. Strong faction pride, share all resources with eachother. strong pride towards their emperor. 
+        name: "The Golden Path",  //A warmongering civilization that uses antiquated brutal diplomacy and enacts a caste system, provides minimal due process for disagreeables. Believe technology is the cause of their downfall and outlaws it.  Strive to conquer the wasteland through force. Strong faction pride.
         tag: "Technology",
         desc: "Communist monarchy, caste system, hateful, max tier cannibal guards" // Win con: collapse 3 other factions, which become assimilated. defeat heart of corruption. 
     },
     {
         name: "The Alliance", //This faction is splintered groups of settlements that rely on eachother for trade but do not officially unite.  Most unogranized faction, but also most welcoming with no requirements of its members. Every man for himself. Have a strong army. Believe too large a society becomes an easy target for otherworldly Influences, prefer to keep small towns.  
         tag: "Rations",
-        desc: "Small town commune, anarchy, friendly, max tier scavenger guards" // Win con: +3 morale, and two other factions at +3 morale.  defeat heart of corruption
+        desc: "Small town commune, anarchy, friendly, max tier scavenger guards" // Win con: +3 morale, and three other factions at exactly 3 morale.  defeat heart of corruption
     }
 ];
 
