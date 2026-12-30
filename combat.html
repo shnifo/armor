@@ -143,6 +143,7 @@
   }
   .num::-webkit-inner-spin-button,
   .num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .statblock .conditions { flex: 1; width: 0; min-width: 0; }
   .statblock .hp { margin-right: 6px; font-weight: bold; }
   .statblock .attack {
     box-sizing: border-box;
@@ -183,7 +184,6 @@
     colLabels,
     RuinsTable,
     monsterData,
-    armorTable,
     weapons
   } from './constants.js';
 
@@ -373,13 +373,21 @@
         box.style.color = type.color;
         row.appendChild(box);
       });
+
+      const conditions = document.createElement("input");
+      conditions.className = "conditions";
+      conditions.title = "Cripples and ailments";
+      conditions.placeholder = "conditions";
+      conditions.setAttribute("aria-label", conditions.title);
+      row.appendChild(conditions);
       const stats = document.createElement("div");
       stats.className = "stats";
       stats.appendChild(row);
 
       const attack = document.createElement("input");
       attack.className = "attack";
-      attack.value = fillScaledItems(subtype.notes || "");
+      const loot = lootArmor(subtype.notes || "", armor);
+      attack.value = [fillScaledItems(subtype.notes || ""), loot].filter(Boolean).join(" | ");
       attack.title = "Attack";
       attack.setAttribute("aria-label", "Attack");
       stats.appendChild(attack);
@@ -509,23 +517,24 @@
     return Math.max(1, parseInt(document.getElementById("partyLevel").value) || 1);
   }
 
-  function fillScaledItems(notes) {
-    const pattern = /scaled (armor|melee|guns|energy weapons|mutated weapons|physical weapons)(?:\s*([+-]\d+)(?:\s*dmg)?)?/gi;
-    return notes.replace(pattern, (whole, kind, modifier) => {
-      const bonus = parseInt(modifier, 10) || 0;
-      const type = kind.toLowerCase();
-      return type === "armor" ? scaledArmor(bonus) : scaledWeapon(type, bonus);
-    });
+  // The dropped armor is this monster's armor with the modifier applied to each value
+  function lootArmor(notes, armor) {
+    const match = notes.match(/scaled armor(?:\s*([+-]\d+))?/i);
+    if (!match) return "";
+    const modifier = parseInt(match[1], 10) || 0;
+    const values = armor.map(value => Math.max(0, value + modifier)).join("/");
+    return `Loot armor${match[1] ? ` (${match[1]})` : ""}: ${values}`;
   }
 
-  function scaledArmor(bonus) {
-    const roll = Math.min(16, rollDie(6) + partyLevel());
-    const entry = armorTable.find(a => a.roll === roll);
-    const match = entry && entry.text.match(/^([^:]+):\s*\+(\d+)\s*def/i);
-    if (!match) return "armor";
-    const heavy = /heavy/i.test(entry.text) || rollDie(6) <= 2;
-    const def = Number(match[2]) + (heavy ? 4 : 0) + bonus;
-    return `${heavy ? "(H) " : ""}${match[1]} +${def} def`;
+  function fillScaledItems(notes) {
+    const pattern = /scaled (melee|guns|energy weapons|mutated weapons|physical weapons)(?:\s*([+-]\d+)(?:\s*dmg)?)?/gi;
+    // Armor is listed separately as loot, so leave it out of the weapon text
+    const attackNotes = notes.replace(/scaled armor(\s*[+-]\d+)?\s*,?\s*/gi, "");
+    return attackNotes.replace(pattern, (whole, kind, modifier) => {
+      const bonus = parseInt(modifier, 10) || 0;
+      const type = kind.toLowerCase();
+      return scaledWeapon(type, bonus);
+    });
   }
 
   function scaledWeapon(kind, bonus) {
@@ -549,7 +558,8 @@
 
     const heavy = Math.random() < 1 / 3;
     const extra = bonus + (heavy ? 1 : 0);
-    let damage = chosen[2].replace(/^(\d+x)?(\d+)/, (m, hits, amount) => `${hits || ""}${Number(amount) + extra}`);
+    let damage = chosen[2].replace(/^(\d+x)?(\d+)/, (m, hits, amount) =>
+      `${hits || ""}${Number(amount) + extra}${bonus ? ` (+${bonus})` : ""}`);
     // Mutated weapons deal radiation damage
     if (kind === "mutated weapons") damage = damage.replace(/\b[PNX]\b/, "R");
     return `${heavy ? "(H) " : ""}${chosen[1]} ${damage} ${chosen[4]}`;
