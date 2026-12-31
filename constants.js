@@ -1,10 +1,104 @@
+// ---------- PERK DATA ----------
+
+export const perkData = {
+    STRENGTH: [
+        { name: "Big Back", desc: "Gain +1 Heavy limit and Aimed Shots cannot affect your torso." },
+        { name: "Action Surge", desc: "Skip your next turn or slay an enemy to take a second Action on you turn." },
+        { name: "Blacksmith", desc: "Repairing costs 1 fewer scrap." },
+        { name: "Healing Factor", desc: "Remove 1 Injury when you sleep while at full HP." },
+        { name: "Harvest Moon", desc: "Harvesting a slain creature has a 50% chance to yield an additional scrap/flesh." },
+        { name: "Carnivore", desc: "Consuming flesh gives an extra -1 Hunger and heals 10% HP." },
+        { name: "Boomer", desc: "Explosive splash damage splashes to short range with -2 damage." },
+        { name: "Hidden Gem", desc: "When you scavenge you also find a heavy junk item valued at 1d6x10c." },
+        { name: "Chiropractor", desc: "When you Cripple an enemy limb, you can Cripple another different limb." },
+        { name: "Built Different", desc: "Your limbs cannot be Crippled." },
+        { name: "Saboteur", desc: "All attacks are aimed shots when attacking terrain. Traps you trigger are disarmed instead." },
+        { name: "Heavy Metal", desc: "Gain +1 Energy Defense for each heavy weapon you have." }
+    ],
+
+    AGILITY: [
+        { name: "Specialist", desc: "Deal +1 damage with all attacks using a chosen weapon type." },
+        { name: "Sixth Sense", desc: "When you attempt to sneak or sprint without attacking, you also gain Defend." },
+        { name: "Adrenaline Rush", desc: "When you use Resist on a roll and take a result below a 4, regain Resist. " },
+        { name: "Gotta Go Fast", desc: "Sprint moves +1 distance and lets you destroy destructible terrain in melee without an action." },
+        { name: "Ninja", desc: "You can move while Sneaking and can attempt to Sneak on any terrain." },
+        { name: "Guerrilla", desc: "Rubble is instead treated as cover for you." },
+        { name: "Sniper", desc: "Your ranged attacks ignore Cover and Obstructions." },
+        { name: "Perfectionist", desc: "Restore Luck and heal 10% HP when you roll a critical success." },
+        { name: "Jack of All Trades", desc: "Gain another Background and another Skill with different stats from your first Skill." },
+        { name: "Quantum Clip", desc: "Each turn a random ammo type will not be consumed by your weapon attacks." },
+        { name: "Secret Technique", desc: "Aimed shots with a chosen damage type apply its associated ailment." },
+        { name: "Gun Fu", desc: "Gain +1 Physical Defense for each enemy in melee range." }
+    ],
+
+    ENDURANCE: [
+        { name: "Mirror Force", desc: "When you lose HP with Defend or from a crit, the attacker loses the same amount." },
+        { name: "Fast Metabolism", desc: "Gain +10 max HP. When ailment stacks on you are halved, they are removed instead." },
+        { name: "Acquired Taste", desc: "Treat Corrupted food and drink as Tainted instead." },
+        { name: "Second Wind", desc: "Status removal effects are twice as effective when the affected Status is above 5." },
+        { name: "All-nighter", desc: "You can scavenge a settlement instead of sleeping." },
+        { name: "Glorious Evolution", desc: "Serum lasts two days and suppresses the effects of Statuses above 5." },
+        { name: "Radiotherapy", desc: "Heal 10% HP each time you gain one or more Mutation." },
+        { name: "Hoarder", desc: "Stackables can now stack to 20 before becoming Heavy." },
+        { name: "Perseverance", desc: "After rolling a Stat at 0 or 1, restore Skill." },
+        { name: "Stand By Me", desc: "You can bring an ally when you move and can intercept non Aimed Shots against allies." },
+        { name: "Divine Intervention", desc: "Influenced Saving Throws can still refresh Influence when choosing the gold die." },
+        { name: "Autophagy", desc: "Remove 1 Mutation when you sleep if you did not eat or drink that day." }
+    ],
+
+    INTELLIGENCE: [
+        { name: "Artisan", desc: "Pristine items have +30% sell value." },
+        { name: "Substance Enthusiast", desc: "Heal 10% HP when you use an addictive item." },
+        { name: "Trash to Treasure", desc: "You can use broken items, applying the reversed bonus of their pristine versions." },
+        { name: "Discerning Eye", desc: "You can reroll the type of scavenging complication you get once." },
+        { name: "Gifted", desc: "You can replace two rolled 1s with a 6." }, 
+        { name: "Green Thumb", desc: "You can convert inventory slots into plant-only slots that give the plant +2 yield." },
+        { name: "Cyberpunk", desc: "Using technology when scavenging gives an additional +1 dice to the roll." },
+        { name: "Mastermind", desc: "All Influence effects can be used in place of one another." },
+        { name: "Rare Hunter", desc: "Gain +1 reroll when scavenging and you can choose from any of your rerolled choices." },
+        { name: "Box of Scraps", desc: "You can repair items without a workbench." },
+        { name: "Alchemist", desc: "When you repair an artifact or mutate a weapon, generate 2 tainted water." },
+        { name: "Magnetic Field", desc: "Gain +1 Radiation Defense for every 2 Tech items you have." }
+    ],
+
+    CHARISMA: [
+        { name: "Exalted Flesh", desc: "Gain +1 Injury to harvest your own flesh, generating 2 human flesh." },
+        { name: "Do Not Go Gently", desc: "Luck gives 2 dice to rolls using a Stat at 0 or 1." },
+        { name: "VIP Member", desc: "Sleeping in a settlement is free and twice as effective." },
+        { name: "True Grit", desc: "Resist causes the roll to be a minimum of 3 dice and can be used on other players." },
+        { name: "Good Karma", desc: "Gain an additional gold stat. Critical fails now count as regular fails." },
+        { name: "Esper", desc: "You can spend HP instead of ammo equal to 40% the ammo's value when attacking with guns." },
+        { name: "Vampire", desc: "You can drink the blood of recently slain creatures." },
+        { name: "Sane in the Membrane", desc: "Gain immunity to madness and addiction withdrawl only lasts 1 day." },
+        { name: "Technophile", desc: "Heal 10% HP when you use or repair a technology." },
+        { name: "Art of the Deal", desc: "Haggling gives items a 10% better buy or sell value." },                                                                                                                                                                                     
+        { name: "Oh Baby a Triple", desc: "You can replace any rolled triples with a 6." },
+        { name: "Cool Guys Don't Look at Explosions", desc: "Gain +3 Explosive Defense." }
+    ]
+};
+
+export const backgroundData = [
+    { name: "Hunter", desc: "Repairing weapons takes 1 fewer scrap and does not require a roll." },
+    { name: "Mechanic", desc: "Repairing armor takes 1 fewer scrap and does not require a roll." },
+    { name: "Farmer", desc: "You can purify rations 3:2 (Corrupted → tainted → clean)." },
+    { name: "Chef", desc: "You can convert any 2 flesh into 1 Fuel." },
+    { name: "Doctor", desc: "You can convert 2 Armor Scraps into 1 Bandage." },
+    { name: "Soldier", desc: "You can convert Gun Scraps into Small Rounds and 3 Small Rounds ↔ 2 Large Rounds." },
+    { name: "Plumber", desc: "You can purify water 3:2 (Corrupted → tainted → clean)." },
+    { name: "Chemist", desc: "You can convert any 3 Medicine into 2 of another Medicine." },
+    { name: "Scientist", desc: "You can convert any 3 corrupted items into 1 Serum." },
+    { name: "Engineer", desc: "Repairing technology takes 1 fewer scrap and does not require a roll." },
+    { name: "Tailor", desc: "You can convert any 3 scrap into 2 of another scrap." },
+    { name: "Electrician", desc: "You can convert Tech Scraps into Energy Cells and 3 Energy Cells ↔ 2 Energy Cores." }
+];
+
 /// ARMOR & WEAPONS ///
 export const armorTable = [ /* crit = Gain random augmented effect. Augments add +50c value. +1 to all defense while pristine.
 1. Light: Replenish one Influence on initiative and after being crit
 2. Earth: Gain 1 shield after initiative and after being crit
 3. Fire: Take an extra action on your first turn after initiative and immediately after being crit
 4. Water: Heal 10% after initiative and after being crit
-5. Wind: Gain cover against melee attacks 
+5. Wind: Gain cover against melee attacks and ignore rubble 
 6. Dark: Enemies on your tile are considered to be in rubble   */ 
     { roll: 2, text: "Junk armor: +5 def, 60c" }, 
     { roll: 3, text: "Scrap armor: +6 def, 70c" },
@@ -126,8 +220,7 @@ export const recipeTable = [ //gain a random magazoine on crit scavenge, unlocki
     { book: "Tinker's Digest", recipe: "Pristine Illuminator + 1 of each scrap = Targeter: +1 dmg with weapons, bulky, 50c" }
 ];
 
-
-export const ammoTable = [ // crit = get ammo of your choice (random grenade tier) and find offering bowl in the shape of a mouth: insert up to 10 of any flesh, including your own (+1 injury): converts 5:1 eldritch knife (pointed tooth with a fleshy handle shaped into a knife)
+export const ammoTable = [ // crit = get ammo of your choice (random grenade tier) and find 1 eldritch knife (pointed tooth with a fleshy handle shaped into a knife)
     { type: "Small Rounds", roll: "1d6+6", cost: 5 }, 
     { type: "Energy Cells", roll: "1d6+4", cost: 10 },  
     { type: "Grenades", roll: "1d6", cost: 0 }, 
@@ -144,98 +237,55 @@ export const grenadeTable = [
     { max: 99, name: "Fusion Grenade", dmg: "15 X splash", cost: "45c" }
 ];
 
-// ---------- PERK DATA ----------
+export const rationTypes = ["Armor/Clean", "Gun/Tainted", "Tech/Corrupted"];
+//crit workbench: scraps of your choice and a plant. 
+//crit water: all waters upgraded 1 tier: corrupted->tainted->clean->healthy, also find 3 eldritch coins (fleshy coin made from a flattened eyeball)
+//crit food: all food upgraded 1 tier: corrupted->tainted->clean->healthy, also find 2 eldritch candles (candle made from a fleshy finger)
+export const plants = [ // "Generates a resource every time you level up",
+    {name: "Sludgeflower", effect: "Generates 3 fuel on level up, bulky, 100c"},
+    {name: "Fleshroom", effect: "Generates 3 clean flesh on level up, bulky, 100c"},
+    {name: "Meloconut", effect: "Generates 3 clean water on level up, bulky, 100c"},
+    {name: "Radovera", effect: "Generates 3 bandage on level up, bulky, 100c"},
+    {name: "Agaroot", effect: "Generates 3 resin on level up, bulky, 100c"},
+    {name: "Tobacoca", effect: "Generates 3 adrenaline on level up, bulky, 100c"}
+    ];
 
-export const perkData = {
-    STRENGTH: [
-        { name: "Big Back", desc: "Gain +1 Heavy limit and Aimed Shots cannot affect your torso." },
-        { name: "Action Surge", desc: "Skip your next turn or slay an enemy to take a second Action on you turn." },
-        { name: "Blacksmith", desc: "Repairing costs 1 fewer scrap." },
-        { name: "Healing Factor", desc: "Remove 1 Injury when you sleep while at full HP." },
-        { name: "Harvest Moon", desc: "Harvesting a slain creature has a 50% chance to yield an additional scrap/flesh." },
-        { name: "Carnivore", desc: "Consuming flesh gives an extra -1 Hunger and heals 10% HP." },
-        { name: "Boomer", desc: "Explosive splash damage splashes to short range with -2 damage." },
-        { name: "Hidden Gem", desc: "When you scavenge you also find a heavy junk item valued at 1d6x10c." },
-        { name: "Chiropractor", desc: "When you Cripple an enemy limb, you can Cripple another different limb." },
-        { name: "Built Different", desc: "Your limbs cannot be Crippled." },
-        { name: "Saboteur", desc: "All attacks are aimed shots when attacking terrain. Traps you trigger are disarmed instead." },
-        { name: "Heavy Metal", desc: "Gain +1 energy defense for each heavy weapon you have." }
-    ],
+export const medTable = [ //crit = find chosen med and also find 2d3 Serum (+1 to all rolls for 1 day, addictive, 30c)
+    { name: "Bandage", effect: "-1 Injury, +10% HP, 10c" }, //a medicated bandage that promotes healing of minor injuries
+    { name: "Resin", effect: "-1 Mutation, +10% HP, 10c" }, //a black sap gathered from mutated trees that emit this substance to fight the mutation
+    { name: "Adrenaline", effect: "-1 Fatigue, +10% HP, 10c" }, // a stimulant that reenergizes the body
+    { name: "Stimpak", effect: "-2 Injury, +20% HP (Addictive), 10c" }, //an injected concoction that rapidly regenerates damaged cells
+    { name: "Ambrosia", effect: "-2 Mutation, +20% HP (Addictive), 10c" }, //the fruit of mutated trees that is much more potent than the resin 
+    { name: "D-Tox", effect: "Removes addiction, +10% HP, 10c" } //a psychoactive drug that instantly breaks the hold of any addictions
+];
 
-    AGILITY: [
-        { name: "Specialist", desc: "Deal +1 damage with all attacks using a chosen weapon type." },
-        { name: "Sixth Sense", desc: "When you attempt to sneak or sprint without attacking, you also gain Defend." },
-        { name: "Adrenaline Rush", desc: "When you use Resist on a roll and take a result below a 4, regain Resist. " },
-        { name: "Gotta Go Fast", desc: "Sprint moves +1 distance and lets you destroy destructible terrain in melee without an action." },
-        { name: "Ninja", desc: "You can move while Sneaking and can attempt to Sneak on any terrain." },
-        { name: "Guerrilla", desc: "Rubble is instead treated as cover for you." },
-        { name: "Sniper", desc: "Your ranged attacks ignore Cover and Obstructions." },
-        { name: "Perfectionist", desc: "Restore Luck and heal 10% HP when you roll a critical success." },
-        { name: "Jack of All Trades", desc: "Gain another Background and another Skill with different stats from your first Skill." },
-        { name: "Quantum Clip", desc: "Each turn a random ammo type will not be consumed by your weapon attacks." },
-        { name: "Secret Technique", desc: "Aimed shots with a chosen damage type apply its associated ailment." },
-        { name: "Gun Fu", desc: "Gain +1 physical defense for each enemy in melee range." }
-    ],
+export const techTable = [ //crit = find chosen tech and also find random alien artifact that you do not have
+    { name: "Generator", effect: "portable generator that provides power for electronics, 50c" },
+    { name: "Autojacker", effect: "Hydraulic jack for moving heavy and jammed objects, 50c" },
+    { name: "Hammerator", effect: "Hand jackhammer for expanding openings or clearing rubble, 50c" },
+    { name: "Breatherator", effect: "breathing device For low oxygen or underwater areas, 50c" },
+    { name: "Illuminator", effect: "powerful light emitter For dark or foggy areas, 50c" },
+    { name: "Hackerator", effect: "hacking device that opens electronic locks and hacks computers, 50c" }
+];
 
-    ENDURANCE: [
-        { name: "Mirror Force", desc: "When you lose HP with Defend or from a crit, the attacker loses the same amount." },
-        { name: "Fast Metabolism", desc: "Gain +10 max HP. When ailment stacks on you are halved, they are removed instead." },
-        { name: "Acquired Taste", desc: "Treat Corrupted food and drink as Tainted instead." },
-        { name: "Second Wind", desc: "Status removal effects are twice as effective when the affected Status is above 5." },
-        { name: "All-nighter", desc: "You can scavenge a settlement instead of sleeping." },
-        { name: "Glorious Evolution", desc: "Serum lasts two days and suppresses the effects of Statuses above 5." },
-        { name: "Radiotherapy", desc: "Heal 10% HP each time you gain one or more Mutation." },
-        { name: "Hoarder", desc: "Stackables can now stack to 20 before becoming Heavy." },
-        { name: "Perseverance", desc: "After rolling a Stat at 0 or 1, restore Skill." },
-        { name: "Stand By Me", desc: "You can bring an ally when you move and can intercept non Aimed Shots against allies." },
-        { name: "Divine Intervention", desc: "Influenced Saving Throws can still refresh Influence when choosing the gold die." },
-        { name: "Autophagy", desc: "Remove 1 Mutation when you sleep if you did not eat or drink that day." }
-    ],
+//artifacts look like fleshy geometric shapes covered in eyes, mouths, and being cradled by a pair of hands. Assemble all 6 pristine relics to create a ritual circle that will manifest a messenger who will imbue each player with any perk once, ignoring stat limits. 
+export const artifacts = [ // "action to use, reduce cost equal to roll. While pristine, -1 HP cost. Crit = trigger twice. Can spend 20 HP to repair, or to mutate a weapon into a CHA rad damage weapon. 
+    {name: "Red Artifact", effect: "Cripple a creature, 6 HP, mid, 100c"},
+    {name: "Orange Artifact", effect: "Generate a rubble tile, 6 HP, mid, 100c"},
+    {name: "Yellow Artifact", effect: "Give a player defend, 6 HP, mid, 100c"},
+    {name: "Green Artifact", effect: "Clear a tile, 6 HP, mid, 100c"},
+    {name: "Blue Artifact", effect: "Move a creature 1 space, 6 HP, mid, 100c"},
+    {name: "Purple Artifact", effect: "Generate a cover tile, 6 HP, mid, 100c"}     
+];
 
-    INTELLIGENCE: [
-        { name: "Artisan", desc: "Pristine items have +30% sell value." },
-        { name: "Substance Enthusiast", desc: "Heal 10% HP when you use an addictive item." },
-        { name: "Trash to Treasure", desc: "You can use broken items, applying the reversed bonus of their pristine versions." },
-        { name: "Discerning Eye", desc: "You can reroll the type of scavenging complication you get once." },
-        { name: "Gifted", desc: "You can replace two rolled 1s with a 6." }, 
-        { name: "Green Thumb", desc: "You can convert inventory slots into plant-only slots that give the plant +2 yield." },
-        { name: "Cyberpunk", desc: "Using technology when scavenging gives an additional +1 dice to the roll." },
-        { name: "Mastermind", desc: "All Influence effects can be used in place of one another." },
-        { name: "Rare Hunter", desc: "Gain +1 reroll when scavenging and you can choose from any of your rerolled choices." },
-        { name: "Box of Scraps", desc: "You can repair items without a workbench." },
-        { name: "Alchemist", desc: "When you repair an artifact or mutate a weapon, generate 2 tainted water." },
-        { name: "Magnetic Field", desc: "Gain +1 radiation defense for every 2 Tech items you have." }
-    ],
-
-    CHARISMA: [
-        { name: "Exalted Flesh", desc: "Gain +1 Injury to harvest your own flesh, generating 2 human flesh." },
-        { name: "Do Not Go Gently", desc: "Luck gives 2 dice to rolls using a Stat at 0 or 1." },
-        { name: "VIP Member", desc: "Sleeping in a settlement is free and twice as effective." },
-        { name: "True Grit", desc: "Resist causes the roll to be a minimum of 3 dice and can be used on other players." },
-        { name: "Good Karma", desc: "Gain an additional gold stat. Critical fails now count as regular fails." },
-        { name: "Esper", desc: "You can spend HP instead of ammo equal to 40% the ammo's value when attacking with guns." },
-        { name: "Vampire", desc: "You can drink the blood of recently slain creatures." },
-        { name: "Sane in the Membrane", desc: "Gain immunity to madness and addiction withdrawl only lasts 1 day." },
-        { name: "Technophile", desc: "Heal 10% HP when you use or repair a technology." },
-        { name: "Art of the Deal", desc: "Haggling gives items a 10% better buy or sell value." },                                                                                                                                                                                     
-        { name: "Oh Baby a Triple", desc: "You can replace any rolled triples with a 6." },
-        { name: "Cool Guys Don't Look at Explosions", desc: "Gain +3 explosive defense." }
-    ]
-};
-
-export const backgroundData = [
-    { name: "Hunter", desc: "Repairing weapons takes 1 fewer scrap and does not require a roll." },
-    { name: "Mechanic", desc: "Repairing armor takes 1 fewer scrap and does not require a roll." },
-    { name: "Farmer", desc: "You can purify rations 3:2 (Corrupted → tainted → clean)." },
-    { name: "Chef", desc: "You can convert any 2 flesh into 1 Fuel." },
-    { name: "Doctor", desc: "You can convert 2 Armor Scraps into 1 Bandage." },
-    { name: "Soldier", desc: "You can convert Gun Scraps into Small Rounds and 3 Small Rounds ↔ 2 Large Rounds." },
-    { name: "Plumber", desc: "You can purify water 3:2 (Corrupted → tainted → clean)." },
-    { name: "Chemist", desc: "You can convert any 3 Medicine into 2 of another Medicine." },
-    { name: "Scientist", desc: "You can convert any 3 corrupted items into 1 Serum." },
-    { name: "Engineer", desc: "Repairing technology takes 1 fewer scrap and does not require a roll." },
-    { name: "Tailor", desc: "You can convert any 3 scrap into 2 of another scrap." },
-    { name: "Electrician", desc: "You can convert Tech Scraps into Energy Cells and 3 Energy Cells ↔ 2 Energy Cores." }
+// Shop types and their corresponding services offered
+export const shopTypes = [
+    { name: "Weapons" }, // sells random associated ammo/grenades and will repair weapon for 50c, upgrade: weapons are augmented
+    { name: "Armor" }, // will repair armor for 50c, upgrade: armor is augmented
+    { name: "Meds" }, // will remove any status, addiction, or heal 10% for 10c, upgrade: also sells 2d3 serum 
+    { name: "Tech" }, // sells random scrap roll and will repair tech for 50c, upgrade: also sells an artifact
+    { name: "Rations" }, // will purify any ration 1 stage for 5c, upgrade: +1 tier of all rations
+    { name: "Water" } // will purify any water 1 stage for 5c, upgrade: +1 tier of all water
 ];
 
 // === Ruins Table ===
@@ -253,7 +303,7 @@ export const RuinsTable = { // abundant = +1 to roll, +1 reroll, and no multi-sc
     25: "Library: Order a magazine that arrives on level up",
     26: "Warehouse: Scavenging scrap is abundant.",
     31: "Casino: Scavenges contain slot machines. Spend 30c to make 1d6×10c, can Luck/Resist. Crit = 100c + break, 1 = break. use hackerator to make roll a crit",
-    32: "Graveyard: Contains one of each offering vessel",
+    32: "Graveyard: Contains an offering vessel which can accept up to 10 flesh to create from: eldritch knife (5:1), eldritch candle (3:1), or eldritch coin (2:1)",
     33: "Workshop: Scavenging tech is abundant.",
     34: "Missile Silo: Spend 10 of each scrap to fire a nuclear missile at any hex (annihilates towns for -1 morale)",
     35: "Fuel Station: Scavenging here contains pumps with 1d6 fuel each, costs 25c per fuel. Use generator to drain pump",
@@ -279,7 +329,7 @@ export const RuinsTable = { // abundant = +1 to roll, +1 reroll, and no multi-sc
 };
 
 // === Monster Data ===
-export const monsterData = { //flies = ignores rubble and has cover vs melee attacks. elite = 2x HP and +1 dmg. madness = start/enter requires CHA save or -5 HP, excess becomes Fatigue. Boss: 3x HP, +2 dmg and gain boss action
+export const monsterData = { //flies = ignores rubble and has cover vs melee attacks. elite = 2x HP and +1 dmg. madness = start/enter requires CHA save or -5 HP, excess becomes Fatigue. Boss: 3x HP, +2 dmg and gain boss action, loot is always broken if possible.
     E1: { //boss action: alternate: mid range firebomb X trap damage + burns, mid range bear trap that applies on target immediately
         label: "Cannibals", notes: "special: hidden bear traps. Shove on 6. Loot: weapons, armor, human flesh", subs: [ 
             { name: "Raider", hp: 14, def: 8, notes: "scaled armor, scaled melee, 11 P trap + 2x cripple legs" }, // 1-6
@@ -293,10 +343,10 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
     E2: { //boss action: Leap strike: short range move+slam 10+tier P short splash other. cooldown 1. 
         label: "Beasts", notes: "special: lair (while beast is in lair, roll +1 attack dice and take -1 attack dice) Loot: animal flesh", subs: [ 
             { name: "Zoid", hp: 8, def: 14, notes: "5 X + madness, mid" }, //Sea creatures that spit volatile fluids and scream, resembles a lobster
-            { name: "Wildcat", hp: 10, def: 19, notes: "7 P melee+bld, +1 spd" }, //wild cats, unchaged by evolution
-            { name: "Raptor", hp: 12, def: 24, notes: " 8 P melee, grapple on 6, +1 spd" }, //lab grown dinosaurs
+            { name: "Wildkin", hp: 10, def: 19, notes: "7 P melee+bld, +1 spd" }, //wild cats, unchaged by evolution
+            { name: "Raptor", hp: 12, def: 24, notes: " 8 P melee, grapple on 6, +1 spd" }, //dinosaurs regenerated from fossils by corruption
             { name: "Wendigo", hp: 14, def: 29, notes: "10 P melee, shove on 6" }, //Bipedal bears with antlers and long talons
-            { name: "Manticore", hp: 16, def: 34, notes: "2x9 P melee + psn, shove on 6, +1 spd" }, //giant animal that resembles a wolf but with all scorpion appendeges and covered in carapace plates
+            { name: "Manticore", hp: 16, def: 34, notes: "2x9 P melee + psn, shove on 6, +1 spd" }, //giant animal that resembles a wolf head and torso with scorpion appendeges and covered in carapace plates
             { name: "Dragon", hp: 18, def: 39, notes: "11 X+R splash + poison + burn, short, flies" } //Giant winged lizards that spew toxic ash.
         ]
     },
@@ -407,57 +457,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
 //{ name: "Gamaculazoth", hp: 50, def: 40, notes: "15 P/N/X/R+ailment, long line splash, spawns eye within long, eye: shove melee 1/turn. aimed shot to destroy." }
 //{ name: "Unguivorathul", hp: 50, def: 40, notes: " 15 P/N/X/R+ailment all targets within mid, spawns hands within long, hand: grapple 1/turn. aimed shot to destroy." }
 
-export const rationTypes = ["Armor/Clean", "Gun/Tainted", "Tech/Corrupted"];
-//crit workbench: scraps of your choice and a plant. 
-//crit water: all waters upgraded 1 tier: corrupted->tainted->clean->healthy, also find offering bowl covered in eyes. insert up to 10 of any flesh, including your own (+1 injury): converts 2:1 eldritch coin (fleshy coin made from a flattened eyeball)
-//crit food: all food upgraded 1 tier: corrupted->tainted->clean->healthy, also find sculpted from several dismembered hands. insert up to 9 flesh, including your own (+1 injury): converts 3:1 to eldritch candle (candle made from a fleshy finger)
-//artifacts look like fleshy geometric shapes covered in eyes, mouths, and being cradled by a pair of hands. Assemble all 6 pristine relics to create a ritual circle that consumes them to manifest a messenger who will imbue each player with any perk ignoring stat limits. 
-export const artifacts = [ // "action to use, reduce cost equal to roll. While pristine, -1 HP cost. Crit = trigger twice. Can spend 20 HP to repair, or to mutate a weapon into a CHA rad damage weapon. 
-    {name: "Red Artifact", effect: "Cripple a creature, 6 HP, mid, 100c"},
-    {name: "Orange Artifact", effect: "Generate a rubble tile, 6 HP, mid, 100c"},
-    {name: "Yellow Artifact", effect: "Give a player defend, 6 HP, mid, 100c"},
-    {name: "Green Artifact", effect: "Clear a tile, 6 HP, mid, 100c"},
-    {name: "Blue Artifact", effect: "Move a creature 1 space, 6 HP, mid, 100c"},
-    {name: "Purple Artifact", effect: "Generate a cover tile, 6 HP, mid, 100c"}     
-];
 
-export const plants = [ // "Generates a resource every time you level up",
-    {name: "Sludgeflower", effect: "Generates 3 fuel on level up, bulky, 100c"},
-    {name: "Fleshroom", effect: "Generates 3 clean flesh on level up, bulky, 100c"},
-    {name: "Meloconut", effect: "Generates 3 clean water on level up, bulky, 100c"},
-    {name: "Radovera", effect: "Generates 3 bandage on level up, bulky, 100c"},
-    {name: "Agaroot", effect: "Generates 3 resin on level up, bulky, 100c"},
-    {name: "Tobacoca", effect: "Generates 3 adrenaline on level up, bulky, 100c"}
-    ];
-
-export const medTable = [ //crit = find chosen med and also find 2d3 Serum (+1 to all rolls for 1 day, addictive, 30c)
-    { name: "Bandage", effect: "-1 Injury, +10% HP, 10c" }, //a medicated bandage that promotes healing of minor injuries
-    { name: "Resin", effect: "-1 Mutation, +10% HP, 10c" }, //a black sap gathered from mutated trees that emit this substance to fight the mutation
-    { name: "Adrenaline", effect: "-1 Fatigue, +10% HP, 10c" }, // a stimulant that reenergizes the body
-    { name: "Stimpak", effect: "-2 Injury, +20% HP (Addictive), 10c" }, //an injected concoction that rapidly regenerates damaged cells
-    { name: "Ambrosia", effect: "-2 Mutation, +20% HP (Addictive), 10c" }, //the fruit of mutated trees that is much more potent than the resin 
-    { name: "D-Tox", effect: "Removes addiction, +10% HP, 10c" } //a psychoactive drug that instantly breaks the hold of any addictions
-];
-
-export const techTable = [ //crit = find chosen tech and also find random alien artifact that you do not have
-    { name: "Generator", effect: "portable generator that provides power for electronics, 50c" },
-    { name: "Autojacker", effect: "Hydraulic jack for moving heavy and jammed objects, 50c" },
-    { name: "Hammerator", effect: "Hand jackhammer for expanding openings or clearing rubble, 50c" },
-    { name: "Breatherator", effect: "breathing device For low oxygen or underwater areas, 50c" },
-    { name: "Illuminator", effect: "powerful light emitter For dark or foggy areas, 50c" },
-    { name: "Hackerator", effect: "hacking device that opens electronic locks and hacks computers, 50c" }
-];
-
-
-// Shop types and their corresponding services offered
-export const shopTypes = [
-    { name: "Weapons" }, // sells random associated ammo/grenades and will repair weapon for 50c, upgrade: weapons are augmented
-    { name: "Armor" }, // will repair armor for 50c, upgrade: armor is augmented
-    { name: "Meds" }, // will remove any status, addiction, or heal 10% for 10c, upgrade: also sells 2d3 serum 
-    { name: "Tech" }, // sells random scrap roll and will repair tech for 50c, upgrade: also sells an artifact
-    { name: "Rations" }, // will purify any ration 1 stage for 5c, upgrade: +1 tier of all rations
-    { name: "Water" } // will purify any water 1 stage for 5c, upgrade: +1 tier of all water
-];
 
 export const complications = [ //When rolling complications, if the bracketed technology is held by the player, they can use it to add +1 to the scavenge roll, or +2 if pristine. 
     ["+1/2 Thirst", "END", "Sweating from hot area with no cooling (generator)"],
