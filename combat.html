@@ -501,6 +501,9 @@
     const symbols = [...tracker.querySelectorAll(".player .symbol")]
       .sort((a, b) => a.dataset.slot - b.dataset.slot)
       .map(input => input.value);
+    const injuries = [...tracker.querySelectorAll(".player .symbol")]
+      .sort((a, b) => a.dataset.slot - b.dataset.slot)
+      .map(input => input.parentElement.querySelector(".cripples").value);
     tracker.innerHTML = "";
 
     const rolls = Array.from({ length: monsters }, () => rollDie(6) + rollDie(6))
@@ -510,7 +513,9 @@
       tracker.appendChild(initiativeEntry(`#${i}`, roll, false, i));
     }
     for (let i = 1; i <= players; i++) {
-      tracker.appendChild(initiativeEntry(symbols[i - 1] ?? `P${i}`, "", true, i));
+      const entry = initiativeEntry(symbols[i - 1] ?? `P${i}`, "", true, i);
+      entry.querySelector(".cripples").value = injuries[i - 1] || "";
+      tracker.appendChild(entry);
     }
     sortInitiative();
   }
@@ -534,15 +539,14 @@
 
     entry.append(name, number);
 
-    // Monsters get a cripple tracker: H, L, A, T
-    if (!isPlayer) {
-      const cripples = document.createElement("input");
-      cripples.className = "cripples";
-      cripples.autocomplete = "off";
-      cripples.title = "Cripples";
-      cripples.setAttribute("aria-label", "Cripples");
-      entry.append(cripples);
-    }
+    // Cripple tracker: H, L, A, T
+    const cripples = document.createElement("input");
+    cripples.className = "cripples";
+    cripples.autocomplete = "off";
+    cripples.title = "Cripples";
+    cripples.setAttribute("aria-label", "Cripples");
+    entry.append(cripples);
+
     return entry;
   }
 
