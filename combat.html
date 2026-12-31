@@ -161,6 +161,10 @@
   #histPanel { position:fixed; top:36px; right:6px; width:min(300px,90vw); max-height:60vh; overflow-y:auto; background:#2a2a2a; border:1px solid #555; border-radius:8px; font-size:12px; text-align:left; z-index:10; }
   #histPanel div { padding:6px 8px; border-bottom:1px solid #444; cursor:pointer; }
   #histPanel div.current { background:#3a3a3a; }
+  #force { margin: 0 0 6px; font-size: 12px; }
+  #force summary { cursor: pointer; color: #bbb; }
+  #force div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+  #force select { background: #1e1e1e; color: white; border: 1px solid #777; border-radius: 3px; font-size: 12px; max-width: 220px; }
 </style>
 </head>
 <body>
@@ -173,6 +177,14 @@
   <label>Players: <input id="numPlayers" type="number" value="3" min="1" style="width:60px; text-align:center;"></label>
 </div>
 
+<details id="force">
+  <summary>Force options</summary>
+  <div>
+    <label>Count <select id="forceCount"><option value="">Random</option></select></label>
+    <label>Type <select id="forceType"><option value="">Random</option></select></label>
+    <label>Tier <select id="forceTier"><option value="">Random</option></select></label>
+  </div>
+</details>
 <button id="generate">Generate Encounter</button>
 
 <h3 id="Ruins-display" style="margin:12px 0;">Ruins: —</h3>
@@ -322,14 +334,16 @@
 
     let prefix = Math.random() < 0.5 ? "O" : "E";
     const d2 = Math.floor(Math.random() * 6) + 1;
-    const catKey = `${prefix}${d2}`;
+    const catKey = document.getElementById("forceType").value || `${prefix}${d2}`;
     const cat = monsterData[catKey] || { label: "???", subs: [] };
 
     let totalEnemies = players + Math.floor(Math.random() * (players + 1));
     totalEnemies = Math.max(1, Math.min(12, totalEnemies));
+    totalEnemies = Number(document.getElementById("forceCount").value) || totalEnemies;
 
     const tierRoll = Math.floor(Math.random() * 6) + 1 + Math.floor(level);
-    const tierIdx = tierIndexFromRoll(tierRoll);
+    const forcedTier = document.getElementById("forceTier").value;
+    const tierIdx = forcedTier === "" ? tierIndexFromRoll(tierRoll) : Number(forcedTier);
     const subtype = cat.subs[tierIdx] || { name: "???", hp: "?", notes: "" };
 
     const lines = [
@@ -570,6 +584,26 @@
     if (kind === "mutated weapons") damage = damage.replace(/\b[PNX]\b/, "R");
     return `${heavy ? "(H) " : ""}${chosen[1]} ${damage} ${chosen[4]}${bonus ? ` (+${bonus})` : ""}`;
   }
+
+  // === Force options ===
+  const forceType = document.getElementById("forceType");
+  const forceTier = document.getElementById("forceTier");
+  for (let n = 1; n <= 12; n++) document.getElementById("forceCount").add(new Option(n, n));
+  for (const [key, cat] of Object.entries(monsterData)) forceType.add(new Option(cat.label, key));
+
+  // Tier names show the matching monster once a type is picked
+  function fillTiers() {
+    const chosen = forceTier.value;
+    const subs = monsterData[forceType.value]?.subs;
+    forceTier.length = 1;
+    for (let i = 0; i < 6; i++) {
+      const name = subs?.[i]?.name;
+      forceTier.add(new Option(name ? `${i + 1}: ${name}` : i + 1, i));
+    }
+    forceTier.value = chosen;
+  }
+  forceType.addEventListener("change", fillTiers);
+  fillTiers();
 
   // === Generate Everything ===
   function generateAll() {
