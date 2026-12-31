@@ -441,7 +441,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     O6: { //boss action: throw firebomb to mid range that explodes to deal mine damage short splash + burns 
-        label: "Scavengers", notes: "special: hidden land mines, CHA to skip fight but -1 to scavenging. Loot: weapons, armor, human flesh", subs: [
+        label: "Scavengers", notes: "special: hidden land mines, CHA check to skip fight with 0/-1/-2/no to scavenging. Loot: weapons, armor, human flesh", subs: [
             { name: "Wanderer", hp: 12, def: 8, notes: "scaled armor, scaled guns, 11X mines" }, // 1-6
             { name: "Vagabond", hp: 14, def: 13, notes: "scaled armor, scaled guns, 12X mines" }, // 7-8
             { name: "Traveler", hp: 16, def: 18, notes: "scaled armor -1, scaled guns +1 dmg, 13 X mines" }, // 9-10
@@ -453,9 +453,9 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
 };
 
 //heart of corruption has a random tier 6 battle with 2 of each monster. After defeat, the party can regroup then fight the final boss which is randomly rolled from below. 
-//{ name: "Pharyngophulor", hp: 50, def: 40, notes: "15 P/N/X/R+ailment , short splash, long, spawns mouth within long, mouth: applies double toxic zone within short,  aimed shot to destroy." }
-//{ name: "Gamaculazoth", hp: 50, def: 40, notes: "15 P/N/X/R+ailment, long line splash, spawns eye within long, eye: shove melee 1/turn. aimed shot to destroy." }
-//{ name: "Unguivorathul", hp: 50, def: 40, notes: " 15 P/N/X/R+ailment all targets within mid, spawns hands within long, hand: grapple 1/turn. aimed shot to destroy." }
+//{ name: "Pharyngophulor", hp: 50, def: 40, notes: "15 P/N/X/R+ailment , short splash, long, spawns mouth within long, mouth: applies double toxic zone within short, melee attack or any aimed shot to destroy." }
+//{ name: "Gamaculazoth", hp: 50, def: 40, notes: "15 P/N/X/R+ailment, long line splash, spawns eye within long, eye: shove melee 1/turn. melee attack or any aimed shot to destroy." }
+//{ name: "Unguivorathul", hp: 50, def: 40, notes: " 15 P/N/X/R+ailment all targets within mid, spawns hands within long, hand: grapple 1/turn. melee attack or any aimed shot to destroy." }
 
 
 
