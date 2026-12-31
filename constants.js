@@ -12,7 +12,7 @@ export const perkData = {
         { name: "Hidden Gem", desc: "When you scavenge you also find a heavy junk item valued at 1d6x10c." },
         { name: "Chiropractor", desc: "When you Cripple an enemy limb, you can Cripple another different limb." },
         { name: "Built Different", desc: "Your limbs cannot be Crippled." },
-        { name: "Saboteur", desc: "All attacks are aimed shots when attacking terrain. Traps you trigger are disarmed instead." },
+        { name: "Saboteur", desc: "All attacks are aimed shots against destructible terrain. Traps you trigger are disarmed instead." },
         { name: "Heavy Metal", desc: "Gain +1 Energy Defense for each heavy weapon you have." }
     ],
 
@@ -23,7 +23,7 @@ export const perkData = {
         { name: "Gotta Go Fast", desc: "Sprint moves +1 distance and lets you destroy destructible terrain in melee without an action." },
         { name: "Ninja", desc: "You can move while Sneaking and can attempt to Sneak on any terrain." },
         { name: "Guerrilla", desc: "Rubble is instead treated as cover for you." },
-        { name: "Sniper", desc: "Your ranged attacks ignore Cover and Obstructions." },
+        { name: "Sniper", desc: "Your ranged attacks ignore Cover and Obstructions, and can roll -1 attack dice to add +1 range." },
         { name: "Perfectionist", desc: "Restore Luck and heal 10% HP when you roll a critical success." },
         { name: "Jack of All Trades", desc: "Gain another Background and another Skill with different stats from your first Skill." },
         { name: "Quantum Clip", desc: "Each turn a random ammo type will not be consumed by your weapon attacks." },
@@ -363,9 +363,9 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
     E4: { //boss action: Spawn burrow in melee and immediately enter and exit elsewhere. cooldown 1. 
         label: "Burrowers", notes: "special: burrow, Loot: animal flesh", subs: [//burrowers can enter or exit a burrow once per turn as a free action, all burrows are connected, cannot attack burrowed creatures. Burrows can be stomped out as a melee attack or destroyed with aimed shot.  
             { name: "Silverfish", hp: 10, def: 12, notes: "5 P+R, melee, flies (cover vs melee)" },//Giant silverfish that fly
-            { name: "Wolpertinger", hp: 12, def: 17, notes: "6 P+psn, melee, grapples on 6" }, //rodents of unusual size
+            { name: "Wolperting", hp: 12, def: 17, notes: "6 P+psn, melee, grapples on 6" }, //rodents of unusual size
             { name: "Ninetails", hp: 14, def: 22, notes: "3x7 N, melee, +1 spd" }, //foxes with electrified tails
-            { name: "Cerberus", hp: 16, def: 27, notes: "9 X splash + burn, short" }, //multiheaded burrowint mammals that spit fireballs
+            { name: "Cerberus", hp: 16, def: 27, notes: "9 X splash + burn, short" }, //multiheaded burrowing mammals that spit fireballs
             { name: "Widow", hp: 18, def: 32, notes: "11 P+psn, melee, +1 spd, grapples on 6" }, //giant spider body with human female upper body in place of the head. 
             { name: "Hydra", hp: 20, def: 37, notes: "3x11 P melee + poison," } //A bunch of snakes fused together
         ]
@@ -411,13 +411,13 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     O3: { //boss action: create toxic zone on self short splash, players inside roll -1 attack dice and are attacked with +1 attack dice. cooldown 1. 
-        label: "Revenants", notes: "special: cover, +1 spd, can't lose more than 3 HP per hit, Loot: mutant flesh", subs: [ //dead humans that were reanimated into eldritch horrors
-            { name: "Lifemarked", hp: 8, def: 6, notes: "5 P+R melee, grapples on 6" },
-            { name: "Chaosmarked", hp: 10, def: 11, notes: "8 P + madness, melee" },
-            { name: "Toxinmarked", hp: 12, def: 16, notes: "9 R splash+poison other, melee" },
-            { name: "Bloodmarked", hp: 14, def: 21, notes: "10 P splash+bleed other, melee " },
-            { name: "Firemarked", hp: 16, def: 26, notes: "11 X splash+burn other, melee" },
-            { name: "Voltmarked", hp: 18, def: 31, notes: "12 N splash+shock other, melee" }
+        label: "Revenants", notes: "special: explosive tiles detonate short splash, +1 spd, can't lose more than 3 HP per hit, Loot: mutant flesh", subs: [ //mutated humans that have become conduits of energy, explosives can be detonated by a melee attack or any aimed shot. 
+            { name: "Lifemarked", hp: 8, def: 6, notes: "5 P+R melee, grapples on 6, 8 X explosives" },
+            { name: "Chaosmarked", hp: 10, def: 11, notes: "8 P + madness melee, 9 X explosives" },
+            { name: "Toxinmarked", hp: 12, def: 16, notes: "9 R splash+poison other melee, 10 X explosives" },
+            { name: "Bloodmarked", hp: 14, def: 21, notes: "10 P splash+bleed other melee, 11 X explosives " },
+            { name: "Firemarked", hp: 16, def: 26, notes: "11 X splash+burn other melee, 12 X explosives" },
+            { name: "Voltmarked", hp: 18, def: 31, notes: "12 N splash+shock other melee, 13 X explosives" }
         ]
     },
     O4: { //boss action: create madness tile within short range 
@@ -463,33 +463,33 @@ export const complications = [ //When rolling complications, if the bracketed te
     ["+1/2 Thirst", "END", "Sweating from hot area with no cooling (generator)"],
     ["+1/2 Hunger", "CHA", "Puking from terrible smell (breatherator)"],
     ["+1/2 Thirst", "INT", "Diarrhea from unidentified environmental toxins (illuminator)"],
-    ["+1/2 Hunger", "STR", "Burning calories from prolonged heavy lifting (autojacker)"],
-    ["+1/2 Thirst", "AGI", "Overly dehumidified area with no air flow (hammerator)"],
+    ["+1/2 Hunger", "AGI", "Burning calories from a long balancing act with heavy gear (autojacker)"],
+    ["+1/2 Thirst", "STR", "Cranking stuck vents open in a dry, airless area (hackerator)"],
     ["+1/2 Hunger", "END", "Burning calories breaking through obstacles (hammerator)"],
     ["Lose 5/10 HP", "CHA", "Witnesses horrific creatures moving in the shadows (illuminator)"],
     ["Lose 5/10 HP", "INT", "Chemicals cause hallucination (breatherator)"],
-    ["Lose 5/10 HP", "CHA", "path is blocked while being chased (hammerator)"],
+    ["Lose 5/10 HP", "STR", "path is blocked while being chased (hammerator)"],
     ["Lose 5/10 HP", "AGI", "have to navigate electrified area (hackerator)"],
-    ["Lose 5/10 HP", "INT", "Get buried under collapsed rubble (autojacker)"],
-    ["Lose 5/10 HP", "CHA", "Have to scare off nearby deadly animals (autojacker)"],
+    ["Lose 5/10 HP", "END", "Get buried under collapsed rubble (autojacker)"],
+    ["Lose 5/10 HP", "AGI", "Have to slip past nearby deadly animals (generator)"],
     ["+1/2 Fatigue", "STR", "Overexertion from opening unpowered doors (generator)"],
-    ["+1/2 Fatigue", "AGI", "Running from defenses in the dark (illuminator)"],
-    ["+1/2 Fatigue", "INT", "Getting lost in confusing area (illuminator)"],
-    ["+1/2 Fatigue", "END", "Exposure to extreme cold (generator)"],
-    ["+1/2 Fatigue", "END", "Low oxygen area (breatherator)"],
-    ["+1/2 Fatigue", "STR", "Exhaustion from climbing elevator shafts (generator)"],
+    ["+1/2 Fatigue", "AGI", "Running from defenses through thick smoke (breatherator)"],
+    ["+1/2 Fatigue", "INT", "Getting lost in confusing area (hammerator)"],
+    ["+1/2 Fatigue", "END", "Exposure to extreme cold (hackerator)"],
+    ["+1/2 Fatigue", "CHA", "Keeping the party calm while prying open a low oxygen chamber (autojacker)"],
+    ["+1/2 Fatigue", "STR", "Exhaustion from climbing dark elevator shafts (illuminator)"],
     ["+1/2 Mutation", "STR", "Scavenge through heavy toxic waste barrel dump (autojacker)"],
     ["+1/2 Mutation", "END", "Treks through corrupted water (breatherator)"],
     ["+1/2 Mutation", "AGI", "Navigating large area full of radiation (illuminator)"],
     ["+1/2 Mutation", "CHA", "encounter Wandering radiation cleanup bots (hackerator)"],
-    ["+1/2 Mutation", "END", "Loot is buried in an corrupted area (hammerator)"],
+    ["+1/2 Mutation", "CHA", "Convince squatters to let you dig in a corrupted area (hammerator)"],
     ["+1/2 Mutation", "INT", "activate radiation filtration system (generator)"],
     ["+1/2 Injury", "INT", "Able to hack and disable a security turret (hackerator)"],
     ["+1/2 Injury", "AGI", "Have to squeeze through tight gap (hammerator)"],
     ["+1/2 Injury", "STR", "Have to move heavy objects under water (breatherator)"],
-    ["+1/2 Injury", "STR", "A muscle is strained moving something heavy (autojacker)"],
-    ["+1/2 Injury", "CHA", "Attacked by roaming security robots (hackerator)"],
-    ["+1/2 Injury", "AGI", "Avoid gunfire from defenses (hackerator)"]
+    ["+1/2 Injury", "INT", "A muscle is strained rigging a complex pulley (autojacker)"],
+    ["+1/2 Injury", "CHA", "Attacked by roaming security robots (generator)"],
+    ["+1/2 Injury", "END", "Endure a long standoff under gunfire from defenses (illuminator)"]
 ];
 
 export const townDescriptors = [ 
