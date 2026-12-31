@@ -1676,7 +1676,7 @@ function renderInventory() {
   const invDiv = document.getElementById("inventory");
   invDiv.innerHTML = "";
 
-  const visibleCount = state.backpack ? 15 : 12;
+  const visibleCount = state.backpack ? 13 : 10;
 
   state.inventory.slice(0, visibleCount).forEach((it, i) => {
     const slot = document.createElement("div");
