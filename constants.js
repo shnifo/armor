@@ -148,28 +148,28 @@ export const grenadeTable = [
 
 export const perkData = {
     STRENGTH: [
-        { name: "Big Back", desc: "Gain +1 heavy limit and you cannot be shoved or grappled." },
-        { name: "Action Surge", desc: "Skip your next turn or slay an enemy to take a second action on you turn." },
+        { name: "Big Back", desc: "Gain +1 Heavy limit and Aimed Shots cannot affect your torso." },
+        { name: "Action Surge", desc: "Skip your next turn or slay an enemy to take a second Action on you turn." },
         { name: "Blacksmith", desc: "Repairing costs 1 fewer scrap." },
         { name: "Healing Factor", desc: "Remove 1 Injury when you sleep while at full HP." },
-        { name: "Zero Waste", desc: "Harvesting a slain creature has a 50% chance to yield an additional scrap/flesh." },
+        { name: "Harvest Moon", desc: "Harvesting a slain creature has a 50% chance to yield an additional scrap/flesh." },
         { name: "Carnivore", desc: "Consuming flesh gives an extra -1 Hunger and heals 10% HP." },
         { name: "Boomer", desc: "Explosive splash damage splashes to short range with -2 damage." },
         { name: "Hidden Gem", desc: "When you scavenge you also find a heavy junk item valued at 1d6x10c." },
-        { name: "Chiropractor", desc: "When you cripple an enemy limb, you can cripple another different limb." },
-        { name: "Built Different", desc: "Your limbs cannot be crippled." },
+        { name: "Chiropractor", desc: "When you Cripple an enemy limb, you can Cripple another different limb." },
+        { name: "Built Different", desc: "Your limbs cannot be Crippled." },
         { name: "Saboteur", desc: "All attacks are aimed shots when attacking terrain. Traps you trigger are disarmed instead." },
         { name: "Heavy Metal", desc: "Gain +1 energy defense for each heavy weapon you have." }
     ],
 
     AGILITY: [
         { name: "Specialist", desc: "Deal +1 damage with all attacks using a chosen weapon type." },
-        { name: "Cardio Bunny", desc: "Sprint costs no action but moves -1 distance and the save requires a 6 to succeed." },
+        { name: "Sixth Sense", desc: "When you attempt to sneak or sprint without attacking, you also gain Defend." },
         { name: "Adrenaline Rush", desc: "When you use Resist on a roll and take a result below a 4, regain Resist. " },
-        { name: "Gotta Go Fast", desc: "Sprint moves +1 distance and if you do not attack it also grants you Defend." },
-        { name: "Ninja", desc: "You can move while sneaking and can attempt to sneak on any terrain." },
+        { name: "Gotta Go Fast", desc: "Sprint moves +1 distance and lets you destroy destructible terrain in melee without an action." },
+        { name: "Ninja", desc: "You can move while Sneaking and can attempt to Sneak on any terrain." },
         { name: "Guerrilla", desc: "Rubble is instead treated as cover for you." },
-        { name: "Sniper", desc: "Your ranged attacks ignore cover and obstructions." },
+        { name: "Sniper", desc: "Your ranged attacks ignore Cover and Obstructions." },
         { name: "Perfectionist", desc: "Restore Luck and heal 10% HP when you roll a critical success." },
         { name: "Jack of All Trades", desc: "Gain another Background and another Skill with different stats from your first Skill." },
         { name: "Quantum Clip", desc: "Each turn a random ammo type will not be consumed by your weapon attacks." },
@@ -178,17 +178,17 @@ export const perkData = {
     ],
 
     ENDURANCE: [
-        { name: "Mirror Force", desc: "When you lose HP while Defending or from a crit, the attacker loses the same amount." },
-        { name: "Fast Metabolism", desc: "Gain +10 max HP, and when ailment stacks on you are halved, they are removed instead." },
-        { name: "Acquired Taste", desc: "Treat Corrupted food and drink as tainted instead." },
-        { name: "Second Wind", desc: "Status removal effects are twice as effective when the affected status is above 5." },
+        { name: "Mirror Force", desc: "When you lose HP with Defend or from a crit, the attacker loses the same amount." },
+        { name: "Fast Metabolism", desc: "Gain +10 max HP. When ailment stacks on you are halved, they are removed instead." },
+        { name: "Acquired Taste", desc: "Treat Corrupted food and drink as Tainted instead." },
+        { name: "Second Wind", desc: "Status removal effects are twice as effective when the affected Status is above 5." },
         { name: "All-nighter", desc: "You can scavenge a settlement instead of sleeping." },
-        { name: "Glorious Evolution", desc: "Serum lasts two days and suppresses the effects of statuses above 5." },
+        { name: "Glorious Evolution", desc: "Serum lasts two days and suppresses the effects of Statuses above 5." },
         { name: "Radiotherapy", desc: "Heal 10% HP each time you gain one or more Mutation." },
-        { name: "Hoarder", desc: "Stackables can now stack to 20 before becoming heavy." },
-        { name: "Perseverance", desc: "After rolling a stat at 0 or 1, restore Skill." },
-        { name: "Stand By Me", desc: "You can bring an ally when you move and can intercept non aimed shots against allies." },
-        { name: "Divine Intervention", desc: "Influenced saving throws can still refresh Influence when choosing the gold die." },
+        { name: "Hoarder", desc: "Stackables can now stack to 20 before becoming Heavy." },
+        { name: "Perseverance", desc: "After rolling a Stat at 0 or 1, restore Skill." },
+        { name: "Stand By Me", desc: "You can bring an ally when you move and can intercept non Aimed Shots against allies." },
+        { name: "Divine Intervention", desc: "Influenced Saving Throws can still refresh Influence when choosing the gold die." },
         { name: "Autophagy", desc: "Remove 1 Mutation when you sleep if you did not eat or drink that day." }
     ],
 
@@ -201,7 +201,7 @@ export const perkData = {
         { name: "Green Thumb", desc: "You can convert inventory slots into plant-only slots that give the plant +2 yield." },
         { name: "Cyberpunk", desc: "Using technology when scavenging gives an additional +1 dice to the roll." },
         { name: "Mastermind", desc: "All Influence effects can be used in place of one another." },
-        { name: "Rare Hunter", desc: "Gain +1 reroll for scavenged loot or +3 rerolls if it was a critical success." },
+        { name: "Rare Hunter", desc: "Gain +1 reroll when scavenging and you can choose from any of your rerolled choices." },
         { name: "Box of Scraps", desc: "You can repair items without a workbench." },
         { name: "Alchemist", desc: "When you repair an artifact or mutate a weapon, generate 2 tainted water." },
         { name: "Magnetic Field", desc: "Gain +1 radiation defense for every 2 Tech items you have." }
@@ -209,7 +209,7 @@ export const perkData = {
 
     CHARISMA: [
         { name: "Exalted Flesh", desc: "Gain +1 Injury to harvest your own flesh, generating 2 human flesh." },
-        { name: "Do Not Go Gently", desc: "Luck gives 2 dice to rolls using a stat at 0 or 1." },
+        { name: "Do Not Go Gently", desc: "Luck gives 2 dice to rolls using a Stat at 0 or 1." },
         { name: "VIP Member", desc: "Sleeping in a settlement is free and twice as effective." },
         { name: "True Grit", desc: "Resist causes the roll to be a minimum of 3 dice and can be used on other players." },
         { name: "Good Karma", desc: "Gain an additional gold stat. Critical fails now count as regular fails." },
@@ -292,7 +292,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
     },
     E2: { //boss action: Leap strike: short range move+slam 10+tier P short splash other. cooldown 1. 
         label: "Beasts", notes: "special: lair (while beast is in lair, roll +1 attack dice and take -1 attack dice) Loot: animal flesh", subs: [ 
-            { name: "Kappa", hp: 8, def: 14, notes: "5 X + madness, mid" }, //Sea creatures that spit volatile fluids and scream, resembles a lobster
+            { name: "Zoid", hp: 8, def: 14, notes: "5 X + madness, mid" }, //Sea creatures that spit volatile fluids and scream, resembles a lobster
             { name: "Wildcat", hp: 10, def: 19, notes: "7 P melee+bld, +1 spd" }, //wild cats, unchaged by evolution
             { name: "Raptor", hp: 12, def: 24, notes: " 8 P melee, grapple on 6, +1 spd" }, //lab grown dinosaurs
             { name: "Wendigo", hp: 14, def: 29, notes: "10 P melee, shove on 6" }, //Bipedal bears with antlers and long talons
@@ -301,7 +301,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     E3: { //boss action: Spawn 4 eggs in short range around self. cooldown 1.
-        label: "Nesters", notes: "special: eggs, Loot: animal flesh", subs: [ // eggs have 50% to hatch into swarmer each round, swarmers have 0 armor, 1 HP, -1 dmg, no loot. Eggs can be stomped out in melee as an action or destroyed with aimed shot. 
+        label: "Nesters", notes: "special: eggs, Loot: animal flesh", subs: [ // eggs have 50% to hatch into swarmer each round, swarmers have 0 armor, 1 HP, -1 dmg, no loot. Eggs can be stomped out as a melee attack or destroyed with aimed shot. 
             { name: "Gator", hp: 10, def: 12, notes: "6 P melee + bleed, grapple on 6" },
             { name: "Bubbler", hp: 12, def: 17, notes: "7 N short, regen 2: disabled 1 round by E dmg" }, //giant aggressive lobsters that spew high pressure bubbles
             { name: "Salamander", hp: 14, def: 22, notes: "8 X + burn, short" }, //Giant reptiles that spew fire
@@ -311,7 +311,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     E4: { //boss action: Spawn burrow in melee and immediately enter and exit elsewhere. cooldown 1. 
-        label: "Burrowers", notes: "special: burrow, Loot: animal flesh", subs: [//burrowers can enter or exit a burrow once per turn as a free action, all burrows are connected, cannot attack burrowed creatures. Burrows can be stomped out in melee as an action or destroyed with aimed shot.  
+        label: "Burrowers", notes: "special: burrow, Loot: animal flesh", subs: [//burrowers can enter or exit a burrow once per turn as a free action, all burrows are connected, cannot attack burrowed creatures. Burrows can be stomped out as a melee attack or destroyed with aimed shot.  
             { name: "Silverfish", hp: 10, def: 12, notes: "5 P+R, melee, flies (cover vs melee)" },//Giant silverfish that fly
             { name: "Wolpertinger", hp: 12, def: 17, notes: "6 P+psn, melee, grapples on 6" }, //rodents of unusual size
             { name: "Ninetails", hp: 14, def: 22, notes: "3x7 N, melee, +1 spd" }, //foxes with electrified tails
@@ -321,7 +321,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     E5: { //boss action: fires 10+tier X Long artillery weapon. only loses 25% on full cripple. 
-        label: "Robots", notes: "special: sensors, loses 25% hp when hit by aimed shot. Loot: Armor Scraps, 1 random tech", subs: [ // sensors cause players to take +1 attack dice when within short range and cannot sneak in those areas. Sensors can be smashed in melee as an action or destroyed with aimed shot. 
+        label: "Robots", notes: "special: sensors, loses 25% hp when hit by aimed shot. Loot: Armor Scraps, 1 random tech", subs: [ // sensors cause players to take +1 attack dice when within short range and cannot sneak in those areas. Sensors can be smashed as a melee attack as an action or destroyed with aimed shot. 
             { name: "Police Bot", hp: 12, def: 16, notes: "7 N short" }, //standard bipedal mechanized police
             { name: "Watchdog", hp: 16, def: 21, notes: "8 P melee + bleed, +1 spd" },//robotic home security dog
             { name: "MedBot", hp: 20, def: 26, notes: "9 N + shock, short" }, //robot with 4 arms attached with several medical tools and coolant tanks, used in hospitals.
@@ -341,7 +341,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     O1: { //boss action: apply effects of any two artifacts to long range. 
-        label: "Cultists", notes: "special: madness tile, uses mutated weapons, 1 also has random artifact. Loot: weapons, artifact, human flesh", subs: [ // mutated weapons = uses CHA to attack, damage converted to radiation. Madness tiles are mutated growths made from eyeballs that can be stomped out in melee as an action or destroyed with aimed shot. 
+        label: "Cultists", notes: "special: madness tile, uses mutated weapons, 1 also has random artifact. Loot: weapons, artifact, human flesh", subs: [ // mutated weapons = uses CHA to attack, damage converted to radiation. Madness tiles are mutated growths made from eyeballs that can be stomped out as a melee attack or destroyed with aimed shot. 
             { name: "Initiate", hp: 10, def: 8, notes: "scaled mutated weapons" },
             { name: "Acolyte", hp: 12, def: 13, notes: "scaled mutated weapons" },
             { name: "Disciple", hp: 14, def: 18, notes: "scaled mutated weapons +1 dmg" },
@@ -351,7 +351,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     O2: { //boss action: create cover on self and regenerate 1 shield (up to 3). 
-        label: "Drones", notes: "special: rubble, flies, have 3 shield (ignores first 3 damaging hits), Loot: Gun Scraps, 1 random tech", subs: [ //robots deployed by aliens that look like biblically accurate angels
+        label: "Drones", notes: "special: rubble, flies, have 3 shield (ignores first 3 damaging hits), Loot: Gun Scrap, energy cell", subs: [ //robots deployed by aliens that look like biblically accurate angels
             { name: "Observer", hp: 10, def: 6,  notes: "2x5 N, mid" },
             { name: "Excavator", hp: 12, def: 11, notes: "2x6 X, mid" },
             { name: "Assimilator", hp: 14, def: 16, notes: "7 R+madness, short" },
@@ -381,7 +381,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     O5: { //boss action: grows random secondary gun every other turn. can shoot all weapons while moving. cripple secondary weapon twice to break it
-        label: "Mutants", notes: "special: madness tile. Revives as a swarmer on death. Loot: mutant flesh", subs: [ //overly mutated humans that are disfigured and insane with their weapons melded into their flesh. 
+        label: "Mutants", notes: "special: madness tile. Revives as a swarmer on death. Loot: mutant flesh, small/large round", subs: [ //overly mutated humans that are disfigured and insane with their weapons melded into their flesh. 
             { name: "Reject", hp: 8, def: 14, notes: "scaled physical weapons" },
             { name: "Outcast", hp: 10, def: 19, notes: "scaled physical weapons" },
             { name: "Exile", hp: 12, def: 24,  notes: "scaled physical weapons +1 dmg" },
