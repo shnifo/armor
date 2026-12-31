@@ -77,6 +77,7 @@
   }
   #initiative {
     display: flex;
+    align-items: flex-start;
     justify-content: center;
     gap: 2px;
     margin: 0 0 6px;
@@ -167,6 +168,7 @@
   #force:not([open]) div { display: none; }
   #force select { background: #1e1e1e; color: white; border: 1px solid #777; border-radius: 3px; font-size: 12px; max-width: 220px; }
   #Ruins-display, #monster-display { font-size: 13px; font-weight: normal; line-height: 1.35; }
+  .init input.cripples { font-family: monospace; font-size: 9px; letter-spacing: -0.4px; text-transform: uppercase; height: 16px; border-color: #c0504d; }
 </style>
 </head>
 <body>
@@ -531,6 +533,16 @@
     number.addEventListener("change", sortInitiative);
 
     entry.append(name, number);
+
+    // Monsters get a cripple tracker: H, L, A, T
+    if (!isPlayer) {
+      const cripples = document.createElement("input");
+      cripples.className = "cripples";
+      cripples.autocomplete = "off";
+      cripples.title = "Cripples";
+      cripples.setAttribute("aria-label", "Cripples");
+      entry.append(cripples);
+    }
     return entry;
   }
 
@@ -655,7 +667,8 @@
       initiative: all("#initiative .init").map(entry => ({
         symbol: entry.querySelector(".symbol").value,
         roll: entry.querySelector(".roll").value,
-        player: entry.classList.contains("player")
+        player: entry.classList.contains("player"),
+        cripples: entry.querySelector(".cripples")?.value ?? ""
       })),
       cards: all("#statblocks .statblock").map(card => ({
         maxHp: card.querySelector(".hp").defaultValue,
@@ -692,6 +705,8 @@
     all("#initiative .init").forEach((entry, i) => {
       entry.querySelector(".symbol").value = data.initiative[i].symbol;
       entry.querySelector(".roll").value = data.initiative[i].roll;
+      const cripples = entry.querySelector(".cripples");
+      if (cripples) cripples.value = data.initiative[i].cripples || "";
     });
     sortInitiative();
   }
