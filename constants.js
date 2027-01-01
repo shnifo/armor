@@ -7,12 +7,12 @@ export const perkData = {
         { name: "Blacksmith", desc: "Repairing costs 1 fewer scrap." },
         { name: "Healing Factor", desc: "Remove 1 Injury when you sleep while at full HP." },
         { name: "Harvest Moon", desc: "Harvesting a slain creature has a 50% chance to yield an additional scrap/flesh." },
-        { name: "Carnivore", desc: "Consuming flesh gives an extra -1 Hunger and heals 10% HP." },
+        { name: "Carnivore", desc: "Heal 10% HP when you consume flesh." },
         { name: "Boomer", desc: "Explosive splash damage splashes to short range with -2 damage." },
         { name: "Hidden Gem", desc: "When you scavenge you also find a heavy junk item valued at 1d6x10c." },
-        { name: "Chiropractor", desc: "When you Cripple an enemy limb, you can Cripple another different limb." },
+        { name: "Chiropractor", desc: "When you apply an Aimed Shot effect, apply another different Aimed Shot effect" },
         { name: "Built Different", desc: "Your limbs cannot be Crippled." },
-        { name: "Saboteur", desc: "All attacks are aimed shots against destructible terrain. Traps you trigger are disarmed instead." },
+        { name: "Saboteur", desc: "All attacks are aimed shots against destructible tiles. Traps you trigger are disarmed instead." },
         { name: "Heavy Metal", desc: "Gain +1 Energy Defense for each heavy weapon you have." }
     ],
 
@@ -20,9 +20,9 @@ export const perkData = {
         { name: "Specialist", desc: "Deal +1 damage with all attacks using a chosen weapon type." },
         { name: "Sixth Sense", desc: "When you attempt to sneak or sprint without attacking, you also gain Defend." },
         { name: "Adrenaline Rush", desc: "When you use Resist on a roll and take a result below a 4, regain Resist. " },
-        { name: "Gotta Go Fast", desc: "Sprint moves +1 distance and lets you destroy destructible terrain in melee without an action." },
-        { name: "Ninja", desc: "You can move while Sneaking and can attempt to Sneak on any terrain." },
-        { name: "Guerrilla", desc: "Rubble is instead treated as cover for you." },
+        { name: "Gotta Go Fast", desc: "Sprint moves +1 distance and lets you destroy destructible tiles in melee without an action." },
+        { name: "Ninja", desc: "You can attempt to Sneak on any terrain and can still move that turn or while Sneaking." },
+        { name: "Guerrilla", desc: "Rubble is instead treated as Cover for you." },
         { name: "Sniper", desc: "Your ranged attacks ignore Cover and Obstructions." },
         { name: "Perfectionist", desc: "Restore Luck and heal 10% HP when you roll a critical success." },
         { name: "Jack of All Trades", desc: "Gain another Background and another Skill with different stats from your first Skill." },
@@ -48,16 +48,16 @@ export const perkData = {
 
     INTELLIGENCE: [
         { name: "Artisan", desc: "Pristine items have +30% sell value." },
-        { name: "Substance Enthusiast", desc: "Heal 10% HP when you use an addictive item." },
+        { name: "Substance Enthusiast", desc: "Heal 10% HP when you use an Addictive item." },
         { name: "Trash to Treasure", desc: "You can use broken items, applying the reversed bonus of their pristine versions." },
         { name: "Discerning Eye", desc: "You can reroll the type of scavenging complication you get once." },
         { name: "Gifted", desc: "You can replace two rolled 1s with a 6." }, 
         { name: "Green Thumb", desc: "You can convert inventory slots into plant-only slots that give the plant +2 yield." },
-        { name: "Cyberpunk", desc: "Using technology when scavenging gives an additional +1 dice to the roll." },
+        { name: "Cyberpunk", desc: "Using Technology when scavenging gives an additional +1 dice to the roll." },
         { name: "Mastermind", desc: "All Influence effects can be used in place of one another." },
         { name: "Rare Hunter", desc: "Gain +1 reroll when scavenging and you can choose from any of your rerolled choices." },
         { name: "Box of Scraps", desc: "You can repair items without a workbench." },
-        { name: "Alchemist", desc: "When you repair an artifact or mutate a weapon, generate 2 tainted water." },
+        { name: "Alchemist", desc: "When you repair an Artifact or mutate a weapon, generate 2 tainted water." },
         { name: "Magnetic Field", desc: "Gain +1 Radiation Defense for every 2 Tech items you have." }
     ],
 
@@ -68,9 +68,9 @@ export const perkData = {
         { name: "True Grit", desc: "Resist causes the roll to be a minimum of 3 dice and can be used on other players." },
         { name: "Good Karma", desc: "Gain an additional gold stat. Critical fails now count as regular fails." },
         { name: "Esper", desc: "You can spend HP instead of ammo equal to 40% the ammo's value when attacking with guns." },
-        { name: "Vampire", desc: "You can drink the blood of recently slain creatures." },
+        { name: "Vampire", desc: "You can drink the blood of recently slain creatures." }, // grants equivalent effect of flesh for thirst instead of hunger
         { name: "Sane in the Membrane", desc: "Gain immunity to madness and addiction withdrawl only lasts 1 day." },
-        { name: "Technophile", desc: "Heal 10% HP when you use or repair a technology." },
+        { name: "Technophile", desc: "Heal 10% HP when you repair an item using scrap." },
         { name: "Art of the Deal", desc: "Haggling gives items a 10% better buy or sell value." },                                                                                                                                                                                     
         { name: "Oh Baby a Triple", desc: "You can replace any rolled triples with a 6." },
         { name: "Cool Guys Don't Look at Explosions", desc: "Gain +3 Explosive Defense." }
@@ -271,11 +271,11 @@ export const techTable = [ //crit = find chosen tech and also find random alien 
 //artifacts look like fleshy geometric shapes covered in eyes, mouths, and being cradled by a pair of hands. Assemble all 6 pristine relics to create a ritual circle that will manifest a messenger who will imbue each player with any perk once, ignoring stat limits. 
 export const artifacts = [ // "action to use, reduce cost equal to roll. While pristine, -1 HP cost. Crit = trigger twice. Can spend 20 HP to repair, or to mutate a weapon into a CHA rad damage weapon. 
     {name: "Red Artifact", effect: "Cripple a creature, 6 HP, mid, 100c"},
-    {name: "Orange Artifact", effect: "Generate a rubble tile, 6 HP, mid, 100c"},
+    {name: "Orange Artifact", effect: "Add rubble to a tile, 6 HP, mid, 100c"},
     {name: "Yellow Artifact", effect: "Give a player defend, 6 HP, mid, 100c"},
     {name: "Green Artifact", effect: "Clear a tile, 6 HP, mid, 100c"},
     {name: "Blue Artifact", effect: "Move a creature 1 space, 6 HP, mid, 100c"},
-    {name: "Purple Artifact", effect: "Generate a cover tile, 6 HP, mid, 100c"}     
+    {name: "Purple Artifact", effect: "Add cover to a tile, 6 HP, mid, 100c"}     
 ];
 
 // Shop types and their corresponding services offered
@@ -331,42 +331,42 @@ export const RuinsTable = { // abundant = +1 to roll, +1 reroll, and no multi-sc
 // === Monster Data ===
 export const monsterData = { //flies = ignores rubble and has cover vs melee attacks. elite = 2x HP and +1 dmg. madness = start/enter requires CHA save or -5 HP, excess becomes Fatigue. Boss: 3x HP, +2 dmg and gain boss action, loot is always broken if possible.
     E1: { //boss action: alternate: mid range firebomb X trap damage + burns, mid range bear trap that applies on target immediately
-        label: "Cannibals", notes: "special: hidden bear traps. Shove on 6. Loot: weapons, armor, human flesh", subs: [ 
-            { name: "Raider", hp: 14, def: 8, notes: "scaled armor, scaled melee, 11 P trap + 2x cripple legs" }, // 1-6
-            { name: "Savage", hp: 16, def: 13, notes: "scaled armor, scaled melee, 12 P trap + 2x cripple legs" }, // 7-8
-            { name: "Barbarian", hp: 18, def: 18, notes: "scaled armor -1, scaled melee +1 dmg, 13 P trap + 2x cripple legs" }, // 9-10
-            { name: "Berserker", hp: 20, def: 23, notes: "scaled armor -1, scaled melee +1 dmg, 14 P trap + 2x cripple legs" }, // 11-12
-            { name: "Juggernaut", hp: 22, def: 28, notes: "scaled armor -2, scaled melee +2 dmg, 15 P trap + 2x cripple legs" }, // 13-14
-            { name: "Chieftain", hp: 24, def: 33, notes: "scaled armor -2, scaled melee +2 dmg, 16 P trap + 2x cripple legs" } // 15+
+        label: "Cannibals", notes: "special: hidden bear traps (2x cripple legs). Shove on 6. Loot: weapons, armor, human flesh", subs: [ 
+            { name: "Raider", hp: 14, def: 8, notes: "scaled armor, scaled melee, 11 P trap" }, // 1-6
+            { name: "Savage", hp: 16, def: 13, notes: "scaled armor, scaled melee, 12 P traps" }, // 7-8
+            { name: "Barbarian", hp: 18, def: 18, notes: "scaled armor -1, scaled melee +1 dmg, 13 P trap" }, // 9-10
+            { name: "Berserker", hp: 20, def: 23, notes: "scaled armor -1, scaled melee +1 dmg, 14 P trap" }, // 11-12
+            { name: "Juggernaut", hp: 22, def: 28, notes: "scaled armor -2, scaled melee +2 dmg, 15 P trap" }, // 13-14
+            { name: "Chieftain", hp: 24, def: 33, notes: "scaled armor -2, scaled melee +2 dmg, 16 P trap" } // 15+
         ]
     },
     E2: { //boss action: Leap strike: short range move+slam 10+tier P short splash other. cooldown 1. 
-        label: "Beasts", notes: "special: lair (while beast is in lair, roll +1 attack dice and take -1 attack dice) Loot: animal flesh", subs: [ 
-            { name: "Zoid", hp: 8, def: 14, notes: "5 X + madness, mid" }, //Sea creatures that spit volatile fluids and scream, resembles a lobster
+        label: "Beasts", notes: "special: lair (beast on lair tile gains +1 attack dice and takes -1 attack dice) Loot: animal flesh", subs: [ 
+            { name: "Zoid", hp: 8, def: 14, notes: "4 X + madness, mid" }, //Sea creatures that spit volatile fluids and scream, resembles a lobster
             { name: "Wildkin", hp: 10, def: 19, notes: "7 P melee+bld, +1 spd" }, //wild cats, unchaged by evolution
-            { name: "Raptor", hp: 12, def: 24, notes: " 8 P melee, grapple on 6, +1 spd" }, //dinosaurs regenerated from fossils by corruption
-            { name: "Wendigo", hp: 14, def: 29, notes: "10 P melee, shove on 6" }, //Bipedal bears with antlers and long talons
-            { name: "Manticore", hp: 16, def: 34, notes: "2x9 P melee + psn, shove on 6, +1 spd" }, //giant animal that resembles a wolf head and torso with scorpion appendeges and covered in carapace plates
+            { name: "Raptor", hp: 12, def: 24, notes: " 8 P melee, grapples, +1 spd" }, //dinosaurs regenerated from fossils by corruption
+            { name: "Wendigo", hp: 14, def: 29, notes: "10 P melee, shoves" }, //Bipedal bears with antlers and long talons
+            { name: "Manticore", hp: 16, def: 34, notes: "2x9 P melee + psn, shoves, +1 spd" }, //giant animal that resembles a wolf head and torso with scorpion appendeges and covered in carapace plates
             { name: "Dragon", hp: 18, def: 39, notes: "11 X+R splash + poison + burn, short, flies" } //Giant winged lizards that spew toxic ash.
         ]
     },
     E3: { //boss action: Spawn 4 eggs in short range around self. cooldown 1.
         label: "Nesters", notes: "special: eggs, Loot: animal flesh", subs: [ // eggs have 50% to hatch into swarmer each round, swarmers have 0 armor, 1 HP, -1 dmg, no loot. Eggs can be stomped out as a melee attack or destroyed with aimed shot. 
-            { name: "Gator", hp: 10, def: 12, notes: "6 P melee + bleed, grapple on 6" },
-            { name: "Bubbler", hp: 12, def: 17, notes: "7 N short, regen 2: disabled 1 round by E dmg" }, //giant aggressive lobsters that spew high pressure bubbles
+            { name: "Gator", hp: 10, def: 12, notes: "6 P melee + bleed, grapples" },
+            { name: "Bubbler", hp: 12, def: 17, notes: "7 N short, regen 2: disable 1 round by N dmg" }, //giant aggressive lobsters that spew high pressure bubbles
             { name: "Salamander", hp: 14, def: 22, notes: "8 X + burn, short" }, //Giant reptiles that spew fire
             { name: "Basilisk", hp: 16, def: 27, notes: "9 N + shock, mid" }, //Giant Snakes that fire a psychic beam with their eyes
             { name: "Gryphon", hp: 18, def: 32, notes: "11 P melee, flies, +1 spd" }, //giant animal with the body of an eagle but head of a lion
-            { name: "Myrmidon", hp: 20, def: 37, notes: "2x12 P melee, grapples on 6" } //Giant bipedal ants that fight with weapons
+            { name: "Myrmidon", hp: 20, def: 37, notes: "2x12 P melee, grapples" } //Giant bipedal ants that fight with weapons
         ]
     },
     E4: { //boss action: Spawn burrow in melee and immediately enter and exit elsewhere. cooldown 1. 
         label: "Burrowers", notes: "special: burrow, Loot: animal flesh", subs: [//burrowers can enter or exit a burrow once per turn as a free action, all burrows are connected, cannot attack burrowed creatures. Burrows can be stomped out as a melee attack or destroyed with aimed shot.  
-            { name: "Silverfish", hp: 10, def: 12, notes: "5 P+R, melee, flies (cover vs melee)" },//Giant silverfish that fly
-            { name: "Wolperting", hp: 12, def: 17, notes: "6 P+psn, melee, grapples on 6" }, //rodents of unusual size
-            { name: "Ninetails", hp: 14, def: 22, notes: "3x7 N, melee, +1 spd" }, //foxes with electrified tails
+            { name: "Silverfish", hp: 10, def: 12, notes: "5 P+R, melee, flies" },//Giant silverfish that fly
+            { name: "Wolperting", hp: 12, def: 17, notes: "6 P+psn, melee, grapples" }, //rodents of unusual size
+            { name: "Ninetails", hp: 14, def: 22, notes: "2x7 N, melee, +1 spd" }, //foxes with electrified tails
             { name: "Cerberus", hp: 16, def: 27, notes: "9 X splash + burn, short" }, //multiheaded burrowing mammals that spit fireballs
-            { name: "Widow", hp: 18, def: 32, notes: "11 P+psn, melee, +1 spd, grapples on 6" }, //giant spider body with human female upper body in place of the head. 
+            { name: "Widow", hp: 18, def: 32, notes: "11 P+psn, melee, +1 spd, grapples" }, //giant spider body with human female upper body in place of the head. 
             { name: "Hydra", hp: 20, def: 37, notes: "3x11 P melee + poison," } //A bunch of snakes fused together
         ]
     },
@@ -391,7 +391,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     O1: { //boss action: apply effects of any two artifacts to long range. 
-        label: "Cultists", notes: "special: madness tile, uses mutated weapons, 1 also has random artifact. Loot: weapons, artifact, human flesh", subs: [ // mutated weapons = uses CHA to attack, damage converted to radiation. Madness tiles are mutated growths made from eyeballs that can be stomped out as a melee attack or destroyed with aimed shot. 
+        label: "Cultists", notes: "special: madness tile, 1 cultist has random artifact. Loot: weapons, artifact, human flesh", subs: [ // mutated weapons = uses CHA to attack, damage converted to radiation. Madness tiles are mutated growths made from eyeballs that can be stomped out as a melee attack or destroyed with aimed shot. 
             { name: "Initiate", hp: 10, def: 8, notes: "scaled mutated weapons" },
             { name: "Acolyte", hp: 12, def: 13, notes: "scaled mutated weapons" },
             { name: "Disciple", hp: 14, def: 18, notes: "scaled mutated weapons +1 dmg" },
@@ -400,7 +400,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
             { name: "Elder", hp: 20, def: 33, notes: "scaled mutated weapons +2 dmg" }
         ]
     },
-    O2: { //boss action: create cover on self and regenerate 1 shield (up to 3). 
+    O2: { //boss action: create rubble on self and regenerate 1 shield (up to 3). 
         label: "Drones", notes: "special: rubble, flies, have 3 shield (ignores first 3 damaging hits), Loot: Gun Scrap, energy cell", subs: [ //robots deployed by aliens that look like biblically accurate angels
             { name: "Observer", hp: 10, def: 6,  notes: "2x5 N, mid" },
             { name: "Excavator", hp: 12, def: 11, notes: "2x6 X, mid" },
@@ -411,13 +411,13 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     O3: { //boss action: create toxic zone on self short splash, players inside roll -1 attack dice and are attacked with +1 attack dice. cooldown 1. 
-        label: "Revenants", notes: "special: explosive tiles detonate short splash, +1 spd, can't lose more than 3 HP per hit, Loot: mutant flesh", subs: [ //mutated humans that have become conduits of energy, explosives can be detonated by a melee attack or any aimed shot. 
-            { name: "Lifemarked", hp: 8, def: 6, notes: "5 P+R melee, grapples on 6, 8 X explosives" },
-            { name: "Chaosmarked", hp: 10, def: 11, notes: "8 P + madness melee, 9 X explosives" },
-            { name: "Toxinmarked", hp: 12, def: 16, notes: "9 R splash+poison other melee, 10 X explosives" },
-            { name: "Bloodmarked", hp: 14, def: 21, notes: "10 P splash+bleed other melee, 11 X explosives " },
-            { name: "Firemarked", hp: 16, def: 26, notes: "11 X splash+burn other melee, 12 X explosives" },
-            { name: "Voltmarked", hp: 18, def: 31, notes: "12 N splash+shock other melee, 13 X explosives" }
+        label: "Revenants", notes: "special: short splash explosive tiles, +1 spd, Loot: mutant flesh", subs: [ //mutated humans that have become conduits of energy, explosives can be detonated by a melee attack or any aimed shot, and they detonate other explosives in range.  
+            { name: "Lifemarked", hp: 16, def: 4, notes: "5 P+R melee, grapples on 6, 8 X explosives" },
+            { name: "Chaosmarked", hp: 18, def: 8, notes: "8 P + madness melee, 9 X explosives" },
+            { name: "Toxinmarked", hp: 20, def: 12, notes: "9 R splash+poison other melee, 10 X explosives" },
+            { name: "Bloodmarked", hp: 22, def: 16, notes: "10 P splash+bleed other melee, 11 X explosives " },
+            { name: "Firemarked", hp: 24, def: 20, notes: "11 X splash+burn other melee, 12 X explosives" },
+            { name: "Voltmarked", hp: 26, def: 24, notes: "12 N splash+shock other melee, 13 X explosives" }
         ]
     },
     O4: { //boss action: create madness tile within short range 
@@ -431,7 +431,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     O5: { //boss action: grows random secondary gun every other turn. can shoot all weapons while moving. cripple secondary weapon twice to break it
-        label: "Mutants", notes: "special: madness tile. Revives as a swarmer on death. Loot: mutant flesh, small/large round", subs: [ //overly mutated humans that are disfigured and insane with their weapons melded into their flesh. 
+        label: "Mutants", notes: "special: madness tile. Revives as a swarmer on death. Loot: mutant flesh, small round", subs: [ //overly mutated humans that are disfigured and insane with their weapons melded into their flesh. 
             { name: "Reject", hp: 8, def: 14, notes: "scaled physical weapons" },
             { name: "Outcast", hp: 10, def: 19, notes: "scaled physical weapons" },
             { name: "Exile", hp: 12, def: 24,  notes: "scaled physical weapons +1 dmg" },
