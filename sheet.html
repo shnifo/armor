@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CHARACTER SHEET</title>
-
   <style>
     body { overflow-x: hidden; width: 100%; margin:0; padding:0; font-family: monospace; background:#0b120b; color:#9fef9f; }
     .app { max-width:900px; margin:auto; padding:12px; background:#0f1f0f; box-shadow:0 0 20px #0f0; }
@@ -12,20 +11,16 @@
     #mainTitle { white-space: nowrap; }
     .grid { display:grid; gap:8px; }
     .title { grid-template-columns:75% 23%; }
-
     input, textarea {
       background:#081408; color:#9fef9f;
       border:1px solid #2cff2c; padding:6px;
       font-family:monospace; width:100%; box-sizing:border-box;
     }
-
     .card { background:#081408; border:1px solid #2cff2c; padding:8px; }
     .center { text-align:center; }
-
     .stats, .armor, .hp-area, .negatives, .inventory {
       margin:10px 0;
     }
-
     .stats { grid-template-columns: repeat(5, 1fr); }
     
 	.stat-box input {
@@ -37,12 +32,9 @@
 	line-height: 1;
 	width: 45px;
 }
-
 	.stat-box {
 	  padding: 6px 0;
 	}
-
-
 	
 	.grid.title.card {
 	  margin-top: 10px;
@@ -60,7 +52,6 @@
   gap:8px;
   flex-wrap:nowrap;
 }
-
 .armor-box {
   flex:1 1 0;
   min-width:0;
@@ -74,14 +65,12 @@
   align-items:center;
   margin: 0;
 }
-
 .armor-label {
   font-weight:bold;
   margin-bottom:0px;
   display:block;
   font-size:clamp(10px, 2.5vw, 16px);
 }
-
 .armor-box input {
   text-align: center;
   font-size: clamp(25px, 8vw, 30px);
@@ -96,13 +85,11 @@
   transform: none;
   display: inline-block;
 }
-
 .armor-label .underline {
   text-decoration: underline;
   text-underline-offset: 1px;
   text-decoration-thickness: 1px;
 }
-
     .p-theme { background:#331111; border-color:#ff5c5c; }
     .n-theme { background:#112233; border-color:#5ca9ff; }
     .x-theme { background:#332211; border-color:#ffb85c; }
@@ -112,22 +99,18 @@
 	  color: #ff5c5c;
 	  border-color: #ff5c5c;
 	}
-
 	.armor-box.e-theme input {
 	  color: #5ca9ff;
 	  border-color: #5ca9ff;
 	}
-
 	.armor-box.x-theme input {
 	  color: #ffb85c;
 	  border-color: #ffb85c;
 	}
-
 	.armor-box.r-theme input {
 	  color: #6dff6d;
 	  border-color: #6dff6d;
 	}
-
     
     .hp-area {
       display:grid;
@@ -137,7 +120,6 @@
       margin:10px 0;
       min-width:0;
     }
-
     .hp-box {
       position:relative;
       height:180px;
@@ -148,13 +130,11 @@
       min-width:0;
       overflow:hidden;
     }
-
     .hp-title {
       font-size:20px;
       letter-spacing:2px;
       margin-bottom:4px;
     }
-
     .hp-center {
       flex:1;
       display:flex;
@@ -163,7 +143,6 @@
       position:relative;
       width:100%;
     }
-
     .hp-btn {
   position:absolute;
   top:50%;
@@ -176,7 +155,6 @@
 }
     .hp-minus { left:8px; }
     .hp-plus { right:8px; }
-
     .hp-plus10 {
   position: absolute;
   max-width: 100%;
@@ -191,8 +169,6 @@
   border:1px solid #2cff2c;
   box-shadow:0 0 6px #2cff2c;
 }
-
-
 	.hp-dmgbox {
 	  position: absolute;
 	  height:20px;
@@ -203,7 +179,6 @@
 	  border: 1px solid #ff3c3c;
 	  box-shadow: 0 0 6px #ff3c3c;
 	}
-
 .armor-dmg-input {
   width: 40px;
   background: transparent !important;
@@ -228,7 +203,6 @@
       border:1px solid #2cff2c;
       padding:4px;
     }
-
     .hp-lower-row {
       display:flex;
       flex-direction:row;
@@ -253,13 +227,11 @@
       line-height: 1.3;
       padding: 4px 0px;
     }
-
     .withdraw-box {
       display:flex;
       align-items:center;
       justify-content:center;
     }
-
     .withdraw-box input {
   appearance: none;
   width: 20px;
@@ -270,13 +242,11 @@
   position: relative;
   box-shadow: 0 0 4px #2cff2c;
 }
-
 .withdraw-box input:checked {
   background: #0f2f0f;
   border-color: #2cff2c;
   box-shadow: 0 0 6px #2cff2c;
 }
-
 .withdraw-box input:checked::after {
   content: "X";
   position: absolute;
@@ -286,7 +256,6 @@
   font-weight: bold;
   color: #2cff2c;
 }
-
     .uses {
       display:grid;
       grid-template-rows: repeat(3, 1fr);
@@ -295,7 +264,6 @@
       min-width: 60px;
 	  margin-right: 8px;
     }
-
     .use-box {
       display:flex; align-items:center; justify-content:center;
       font-weight:bold; cursor:pointer; user-select:none;
@@ -303,22 +271,18 @@
     }
     .use-on { background:#0f2f0f; border-color:#2cff2c; box-shadow:0 0 8px #2cff2c; }
     .use-off { background:#2a0000; border-color:#ff3c3c; color:#ff9c9c; box-shadow:0 0 8px #ff3c3c; }
-
     .negatives { grid-template-columns: repeat(5, 1fr); }
     .neg-card { text-align:center; min-width:0; padding:4px; }
 	.neg-card b { font-size: 11px; }
     .neg-value { font-size:22px; }
     .neg-btn-row { display:flex; gap: 10px; justify-content:center;}
     .neg-btn { padding:1px 4px; background:#081408; color:#9fef9f; border:1px solid #2cff2c; font-size:14px; }
-
     .inventory { grid-template-columns:1fr; }
-
 .backpack-row {
   display: flex;
   justify-content: center;
   margin: 8px 0 4px;
 }
-
 .backpack-box {
   font-size: 12px;
   padding: 4px 14px;
@@ -327,7 +291,6 @@
   cursor: pointer;
   user-select: none;
 }
-
 .backpack-check {
   display: inline-block;
   width: 12px;
@@ -348,27 +311,21 @@
   padding:0px;
   margin:0px;
 }
-
 .slot.drag-dragging {
   opacity: 0.35;
 }
-
 .slot.drag-over {
   border-top: 3px solid #2cff2c;
   box-shadow: 0 -4px 8px #2cff2c;
 }
-
 .slot.drag-over-bottom {
   border-bottom: 3px solid #2cff2c;
   box-shadow: 0 4px 8px #2cff2c;
 }
-
 #inventory.drag-top .slot[data-index="0"] {
   border-top: 3px solid #2cff2c;
   box-shadow: 0 -4px 8px #2cff2c;
 }
-
-
     .slot-top {
       display:grid;
       grid-template-columns: 32px 1fr 36px;
@@ -376,7 +333,6 @@
       height:4.5em;
       align-items:stretch;
     }
-
     .slot textarea {
   flex:1;
   resize:none;
@@ -384,7 +340,6 @@
   line-height: 1.3em;
   min-height: 3.2em;
 }
-
     .heavy-toggle {
       width: 33px;
       height: auto;
@@ -397,24 +352,20 @@
       background: #081408;
       transition: background 0.2s, border-color 0.2s;
     }
-
     .heavy-toggle::before {
       content: "H";
       font-size: 26px;
       color: rgba(255, 0, 0, 0.25);
       position: absolute;
     }
-
     .heavy-on {
       border-color: #ff3c3c;
       background: #2a0000;
       box-shadow: 0 0 8px #ff3c3c;
     }
-
     .heavy-on::before {
       color: #ff3c3c;
     }
-
     .dropdown-toggle {
       cursor:pointer;
       font-size:18px;
@@ -430,23 +381,18 @@
       align-items:center;
       justify-content:center;
     }
-
     .dropdown-area {
   display:none;
   padding:0;
   border:none;
   background:transparent;
 }
-
-
     .dropdown-area.open {
       display:grid;
       grid-template-columns: repeat(3, 1fr);
       gap:8px;
     }
-
     .inv-counter-card { padding:4px; }
-
     .neg-title-input {
       width:100%;
       background:#081408;
@@ -457,21 +403,18 @@
       margin-bottom:2px;
       font-weight:bold;
     }
-
     .inv-counter-btn-row {
       display:flex;
       justify-content:center;
       align-items:center;
       gap:6px;
     }
-
     .inv-counter-value {
       font-size:28px;
       padding:0 6px;
       text-align:center;
       min-width:40px;
     }
-
     .inv-counter-btn {
       padding:1px 4px;
       background:#081408;
@@ -491,7 +434,6 @@
   box-shadow:0 0 6px #2cff2c;
   margin-right: 16px;
 }
-
 .back-btn {
   background:#081408;
   color:#9fef9f;
@@ -502,7 +444,6 @@
   box-shadow:0 0 6px #2cff2c;
   margin-bottom:10px;
 }
-
 .hidden-screen {
   display:none;
   position:fixed;
@@ -515,13 +456,10 @@
   z-index:999;
   color:#9fef9f;
 }
-
-
 .perks-content h3 {
   margin-top:20px;
   color:#9fef9f;
 }
-
 .title-bar {
   display: flex;
   justify-content: space-between;
@@ -531,20 +469,15 @@
   margin: 0 auto;
   padding: 12px 0 0;
 }
-
 .title-bar h2 { margin-left: 16px; }
-
 .title-left {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-
-
 #backBtn {
   margin-right: 16px;
 }
-
 .perk-header {
   display: flex;
   align-items: center;
@@ -553,49 +486,36 @@
   overflow: hidden;
   margin-left: 16px;
 }
-
 .perk-header h3 {
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-
 .perk-header .triangle {
   font-size: 16px;
   transition: transform 0.2s;
 }
-
 .perk-header.collapsed .triangle {
   transform: rotate(-90deg);
 }
-
 .perk-list {
   display: none;
 }
-
 .perk-list.open {
   display: block;
 }
-
 .perk-list,
 .perks-align {
   margin-left: 10px;
   margin-right: 10px;
 }
-
-
-
 .collapse-arrow {
   transition: transform 0.2s;
 }
-
 .collapse-arrow.open {
   transform: rotate(180deg);
 }
-
-
 .perk-item {
   display: flex;
   align-items: center;
@@ -607,7 +527,6 @@
   margin-left: 10px;
   
 }
-
 .perk-text {
   flex: 1;
   min-width: 0;
@@ -615,39 +534,29 @@
   box-sizing: border-box;
   overflow-wrap: break-word;
 }
-
-
 .perk-item input {
   display: none;
 }
-
 .perk-box {
   width: 18px;
   height: 18px;
   border: 2px solid #2cff2c;
   box-shadow: 0 0 6px #2cff2c;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   font-size: 14px;
   line-height: 1;
 }
-
 .perk-check:checked + .perk-box::after {
   content: "✔";
   color: #9fef9f;
   text-shadow: 0 0 6px #0f0;
 }
-
 .perks-align {
   margin-left: 10px;
   margin-right: 10px;
 }
-
-
-
 #perksScreen,
 .perks-content,
 #mainScreen {
@@ -657,11 +566,9 @@
 .perk-section {
   margin-bottom: 10px;
 }
-
 #specialWrapper.collapsed {
   display: none;
 }
-
 .major-header {
   display: flex;
   align-items: center;
@@ -671,48 +578,39 @@
   text-shadow: 0 0 6px #0f0;
   margin-left: 0px;
 }
-
 .major-header .triangle {
   font-size: 18px;
   transition: transform 0.2s;
 }
-
 .major-header.collapsed .triangle {
   transform: rotate(-90deg);
 }
-
 #notesWrapper {
   padding-right: 16px;
 }
 #notesHeader {
   margin-top: 32px;
 }
-
 .nav-btn {
     margin-right: 18px;
 }
-
 .stat-starred {
   color: #ffd966;
   text-shadow: 0 0 3px #ffd966;
   letter-spacing: -1px;
   white-space: nowrap;
 }
-
 .stat-starred::before,
 .stat-starred::after {
   font-size: 0.75em;
   vertical-align: middle;
 }
-
 #stats b {
   font-size: 20px;
   line-height: 1;
   margin: 0 0 2px 0;
   display: inline-block;
 }
-
-
 .taken-toggle {
   display: flex;
   justify-content: flex-start;
@@ -724,12 +622,9 @@
   cursor: pointer;
   user-select: none;
 }
-
-
 .taken-toggle input {
   display: none;
 }
-
 .taken-toggle .perk-box {
   width: 18px;
   height: 18px;
@@ -742,20 +637,16 @@
   line-height: 1;
   margin: 0;
 }
-
-
 .taken-toggle .perk-text {
   font-size: 14px;
   line-height: 1;
 }
-
 .index-table {
   width: 100%;
   border-collapse: collapse;
   font-size: clamp(11px, 2.5vw, 13px);
   margin-bottom: 6px;
 }
-
 .index-table th {
   text-align: left;
   color: #7cff7c;
@@ -764,47 +655,48 @@
   font-weight: bold;
   white-space: nowrap;
 }
-
 .index-table td {
   padding: 3px 6px;
   border-bottom: 1px solid #1a3a1a;
   vertical-align: top;
 }
-
 .index-table tr:last-child td {
   border-bottom: none;
 }
-
 .index-section {
   margin-bottom: 8px;
 }
-
 .index-copyable {
   cursor: pointer;
 }
-
 .index-copyable:active td {
   color: #fff;
 }
-
 .index-copied td {
   color: #081408 !important;
   background: #2cff2c;
 }
-
-
-
+.recipe-tick-cell {
+  width: 36px;
+  text-align: center;
+}
+.recipe-tick {
+  display: flex;
+  justify-content: center;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+.recipe-tick input {
+  display: none;
+}
   </style>
 </head>
-
 <body>
-
 <div class="title-bar">
   <div class="title-left"><h2 id="mainTitle">CHARACTER SHEET</h2></div>
   <button id="indexBtn" class="perks-btn">INDEX</button>
   <button id="perksBtn" class="perks-btn">PERKS</button>
 </div>
-
   <div class="grid title card">
  
     <input id="name" placeholder="CHARACTER NAME">
@@ -814,15 +706,11 @@
   </div>
   
   
-
   <div class="grid stats" id="stats"></div>
-
   <div class="armor" id="armor"></div>
-
   <div class="hp-area">
     <div class="card hp-box">
       <div class="hp-title">HIT POINTS</div>
-
       <div class="hp-center">
         <button class="hp-btn hp-minus" onclick="chgHP(-1)">−</button>
 		<input id="hp">
@@ -832,31 +720,24 @@
 		<input id="armorDmgInput" class="armor-dmg-input" placeholder="3P"></button>
       </div>
 	  
-
       <div class="hp-lower-row">
         <div id="addictionToggle" class="use-box addiction-box">ADDICTION</div>
-
         <label class="withdraw-box">
           <input type="checkbox" id="withdraw1">
         </label>
-
         <label class="withdraw-box">
           <input type="checkbox" id="withdraw2">
         </label>
       </div>
     </div>
-
     <div class="uses">
       <div id="useSkill" class="use-box">SKILL</div>
       <div id="useLuck" class="use-box">LUCK</div>
       <div id="useResist" class="use-box">RESIST</div>
     </div>
   </div>
-
   <div class="grid negatives" id="negatives"></div>
-
   <div class="grid inventory" id="inventory"></div>
-
   <div class="backpack-row">
     <div id="backpackToggle" class="use-box backpack-box" onclick="toggleBackpack()">
       <span id="backpackCheck" class="backpack-check"></span>
@@ -864,7 +745,6 @@
     </div>
   </div>
 </div>
-
 <div id="perksScreen" class="hidden-screen">
   <div class="title-bar">
   	  <div class="title-left"><h2 id="perksTitle" class="major-header"> <span class="triangle">▼</span> PERKS </h2>
@@ -880,12 +760,9 @@
   <button id="backBtn" class="perks-btn">SHEET</button>
   <input type="file" id="fileInput" style="display:none" />
 </div>
-
   <div class="perks-content">
       </div>
 </div>
-
-
 <div id="indexScreen" class="hidden-screen">
   <div class="title-bar">
     <div class="title-left"><h2>INDEX</h2></div>
@@ -898,9 +775,7 @@
 </div>
 <script type="module">
   import { statNames, armorTypes, statAbbrev, negNames, perkData, backgroundData, weapons, recipeTable, ammoTable, grenadeTable, medTable, techTable, artifacts, plants, armorTable, miscTable, rationWaterTable, moraleTable, factions } from './constants.js';
-
 const STORAGE_KEY = "fallout_character_v10";
-
 window.state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
   name: "",
   skillName: "",
@@ -909,6 +784,7 @@ window.state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
   hp: "20/20",
   perks: {},
   perkSections: {},
+  recipes: {},
   stats: Object.fromEntries(statNames.map(s => [s, ""])),
   specialStats: Object.fromEntries(statNames.map(s => [s, false])),
   armor: { Physical:"0", Energy:"0", Explosive:"0", Radiation:"0" },
@@ -941,8 +817,6 @@ if (state.backpack === undefined) state.backpack = false;
 while (state.inventory.length < 15) {
   state.inventory.push({ name:"", heavy:false, dropdown:false, counters:[{title:"",value:0},{title:"",value:0},{title:"",value:0}] });
 }
-
-
 function toggleSpecial(stat, el) {
   state.specialStats[stat] = !state.specialStats[stat];
   el.classList.toggle('stat-special', state.specialStats[stat]);
@@ -950,20 +824,15 @@ function toggleSpecial(stat, el) {
 }
 	
 	window.toggleSpecial = toggleSpecial;
-
 if (!state.perks) state.perks = {};
 if (!state.perkSections) state.perkSections = {};
-
+if (!state.recipes) state.recipes = {};
 // ---------- SAVE / LOAD ----------
-
 function save() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
-
 	window.save = save;
-
 // ---------- HP / NEGATIVES ----------
-
 function parseHP() {
   const parts = state.hp.split("/");
   let cur = parseInt(parts[0]) || 0;
@@ -975,12 +844,10 @@ function updateHPDisplay() {
   hp.value = state.hp;
 }
 	window.updateHPDisplay = updateHPDisplay;
-
 function updateHPColor() {
   const hpEl = document.getElementById("hp");
   const { cur, max } = parseHP();
   const pct = max ? cur / max : 0;
-
   if (pct <= 0.25) {
     hpEl.style.color = "#ff3b3b";
     hpEl.style.textShadow = "0 0 6px #ff3b3b";
@@ -996,7 +863,6 @@ function updateHPColor() {
   }
 }
 	window.updateHPColor = updateHPColor;
-
 function chgHP(d) {
   let { cur, max } = parseHP();
   cur = Math.max(0, Math.min(max, cur + d));
@@ -1006,7 +872,6 @@ function chgHP(d) {
   save();
 }
 	window.chgHP = chgHP;
-
 function chgHP10() {
   let { cur, max } = parseHP();
   let amount = Math.ceil(max * 0.10);
@@ -1017,14 +882,11 @@ function chgHP10() {
   save();
 }
 	window.chgHP10 = chgHP10;
-
 function chgNeg(n, d) {
   state.neg[n] = Math.max(0, state.neg[n] + d);
   const el = document.getElementById(n);
   const val = state.neg[n];
-
   el.innerText = val;
-
   if (val >= 8) {
     el.style.color = "#ff4c4c";
   } else if (val >= 6) {
@@ -1034,29 +896,22 @@ function chgNeg(n, d) {
   } else {
     el.style.color = "#9fef9f";
   }
-
   save();
 }
 	window.chgNeg = chgNeg;
-
 function evaluateCapsExpression(expr, currentTotal) {
-
   let cleaned = expr.replace(/,/g, "").trim();
   if (!cleaned) return null;
-
   cleaned = cleaned.replace(/\s+/g, "");
-
   if (/^\d+[+-]$/.test(cleaned)) {
     const amt = parseInt(cleaned.slice(0, -1), 10);
     const op = cleaned.slice(-1);
     return currentTotal + (op === "+" ? amt : -amt);
   }
-
   if (/^[+-]\d+$/.test(cleaned)) {
     const delta = parseInt(cleaned, 10);
     return currentTotal + delta;
   }
-
   const opMatch = cleaned.match(/^(\d+)([+-])(\d+)$/);
   if (opMatch) {
     const base = parseInt(opMatch[1], 10);
@@ -1065,39 +920,29 @@ function evaluateCapsExpression(expr, currentTotal) {
     const result = op === "+" ? base + addend : base - addend;
     return result;
   }
-
   if (/^\d+$/.test(cleaned)) {
     return parseInt(cleaned, 10);
   }
-
   return null;
 }	
 	window.evaluateCapsExpression = evaluateCapsExpression;
-
 ////// CAPS CALCULATOR //////
-
 state.caps = Number.isFinite(state.caps) ? Number(state.caps) : 0;
-
 const capsInput = document.getElementById("caps");
 function updateCapsDisplay() {
   capsInput.value = (state.caps === 0) ? "" : String(state.caps);
 }
 	window.updateCapsDisplay = updateCapsDisplay;
-
 updateCapsDisplay();
-
 capsInput.addEventListener("input", e => {
   const val = e.target.value;
-
   if (/^[0-9+\-\s]*$/.test(val)) {
     // ok
   } else {
     e.target.value = state.caps === 0 ? "" : String(state.caps);
   }
 });
-
 capsInput.addEventListener("blur", applyCapsChange);
-
 capsInput.addEventListener("keydown", e => {
   if (e.key === "Enter") {
     e.preventDefault();
@@ -1105,39 +950,31 @@ capsInput.addEventListener("keydown", e => {
     capsInput.blur();
   }
 });
-
 function applyCapsChange() {
   let raw = capsInput.value.trim();
-
   if (!raw) {
     state.caps = 0;
     updateCapsDisplay();
     save();
     return;
   }
-
   const result = evaluateCapsExpression(raw, state.caps);
-
   if (result === null) {
     updateCapsDisplay();
     return;
   }
-
   state.caps = result;
   updateCapsDisplay();
   save();
 }
 	window.applyCapsChange = applyCapsChange;
-
 // ---------- INVENTORY ----------
-
 function toggleHeavy(i) {
   state.inventory[i].heavy = !state.inventory[i].heavy;
   save();
   renderHeavy(i);
 }
 	window.toggleHeavy = toggleHeavy;
-
 function renderHeavy(i) {
   const el = document.getElementById("heavy" + i);
   if (!el) return;
@@ -1148,19 +985,16 @@ function renderHeavy(i) {
   }
 }
 	window.renderHeavy = renderHeavy;
-
 function toggleDropdown(i) {
   state.inventory[i].dropdown = !state.inventory[i].dropdown;
   save();
   renderDropdown(i);
 }
 	window.toggleDropdown = toggleDropdown;
-
 function renderDropdown(i) {
   const area = document.getElementById("droparea" + i);
   const toggle = document.getElementById("dropbtn" + i);
   if (!area || !toggle) return;
-
   if (state.inventory[i].dropdown) {
     area.classList.add("open");
     toggle.innerText = "▲";
@@ -1170,7 +1004,6 @@ function renderDropdown(i) {
   }
 }
 	window.renderDropdown = renderDropdown;
-
 function chgCounter(i, c, d) {
   state.inventory[i].counters[c].value =
     Math.max(0, state.inventory[i].counters[c].value + d);
@@ -1179,44 +1012,31 @@ function chgCounter(i, c, d) {
   if (el) el.innerText = state.inventory[i].counters[c].value;
 }
 	window.chgCounter = chgCounter;
-
 // ---------- ARMOR DAMAGE ----------
-
 function applyArmorDamage(raw) {
   const match = raw.match(/^(\d+)([PNXR])$/);
   if (!match) return;
-
   const amount = parseInt(match[1]);
   const type = match[2];
-
   const armorMap = {
     P: "Physical",
     N: "Energy",
     X: "Explosive",
     R: "Radiation"
   };
-
   const armorType = armorMap[type];
   const armorValue = parseInt(state.armor[armorType]) || 0;
-
   let damage = amount - armorValue;
   if (damage < 0) damage = 0;
-
   let { cur, max } = parseHP();
   cur = Math.max(0, cur - damage);
-
   state.hp = `${cur}/${max}`;
   updateHPDisplay();
   updateHPColor();
   save();
 }
 	window.applyArmorDamage = applyArmorDamage;
-
-
-
-
 // ---------- PERKS UI ----------
-
 function toggleSection(stat, header) {
   const list = header.nextElementSibling;
   const collapsed = header.classList.toggle("collapsed");
@@ -1225,8 +1045,6 @@ function toggleSection(stat, header) {
   save();
 }
 	window.toggleSection = toggleSection;
-
-
 function buildPerkUI() {
   const container = document.querySelector(".perks-content");
   if (!container) return;
@@ -1239,19 +1057,12 @@ function buildPerkUI() {
 	const specialWrapper = document.createElement("div");
 	specialWrapper.id = "specialWrapper";
 	container.appendChild(specialWrapper);
-
 	
-
-
   Object.keys(perkData).forEach(stat => {
-
   if (state.showTakenOnly) return;
-
   const section = document.createElement("div");
   section.className = "perk-section";
-
   const isOpen = state.perkSections[stat] !== false;
-
   section.innerHTML = `
     <div class="perk-header ${isOpen ? "" : "collapsed"}"
          onclick="toggleSection('${stat}', this)">
@@ -1260,30 +1071,22 @@ function buildPerkUI() {
     </div>
     <div class="perk-list ${isOpen ? "open" : ""}"></div>
   `;
-
   const list = section.querySelector(".perk-list");
-
   perkData[stat].forEach(perk => {
     const id = `${stat}-${perk.name}`;
-
     if (state.showTakenOnly && !state.perks[id]) return;
-
     const item = document.createElement("label");
     item.className = "perk-item";
-
     item.innerHTML = `
       <input type="checkbox" class="perk-check" data-id="${id}">
       <span class="perk-box"></span>
       <span class="perk-text"><b>${perk.name.toUpperCase()}:</b> ${perk.desc}</span>
     `;
-
     if (state.perks[id]) {
       item.querySelector(".perk-check").checked = true;
     }
-
     list.appendChild(item);
   });
-
   if (list.children.length > 0) {
     specialWrapper.appendChild(section);
 	  }
@@ -1292,15 +1095,12 @@ function buildPerkUI() {
 		if (state.showTakenOnly) {
   const flat = document.createElement("div");
   flat.className = "perks-align";
-
   Object.entries(perkData).forEach(([stat, perks]) => {
     perks.forEach(perk => {
       const id = `${stat}-${perk.name}`;
       if (!state.perks[id]) return;
-
       const item = document.createElement("label");
       item.className = "perk-item";
-
       item.innerHTML = `
         <input type="checkbox" class="perk-check" data-id="${id}" checked>
         <span class="perk-box"></span>
@@ -1309,11 +1109,9 @@ function buildPerkUI() {
           <span style="opacity:.6;">(${statAbbrev[stat] || stat})</span>: ${perk.desc}
         </span>
       `;
-
       flat.appendChild(item);
     });
   });
-
   specialWrapper.appendChild(flat);
 	}
   
@@ -1321,52 +1119,39 @@ function buildPerkUI() {
 	bgHeader.className = "major-header";
 	bgHeader.innerHTML = `<span class="triangle">▼</span> BACKGROUNDS`;
 	container.appendChild(bgHeader);
-
 	const bgListWrapper = document.createElement("div");
 	bgListWrapper.id = "backgroundsWrapper";
 	bgListWrapper.className = "perk-list open";
 	container.appendChild(bgListWrapper);
-
 	backgroundData.forEach(bg => {
   const id = `Background-${bg.name}`;
-
   if (state.showTakenOnly && !state.perks[id]) return;
-
   const item = document.createElement("label");
   item.className = "perk-item";
-
   item.innerHTML = `
     <input type="checkbox" class="perk-check" data-id="${id}">
     <span class="perk-box"></span>
     <span class="perk-text"><b>${bg.name.toUpperCase()}:</b> ${bg.desc}</span>
   `;
-
   if (state.perks[id]) {
     item.querySelector(".perk-check").checked = true;
   }
-
   bgListWrapper.appendChild(item);
 });
-
-
 if (state.perkSections["Backgrounds"] === false) {
   bgListWrapper.classList.remove("open");
   bgHeader.classList.add("collapsed");
 }
-
 bgHeader.onclick = () => toggleBackgrounds(bgHeader);
-
 	const notesHeader = document.createElement("h2");
 	notesHeader.className = "major-header";
 	notesHeader.id = "notesHeader";
 	notesHeader.innerHTML = `<span class="triangle">▼</span> RECIPES & NOTES`;
 	container.appendChild(notesHeader);
-
 	const notesWrapper = document.createElement("div");
 	notesWrapper.id = "notesWrapper";
 	notesWrapper.className = "perk-list open";
 	container.appendChild(notesWrapper);
-
 	const notesBox = document.createElement("textarea");
 	notesBox.id = "notesBox";
 	notesBox.style.width = "100%";
@@ -1378,25 +1163,17 @@ bgHeader.onclick = () => toggleBackgrounds(bgHeader);
 	notesBox.style.fontFamily = "monospace";
 	notesBox.style.boxSizing = "border-box";
 	notesBox.style.resize = "vertical";
-
 	notesBox.value = state.notes || "";
-
 	notesBox.addEventListener("input", () => {
 	  state.notes = notesBox.value;
 	  save();
 	});
-
 	notesWrapper.appendChild(notesBox);
-
 	if (state.perkSections["NOTES"] === false) {
 	  notesWrapper.classList.remove("open");
 	  notesHeader.classList.add("collapsed");
 	}
-
 	notesHeader.onclick = () => toggleNotes(notesHeader);
-
-
-
   container.querySelectorAll(".perk-check").forEach(box => {
     box.addEventListener("change", () => {
       const id = box.dataset.id;
@@ -1404,85 +1181,59 @@ bgHeader.onclick = () => toggleBackgrounds(bgHeader);
       save();
     });
   });
-
-
 }
 	window.buildPerkUI = buildPerkUI;
-
 document.getElementById("showTakenToggle").addEventListener("change", e => {
   state.showTakenOnly = e.target.checked;
   save();
-
   const box = document.querySelector(".taken-toggle .perk-box");
   box.textContent = e.target.checked ? "✔" : "";
-
   buildPerkUI();
   
 });
-
-
-
 function toggleNotes(header) {
   const wrap = document.getElementById("notesWrapper");
   const collapsed = wrap.classList.toggle("open") === false;
-
   header.classList.toggle("collapsed", collapsed);
-
   state.perkSections["NOTES"] = !collapsed;
   save();
 }
 	window.toggleNotes = toggleNotes;
-
 function toggleBackgrounds(header) {
   const list = document.getElementById("backgroundsWrapper");
   const collapsed = list.classList.toggle("open") === false;
-
   header.classList.toggle("collapsed", collapsed);
-
   state.perkSections["Backgrounds"] = !collapsed;
   save();
 }
 	window.toggleBackgrounds = toggleBackgrounds;
  
-
 function togglePerks() {
   const wrap = document.getElementById("specialWrapper");
   const title = document.getElementById("perksTitle");
-
   const collapsed = wrap.classList.toggle("collapsed");
   title.classList.toggle("collapsed", collapsed);
-
   state.perkSections["SPECIAL_ALL"] = !collapsed;
   save();
 }
-
 	window.togglePerks = togglePerks;
-
-
 // ---------- SCREEN SWITCHING ----------
-
 function showPerksScreen() {
   buildPerkUI();
   document.getElementById("perksScreen").style.display = "block";
   window.scrollTo(0, 0);
 }
 	window.showPerksScreen = showPerksScreen;
-
 function hidePerksScreen() {
   document.getElementById("perksScreen").style.display = "none";
   window.scrollTo(0, 0);
-
 }
 	window.hidePerksScreen = hidePerksScreen;
-
-
 // ---------- INVENTORY RENDER + DRAG & DROP (touch + mouse) ----------
-
 let dragSrcIndex = null;
 let ghostEl = null;
 let holdTimer = null;
 let isDragging = false;
-
 function createGhost(slot) {
   ghostEl = slot.cloneNode(true);
   ghostEl.style.position = "fixed";
@@ -1497,17 +1248,14 @@ function createGhost(slot) {
   ghostEl.style.boxShadow = "0 0 12px #2cff2c";
   document.body.appendChild(ghostEl);
 }
-
 function moveGhost(x, y) {
   if (!ghostEl) return;
   ghostEl.style.left = (x - ghostEl.offsetWidth / 2) + "px";
   ghostEl.style.top  = (y - 30) + "px";
 }
-
 function removeGhost() {
   if (ghostEl) { ghostEl.remove(); ghostEl = null; }
 }
-
 function getSlotAtPoint(x, y) {
   const els = document.elementsFromPoint(x, y);
   for (const el of els) {
@@ -1516,7 +1264,6 @@ function getSlotAtPoint(x, y) {
   }
   return null;
 }
-
 function clearDragOver() {
   document.querySelectorAll(".slot").forEach(s => {
     s.classList.remove("drag-over");
@@ -1525,14 +1272,12 @@ function clearDragOver() {
   const invDiv = document.getElementById("inventory");
   if (invDiv) invDiv.classList.remove("drag-top");
 }
-
 function isAboveFirstSlot(y) {
   const firstSlot = document.querySelector(".slot[data-index='0']");
   if (!firstSlot) return false;
   const rect = firstSlot.getBoundingClientRect();
   return y < rect.top + rect.height * 0.35;
 }
-
 function updateDragOver(x, y) {
   clearDragOver();
   if (isAboveFirstSlot(y)) {
@@ -1552,12 +1297,10 @@ function updateDragOver(x, y) {
     target.classList.add("drag-over-bottom");
   }
 }
-
 function finishDrop(target, y) {
   clearDragOver();
   const srcSlot = document.querySelector(`.slot[data-index="${dragSrcIndex}"]`);
   if (srcSlot) srcSlot.classList.remove("drag-dragging");
-
   if (isAboveFirstSlot(y)) {
     const item = state.inventory.splice(dragSrcIndex, 1)[0];
     state.inventory.unshift(item);
@@ -1573,14 +1316,11 @@ function finishDrop(target, y) {
       renderInventory();
     }
   }
-
   isDragging = false;
   dragSrcIndex = null;
 }
-
 function attachDragHandles(slot, i) {
   const handle = slot.querySelector(".dropdown-toggle");
-
   // ── TOUCH ──
   handle.addEventListener("touchstart", e => {
     const touch = e.touches[0];
@@ -1590,7 +1330,6 @@ function attachDragHandles(slot, i) {
       slot.classList.add("drag-dragging");
     }, 200);
   }, { passive: true });
-
   handle.addEventListener("touchmove", e => {
     clearTimeout(holdTimer);
     if (!isDragging) return;
@@ -1603,7 +1342,6 @@ function attachDragHandles(slot, i) {
     moveGhost(touch.clientX, touch.clientY);
     updateDragOver(touch.clientX, touch.clientY);
   }, { passive: false });
-
   handle.addEventListener("touchend", e => {
     clearTimeout(holdTimer);
     removeGhost();
@@ -1612,12 +1350,10 @@ function attachDragHandles(slot, i) {
     const target = getSlotAtPoint(touch.clientX, touch.clientY);
     finishDrop(target, touch.clientY);
   });
-
   handle.addEventListener("touchcancel", () => {
     clearTimeout(holdTimer);
     cancelDrag(slot);
   });
-
   // ── MOUSE ──
   handle.addEventListener("mousedown", e => {
     if (e.button !== 0) return;
@@ -1627,7 +1363,6 @@ function attachDragHandles(slot, i) {
       slot.classList.add("drag-dragging");
     }, 200);
   });
-
   window.addEventListener("mousemove", e => {
     if (!isDragging || dragSrcIndex !== i) return;
     if (!ghostEl) {
@@ -1636,7 +1371,6 @@ function attachDragHandles(slot, i) {
     moveGhost(e.clientX, e.clientY);
     updateDragOver(e.clientX, e.clientY);
   });
-
   window.addEventListener("mouseup", e => {
     clearTimeout(holdTimer);
     removeGhost();
@@ -1645,7 +1379,6 @@ function attachDragHandles(slot, i) {
     finishDrop(target, e.clientY);
   });
 }
-
 function cancelDrag(slot) {
   clearTimeout(holdTimer);
   removeGhost();
@@ -1654,7 +1387,6 @@ function cancelDrag(slot) {
   isDragging = false;
   dragSrcIndex = null;
 }
-
 function toggleBackpack() {
   state.backpack = !state.backpack;
   save();
@@ -1662,7 +1394,6 @@ function toggleBackpack() {
   renderInventory();
 }
 window.toggleBackpack = toggleBackpack;
-
 function renderBackpackToggle() {
   const check = document.getElementById("backpackCheck");
   const box = document.getElementById("backpackToggle");
@@ -1671,18 +1402,14 @@ function renderBackpackToggle() {
   box.className = "use-box backpack-box " + (state.backpack ? "use-on" : "");
 }
 window.renderBackpackToggle = renderBackpackToggle;
-
 function renderInventory() {
   const invDiv = document.getElementById("inventory");
   invDiv.innerHTML = "";
-
   const visibleCount = state.backpack ? 13 : 10;
-
   state.inventory.slice(0, visibleCount).forEach((it, i) => {
     const slot = document.createElement("div");
     slot.className = "card slot";
     slot.dataset.index = i;
-
     slot.innerHTML =
       `<div class="slot-top">
          <div id="dropbtn${i}" class="dropdown-toggle" onclick="toggleDropdown(${i})">▼</div>
@@ -1691,10 +1418,8 @@ function renderInventory() {
          <div id="heavy${i}" class="heavy-toggle" onclick="toggleHeavy(${i})"></div>
        </div>
        <div id="droparea${i}" class="dropdown-area"></div>`;
-
     invDiv.appendChild(slot);
     attachDragHandles(slot, i);
-
     renderHeavy(i);
     renderDropdown(i);
     const area = document.getElementById("droparea" + i);
@@ -1714,9 +1439,7 @@ function renderInventory() {
   });
 }
   window.renderInventory = renderInventory;
-
 // ---------- INDEX UI ----------
-
 const weaponCategories = {
   "Physical Pistols":    weapons.E1,
   "Energy Pistols":      weapons.E2,
@@ -1731,14 +1454,12 @@ const weaponCategories = {
   "Melee (Special)":     weapons.O5,
   "Unarmed (Special)":   weapons.O6,
 };
-
 function indexSection(title, html) {
   return `<div class="index-section">
     <h2 class="major-header" style="cursor:default;margin:16px 0 6px;">${title}</h2>
     ${html}
   </div>`;
 }
-
 function copyToClipboard(text) {
   navigator.clipboard.writeText(text).catch(() => {
     const ta = document.createElement("textarea");
@@ -1750,7 +1471,6 @@ function copyToClipboard(text) {
   });
 }
 window.copyToClipboard = copyToClipboard;
-
 function indexTable(headers, rows) {
   let t = `<table class="index-table"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>`;
   rows.forEach(r => {
@@ -1761,19 +1481,54 @@ function indexTable(headers, rows) {
   t += `</tbody></table>`;
   return t;
 }
-
 function indexCopy(el, text) {
   copyToClipboard(text);
   el.classList.add("index-copied");
   setTimeout(() => el.classList.remove("index-copied"), 800);
 }
 window.indexCopy = indexCopy;
-
+// ---------- RECIPE CHECKLIST ----------
+function recipeKey(r) {
+  return `${r.book}|${r.recipe}`;
+}
+function recipeChecklist() {
+  const rows = recipeTable.map((r, i) => `
+    <tr class="index-copyable" data-recipe="${i}">
+      <td class="recipe-tick-cell">
+        <label class="recipe-tick">
+          <input type="checkbox" class="perk-check" ${state.recipes[recipeKey(r)] ? "checked" : ""}>
+          <span class="perk-box"></span>
+        </label>
+      </td>
+      <td>${r.book}</td>
+      <td>${r.recipe}</td>
+    </tr>`).join("");
+  return `<table class="index-table">
+    <thead><tr><th class="recipe-tick-cell">Have</th><th>Book</th><th>Recipe</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+function attachRecipeEvents(container) {
+  container.querySelectorAll("tr[data-recipe]").forEach(row => {
+    const r = recipeTable[row.dataset.recipe];
+    const cell = row.querySelector(".recipe-tick-cell");
+    // Ticking the box shouldn't also copy the row
+    cell.addEventListener("click", e => e.stopPropagation());
+    cell.querySelector("input").addEventListener("change", e => {
+      if (e.target.checked) state.recipes[recipeKey(r)] = true;
+      else delete state.recipes[recipeKey(r)];
+      save();
+    });
+    // Clicking anywhere else on the row still copies it
+    row.addEventListener("click", () => {
+      indexCopy(row, `${r.book} | ${r.recipe}`.replace(/<br>/g, "; "));
+    });
+  });
+}
 function buildIndexUI() {
   const el = document.getElementById("indexContent");
   if (!el) return;
   let html = "";
-
   // WEAPONS
   let weaponHtml = "";
   Object.entries(weaponCategories).forEach(([cat, list]) => {
@@ -1782,59 +1537,45 @@ function buildIndexUI() {
       list.map(w => [w[1], w[2], w[3], w[4], w[5], w[6]]));
   });
   html += indexSection("WEAPONS", weaponHtml);
-
   // ARMOR
   html += indexSection("ARMOR", indexTable(["Armor"],
     armorTable.map(a => [a.text])));
-
   // AMMO
   html += indexSection("AMMO", indexTable(["Type","Amount","Cost/unit"],
     ammoTable.map(a => [a.type, a.roll, a.cost + "c"])));
-
   // GRENADES
   html += indexSection("GRENADES", indexTable(["Name","Damage","Cost"],
     grenadeTable.map(g => [g.name, g.dmg, g.cost])));
-
   // MEDS
   html += indexSection("MEDS", indexTable(["Name","Effect"],
     medTable.map(m => [m.name, m.effect])));
-
   // TECH
   html += indexSection("TECH", indexTable(["Name","Effect"],
     techTable.map(t => [t.name, t.effect])));
-
   // ARTIFACTS
   html += indexSection("ARTIFACTS", indexTable(["Name","Effect"],
     artifacts.map(a => [a.name, a.effect])));
-
   // PLANTS
   html += indexSection("PLANTS", indexTable(["Name","Effect"],
     plants.map(p => [p.name, p.effect])));
-
   // MISC
   html += indexSection("MISCELLANEOUS", indexTable(["Type","Effect"],
     miscTable.map(f => [f.name, f.effect])));
-
   // WATER & RATIONS
   html += indexSection("WATER & RATIONS", indexTable(["Item","Effect"],
     rationWaterTable.map(r => [r.name, r.effect])));
-
   // RECIPES
-  html += indexSection("RECIPES", indexTable(["Book","Recipe"],
-    recipeTable.map(r => [r.book, r.recipe])));
-
+  html += indexSection("RECIPES", recipeChecklist());
   // MORALE
   html += indexSection("MORALE", indexTable(["Value","Effect"],
     moraleTable.map(m => [m.value, m.effect])));
-
   // FACTIONS & WIN CONDITIONS
   html += indexSection("FACTIONS", indexTable(["Faction","Win Condition"],
     factions.map(f => [f.name, [].concat(f.winCon || "Not set").join("<br>").replace(/"/g, "\u201d")])));
-
   el.innerHTML = html;
+  attachRecipeEvents(el);
 }
 window.buildIndexUI = buildIndexUI;
-
 function showIndexScreen() {
   buildIndexUI();
   document.getElementById("indexScreen").style.display = "block";
@@ -1844,7 +1585,6 @@ function showIndexScreen() {
   search.oninput = () => filterIndex(search.value.trim().toLowerCase());
 }
 window.showIndexScreen = showIndexScreen;
-
 function filterIndex(query) {
   document.querySelectorAll(".index-table").forEach(table => {
     let anyVisible = false;
@@ -1855,11 +1595,9 @@ function filterIndex(query) {
     });
     table.style.display = (!query || anyVisible) ? "" : "none";
   });
-
   document.querySelectorAll(".index-section").forEach(section => {
     const titleEl = section.querySelector("h2");
     const titleMatch = !query || (titleEl && titleEl.textContent.toLowerCase().includes(query));
-
     if (titleMatch) {
       // Show everything in the section
       section.style.display = "";
@@ -1870,7 +1608,6 @@ function filterIndex(query) {
       section.querySelectorAll("p").forEach(p => p.style.display = "");
       return;
     }
-
     // Hide weapon subcategory labels if their table is hidden
     section.querySelectorAll("p").forEach(label => {
       const nextTable = label.nextElementSibling;
@@ -1878,52 +1615,42 @@ function filterIndex(query) {
         label.style.display = nextTable.style.display === "none" ? "none" : "";
       }
     });
-
     const anyTableVisible = Array.from(section.querySelectorAll(".index-table")).some(t => t.style.display !== "none");
     section.style.display = (!query || anyTableVisible) ? "" : "none";
   });
 }
-
 function hideIndexScreen() {
   document.getElementById("indexScreen").style.display = "none";
   window.scrollTo(0, 0);
 }
 window.hideIndexScreen = hideIndexScreen;
-
 // ---------- INIT ----------
-
 function init() {
   document.getElementById("perksBtn").onclick = showPerksScreen;
   document.getElementById("backBtn").onclick = hidePerksScreen;
   document.getElementById("perksTitle").onclick = togglePerks;
   document.getElementById("indexBtn").onclick = showIndexScreen;
   document.getElementById("indexBackBtn").onclick = hideIndexScreen;
-
 	const nameInput = document.getElementById("name");
 	const skillInput = document.getElementById("skillName");
 	const levelInput = document.getElementById("level");
 	const capsInput = document.getElementById("caps");
-
 	nameInput.value = state.name;
 	skillInput.value = state.skillName;
 	levelInput.value = state.level;
 	updateCapsDisplay();
-
 	nameInput.addEventListener("input", e => {
 	  state.name = e.target.value;
 	  save();
 	});
-
 	skillInput.addEventListener("input", e => {
 	  state.skillName = e.target.value;
 	  save();
 	});
-
 	levelInput.addEventListener("input", e => {
 	  state.level = e.target.value;
 	  save();
 	});
-
 	capsInput.addEventListener("input", e => {
   const val = e.target.value.trim();
   if (val === "" || /^\d+$/.test(val)) {
@@ -1932,35 +1659,27 @@ function init() {
   }
 });
  
-
   updateHPDisplay();
   updateHPColor();
   
   const takenToggle = document.getElementById("showTakenToggle");
 if (takenToggle) {
   takenToggle.checked = state.showTakenOnly;
-
   takenToggle.onchange = () => {
     state.showTakenOnly = takenToggle.checked;
     save();
     buildPerkUI();
   };
 }
-
-
-
   hp.oninput = e => {
     state.hp = e.target.value;
     save();
   };
   
-
   // Stats
 	const statsDiv = document.getElementById("stats");
 	statsDiv.innerHTML = "";
-
 statNames.forEach(s => {
-
   statsDiv.innerHTML +=
     `<div class='card stat-box center'>
        <b onclick="toggleStatStar(this)"
@@ -1969,32 +1688,22 @@ statNames.forEach(s => {
        <input class="stat-input" value='${state.stats[s]}'
          oninput="state.stats['${s}']=this.value;save();">
      </div>`;
-
-
   const label = statsDiv.querySelector(`b[data-stat="${s}"]`);
-
   if (state.starredStats && state.starredStats[s]) {
     label.dataset.base = s;
     label.dataset.starred = "true";
     label.textContent = `${s}`;
     label.classList.add("stat-starred");
-
     const box = label.parentElement.querySelector(".stat-input");
     if (box) box.classList.add("stat-starred");
-
   } else {
     label.dataset.starred = "false";
   }
 });
-
 	
-
-
   // Armor
-
 const armorDiv = document.getElementById("armor");
 armorDiv.innerHTML = "";
-
 armorTypes.forEach(([label, c]) => {
   const underlined = withUnderlinedChar(label, c);
   armorDiv.innerHTML +=
@@ -2004,8 +1713,6 @@ armorTypes.forEach(([label, c]) => {
               oninput="state.armor['${label}']=this.value;save();">
      </div>`;
 });
-
-
   // Negatives
   const negDiv = document.getElementById("negatives");
   negDiv.innerHTML = "";
@@ -2024,7 +1731,6 @@ armorTypes.forEach(([label, c]) => {
 negNames.forEach(n => {
   const val = state.neg[n];
   const el = document.getElementById(n);
-
   if (val >= 8) {
     el.style.color = "#ff4c4c";
   } else if (val >= 6) {
@@ -2035,14 +1741,10 @@ negNames.forEach(n => {
     el.style.color = "";
   }
 });
-
-
  
-
   // Inventory
   renderInventory();
   renderBackpackToggle();
-
   // Uses
   ["skill","luck","resist"].forEach(k => {
     const el = document.getElementById(
@@ -2056,7 +1758,6 @@ negNames.forEach(n => {
     el.onclick = () => { state.uses[k] = !state.uses[k]; save(); render(); };
     render();
   });
-
   // Addiction toggle
   const addictionEl = document.getElementById("addictionToggle");
   function renderAddiction() {
@@ -2073,7 +1774,6 @@ negNames.forEach(n => {
     renderAddiction();
   };
   renderAddiction();
-
   // Armor damage input
   const armorInput = document.getElementById("armorDmgInput");
   armorInput.addEventListener("input", () => {
@@ -2084,36 +1784,28 @@ negNames.forEach(n => {
     armorInput.value = "";
   });
 }
-
 	
 	window.init = init;
 function toggleStatStar(el) {
   const stat = el.dataset.stat;
   const box = el.parentElement.querySelector(".stat-input");
-
   if (el.dataset.starred === "true") {
     el.textContent = el.dataset.base;
     el.classList.remove("stat-starred");
     el.dataset.starred = "false";
     if (box) box.classList.remove("stat-starred");
-
     state.starredStats[stat] = false;
-
   } else {
     el.dataset.base = el.textContent;
     el.textContent = `${el.dataset.base}`;
     el.classList.add("stat-starred");
     el.dataset.starred = "true";
     if (box) box.classList.add("stat-starred");
-
     state.starredStats[stat] = true;
   }
-
   save();
 }
 	window.toggleStatStar = toggleStatStar;
-
-
 function withUnderlinedChar(word, ch) {
   const i = word.toLowerCase().indexOf(ch.toLowerCase());
   if (i === -1) {
@@ -2124,36 +1816,25 @@ function withUnderlinedChar(word, ch) {
   const after = word.slice(i + 1).toUpperCase();
   return `${before}<span class="underline">${target}</span>${after}`;
 }
-
 	window.withUnderlinedChar = withUnderlinedChar;
-
-
-
 function exportSheet() {
   let baseName = (state.name || "fallout-character")
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
-
   if (!baseName) baseName = "fallout-character";
-
   const today = new Date();
   const dateStr = today.getFullYear() +
                  String(today.getMonth() + 1).padStart(2, '0') +
                  String(today.getDate()).padStart(2, '0');
-
   const suggested = `${baseName}${dateStr}.json`;
-
   const fileName = prompt(
     "Save character sheet as:",
     suggested
   );
-
   if (!fileName) return;
-
   const finalName = fileName.endsWith(".json") ? fileName : fileName + ".json";
-
   const data = JSON.stringify(state, null, 2);
   const blob = new Blob([data], { type: "application/json" });
   const url = URL.createObjectURL(blob);
@@ -2165,41 +1846,31 @@ function exportSheet() {
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
-
-
 	window.exportSheet = exportSheet;
-
 function importSheet() {
   const input = document.getElementById("fileInput");
   input.click();
-
   input.onchange = () => {
     const file = input.files[0];
     const reader = new FileReader();
-
     reader.onload = () => {
       try {
         const loaded = JSON.parse(reader.result);
-
        Object.assign(state, loaded);
+       state.recipes = loaded.recipes || {};
 		save();
-
 		init();
 		buildPerkUI();
-
 		alert("Sheet loaded successfully!");
-
       } catch (e) {
         alert("Invalid or corrupted file.");
       }
     };
-
     reader.readAsText(file);
   };
 }
 	
 	window.importSheet = importSheet;
-
 function togglePerkFilter() {
   state.showOnlyAllocated = !state.showOnlyAllocated;
   save();
@@ -2207,17 +1878,10 @@ function togglePerkFilter() {
   attachTooltips();
 }
 	window.togglePerkFilter = togglePerkFilter;
-
 document.querySelector(".taken-toggle .perk-box").textContent =
   state.showTakenOnly ? "✔" : "";
-
-
-
 document.addEventListener("DOMContentLoaded", init);
-
 	window.state = state;
 </script>
-
-
 </body>
 </html>
