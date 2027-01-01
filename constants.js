@@ -23,10 +23,10 @@ export const perkData = {
         { name: "Gotta Go Fast", desc: "Sprint moves +1 distance and lets you destroy destructible terrain in melee without an action." },
         { name: "Ninja", desc: "You can move while Sneaking and can attempt to Sneak on any terrain." },
         { name: "Guerrilla", desc: "Rubble is instead treated as cover for you." },
-        { name: "Sniper", desc: "Your ranged attacks ignore Cover and Obstructions, and can roll -1 attack dice to add +1 range." },
+        { name: "Sniper", desc: "Your ranged attacks ignore Cover and Obstructions." },
         { name: "Perfectionist", desc: "Restore Luck and heal 10% HP when you roll a critical success." },
         { name: "Jack of All Trades", desc: "Gain another Background and another Skill with different stats from your first Skill." },
-        { name: "Quantum Clip", desc: "Each turn a random ammo type will not be consumed by your weapon attacks." },
+        { name: "Quantum Clip", desc: "Each turn a random ammo type will not be consumed by your weapon attacks." }, // assign each ammo you use a value from 1-6. Roll d6 start of each turn. 
         { name: "Secret Technique", desc: "Aimed shots with a chosen damage type apply its associated ailment." },
         { name: "Gun Fu", desc: "Gain +1 Physical Defense for each enemy in melee range." }
     ],
@@ -201,8 +201,8 @@ export /* crit = roll from chosen weapon type and then roll augmented effect. Au
 
 export const recipeTable = [ //gain a random magazoine on crit scavenge, unlocking the next recipe from that book in order. 
     { book: "Gunsmith Magazine", recipe: "1 Gun Scrap + gun = auto mod: -1 dmg, can attack twice per action" },
-    { book: "Gunsmith Magazine", recipe: "1 Gun Scrap + gun = scope mod: Use action to aim down scope. next attack gains +2 dmg and is an aimed shot" },
-    { book: "Gunsmith Magazine", recipe: "1 Armor Scrap + melee/fist = hydraulic mod: +1 dmg, 1 turn cooldown" },
+    { book: "Gunsmith Magazine", recipe: "1 Gun Scrap + gun = scope mod: Use action to aim down scope. next attack while aiming gains +1 dice and +1 range. " },
+    { book: "Gunsmith Magazine", recipe: "1 Armor Scrap + melee/fist = pneumatic mod: +2 dmg, 2 turn cooldown" },
     { book: "Gunsmith Magazine", recipe: "1 Tech Scrap + weapon = Underclock mod: -1 dmg, get an aimed shot on a 5." },
     { book: "Gunsmith Magazine", recipe: "1 Tech Scrap + weapon = Overclock mod: +1 dmg, cannot get aimed shots except from crits. " },
     { book: "Gunsmith Magazine", recipe: "1 Armor Scrap + gun + melee/fist = gunblade mod: -1 dmg to both, combine weapons, can attack with both weapons in same action" },
