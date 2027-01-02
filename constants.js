@@ -100,7 +100,7 @@ export const recipeTable = [ //gain a random magazoine on crit scavenge, unlocki
     { book: "Gunsmith Magazine", recipe: "1 Tech Scrap + weapon = Overclock mod: +1 dmg, cannot get aimed shots except from crits. " },
     { book: "Gunsmith Magazine", recipe: "1 Armor Scrap + gun + melee/fist = gunblade mod: -1 dmg to both, combine weapons, can attack with both weapons in same action" },
     { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 Armor Scrap = 1 molatov: 9 X Splash+burn, mid, STR, 25c" },
-    { book: "Apocalypse Cookbook", recipe: "1 fuel + 3 water/rations = 3 cleaner water/rations (Corrupted > tainted > clean)" },
+    { book: "Apocalypse Cookbook", recipe: "1 fuel + 3 water/rations = 3 cleaner water/rations (Corrupted > Tainted > Clean)" },
     { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 animal flesh = 1 stimpak" },
     { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 mutant flesh = 1 ambrosia" },
     { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 human flesh = 1 adrenaline" },
@@ -182,12 +182,12 @@ export /* crit = roll from chosen weapon type and then roll augmented effect. Au
         [12, "Plasma Chamber", "11 N", "cell", "short", "INT", "90c"],
         [14, "Gamma Array", "12 N", "cell", "short", "INT", "100c"],
         [99, "Hyperbeam", "13 N", "cell", "short", "INT", "110c"]],
-        O1: [[6, "Catapult", "11 X splash next round", "fuel", "extra long", "AGI", "80c"],
-        [8, "Trebuchet", "12 X splash next round", "fuel", "extra long", "AGI", "110c"],
-        [10, "Ballista", "13 X splash next round", "fuel", "extra long", "AGI", "140c"],
-        [12, "Cannon", "14 X splash next round", "fuel", "extra long", "AGI", "170c"],
-        [14, "Howitzer", "15 X splash next round", "fuel", "extra long", "AGI", "200c"],
-        [99, "Lightbringer", "16 X splash next round", "fuel", "extra long", "AGI", "230c"]],
+        O1: [[6, "Catapult", "11 X splash + clear terrain next round", "fuel", "extra long", "AGI", "80c"],
+        [8, "Trebuchet", "12 X splash + clear terrain next round", "fuel", "extra long", "AGI", "110c"],
+        [10, "Ballista", "13 X splash + clear terrain next round", "fuel", "extra long", "AGI", "140c"],
+        [12, "Cannon", "14 X splash + clear terrain next round", "fuel", "extra long", "AGI", "170c"],
+        [14, "Howitzer", "15 X splash + clear terrain next round", "fuel", "extra long", "AGI", "200c"],
+        [99, "Lightbringer", "16 X splash + clear terrain next round", "fuel", "extra long", "AGI", "230c"]],
         O2: [[6, "Hand Mortar", "10 X splash", "fuel", "mid", "AGI", "70c"],
         [8, "Grenade Launcher", "11 X splash", "fuel", "mid", "AGI", "100c"],
         [10, "Stinger", "12 X splash", "fuel", "mid", "AGI", "130c"],
@@ -254,9 +254,9 @@ export const medTable = [ //crit = find chosen med and also find 2d3 Serum (+1 t
     { name: "Bandage", effect: "-1 Injury, +10% HP, 10c" }, //a medicated bandage that promotes healing of minor injuries
     { name: "Resin", effect: "-1 Mutation, +10% HP, 10c" }, //a black sap gathered from mutated trees that emit this substance to fight the mutation
     { name: "Adrenaline", effect: "-1 Fatigue, +10% HP, 10c" }, // a stimulant that reenergizes the body
-    { name: "Stimpak", effect: "-2 Injury, +20% HP (Addictive), 10c" }, //an injected concoction that rapidly regenerates damaged cells
-    { name: "Ambrosia", effect: "-2 Mutation, +20% HP (Addictive), 10c" }, //the fruit of mutated trees that is much more potent than the resin 
-    { name: "D-Tox", effect: "Removes addiction, +10% HP, 10c" } //a psychoactive drug that instantly breaks the hold of any addictions
+    { name: "Stimpak", effect: "-2 Injury, +20% HP, Addictive, 10c" }, //an injected concoction that rapidly regenerates damaged cells
+    { name: "Ambrosia", effect: "-2 Mutation, +20% HP, Addictive, 10c" }, //the fruit of mutated trees that is much more potent than the resin 
+    { name: "D-Tox", effect: "Removes Addiction, +10% HP, 10c" } //a psychoactive drug that instantly breaks the hold of any addictions
 ];
 
 export const techTable = [ //crit = find chosen tech and also find random alien artifact that you do not have
@@ -305,7 +305,7 @@ export const RuinsTable = { // abundant = +1 to roll, +1 reroll, and no multi-sc
     31: "Casino: Scavenges contain slot machines. Spend 30c to make 1d6×10c, can Luck/Resist. Crit = 100c + break, 1 = break. use hackerator to make roll a crit",
     32: "Graveyard: Contains an offering vessel which can accept up to 10 flesh to create from: eldritch knife (5:1), eldritch candle (3:1), or eldritch coin (2:1)",
     33: "Workshop: Scavenging tech is abundant.",
-    34: "Missile Silo: Spend 10 of each scrap to fire a nuclear missile at any hex (annihilates towns for -1 morale)",
+    34: "Missile Silo: Spend 10 of each scrap to fire a nuclear missile at any hex (annihilates towns for -2 morale)",
     35: "Fuel Station: Scavenging here contains pumps with 1d6 fuel each, costs 25c per fuel. Use generator to drain pump",
     36: "Bank: Deposit cash, grows 20% on level up. Withdraw at any bank.",
     41: "Army Base: Scavenging weapons is abundant.",
@@ -329,7 +329,7 @@ export const RuinsTable = { // abundant = +1 to roll, +1 reroll, and no multi-sc
 };
 
 // === Monster Data ===
-export const monsterData = { //flies = ignores rubble and has cover vs melee attacks. elite = 2x HP and +1 dmg. madness = start/enter requires CHA save or -5 HP, excess becomes Fatigue. Boss: 3x HP, +2 dmg and gain boss action, loot is always broken if possible.
+export const monsterData = { //flies = ignores rubble and has cover vs melee attacks. madness = start/enter requires CHA save or -5 HP, excess becomes Fatigue. Elite = 2x HP and +2 dmg.  Boss: 3x HP, +4 dmg and gain boss action, loot is always broken if possible.
     E1: { //boss action: alternate: mid range firebomb X trap damage + burns, mid range bear trap that applies on target immediately
         label: "Cannibals", notes: "special: hidden bear traps (2x cripple legs). Shove on 6. Loot: weapons, armor, human flesh", subs: [ 
             { name: "Raider", hp: 14, def: 8, notes: "scaled armor, scaled melee, 11 P trap" }, // 1-6
@@ -341,7 +341,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     E2: { //boss action: Leap strike: short range move+slam 10+tier P short splash other. cooldown 1. 
-        label: "Beasts", notes: "special: lair (beast on lair tile gains +1 attack dice and takes -1 attack dice) Loot: animal flesh", subs: [ 
+        label: "Beasts", notes: "special: lair (beast on lair tile gains +1 attack dice and takes -1 attack dice) Loot: animal flesh, pelt", subs: [  
             { name: "Zoid", hp: 8, def: 14, notes: "4 X + madness, mid" }, //Sea creatures that spit volatile fluids and scream, resembles a lobster
             { name: "Wildkin", hp: 10, def: 19, notes: "7 P melee+bld, +1 spd" }, //wild cats, unchaged by evolution
             { name: "Raptor", hp: 12, def: 24, notes: " 8 P melee, grapples, +1 spd" }, //dinosaurs regenerated from fossils by corruption
@@ -351,7 +351,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     E3: { //boss action: Spawn 4 eggs in short range around self. cooldown 1.
-        label: "Nesters", notes: "special: eggs, Loot: animal flesh", subs: [ // eggs have 50% to hatch into swarmer each round, swarmers have 0 armor, 1 HP, -1 dmg, no loot. Eggs can be stomped out as a melee attack or destroyed with aimed shot. 
+        label: "Nesters", notes: "special: eggs, Loot: animal flesh, pelt", subs: [ // eggs have 50% to hatch into swarmer each round, swarmers have 0 armor, 1 HP, -1 dmg, no loot. Eggs can be stomped out as a melee attack or destroyed with aimed shot. 
             { name: "Gator", hp: 10, def: 12, notes: "6 P melee + bleed, grapples" },
             { name: "Bubbler", hp: 12, def: 17, notes: "7 N short, regen 2: disable 1 round by N dmg" }, //giant aggressive lobsters that spew high pressure bubbles
             { name: "Salamander", hp: 14, def: 22, notes: "8 X + burn, short" }, //Giant reptiles that spew fire
@@ -361,7 +361,7 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     E4: { //boss action: Spawn burrow in melee and immediately enter and exit elsewhere. cooldown 1. 
-        label: "Burrowers", notes: "special: burrow, Loot: animal flesh", subs: [//burrowers can enter or exit a burrow once per turn as a free action, all burrows are connected, cannot attack burrowed creatures. Burrows can be stomped out as a melee attack or destroyed with aimed shot.  
+        label: "Burrowers", notes: "special: burrow, Loot: animal flesh, pelt", subs: [//burrowers can enter or exit a burrow once per turn as a free action, all burrows are connected, cannot attack burrowed creatures. Burrows can be stomped out as a melee attack or destroyed with aimed shot.  
             { name: "Silverfish", hp: 10, def: 12, notes: "5 P+R, melee, flies" },//Giant silverfish that fly
             { name: "Wolperting", hp: 12, def: 17, notes: "6 P+psn, melee, grapples" }, //rodents of unusual size
             { name: "Ninetails", hp: 14, def: 22, notes: "2x7 N, melee, +1 spd" }, //foxes with electrified tails
@@ -411,17 +411,17 @@ export const monsterData = { //flies = ignores rubble and has cover vs melee att
         ]
     },
     O3: { //boss action: create toxic zone on self short splash, players inside roll -1 attack dice and are attacked with +1 attack dice. cooldown 1. 
-        label: "Revenants", notes: "special: short splash explosive tiles, +1 spd, Loot: mutant flesh", subs: [ //mutated humans that have become conduits of energy, explosives can be detonated by a melee attack or any aimed shot, and they detonate other explosives in range.  
+        label: "Revenants", notes: "special: short splash explosive tiles, +1 spd, Loot: mutant flesh, 1 serum", subs: [ //reanimated human corpses that have become conduits of energy, explosives can be detonated by a melee attack or any aimed shot, and they detonate other explosives in range.  
             { name: "Lifemarked", hp: 16, def: 4, notes: "5 P+R melee, grapples on 6, 8 X explosives" },
             { name: "Chaosmarked", hp: 18, def: 8, notes: "8 P + madness melee, 9 X explosives" },
-            { name: "Toxinmarked", hp: 20, def: 12, notes: "9 R splash+poison other melee, 10 X explosives" },
+            { name: "Blightmarked", hp: 20, def: 12, notes: "9 R splash+poison other melee, 10 X explosives" },
             { name: "Bloodmarked", hp: 22, def: 16, notes: "10 P splash+bleed other melee, 11 X explosives " },
             { name: "Firemarked", hp: 24, def: 20, notes: "11 X splash+burn other melee, 12 X explosives" },
-            { name: "Voltmarked", hp: 26, def: 24, notes: "12 N splash+shock other melee, 13 X explosives" }
+            { name: "Powermarked", hp: 26, def: 24, notes: "12 N splash+shock other melee, 13 X explosives" }
         ]
     },
     O4: { //boss action: create madness tile within short range 
-        label: "Aberrations", notes: "special: madness tile. regenerate 2 hp per round, Loot: mutant flesh", subs: [ 
+        label: "Aberrations", notes: "special: madness tile. regenerate 2 hp per round, Loot: mutant flesh, 1 serum", subs: [ //creatures that have been mutated far beyond recognition of its original form
             { name: "Fleshling", hp: 6, def: 12, notes: "7 P melee, grapples on 6" }, //a ball of slimy tentacles 
             { name: "Crawler", hp: 8, def: 17, notes: "8 R melee, ignores rubble, +1 spd" }, //giant centipede made out of human arms 
             { name: "Chimaera", hp: 10, def: 22, notes: "9 N/R+shock short, flies" }, //giant flying amalgamation of mouths that spits chemicals
@@ -674,37 +674,37 @@ export const factions = [ // towns have 1d3 guards per player, rolled when gener
         name: "The Metallion", //Militaristic faction that vows to retake the wasteland by building asserting militray dominance. Strong dislike of mutated creatures and the weak. government runs on promotion through contribution towards the goal. secretly lead by a metalmorph that wants to use the alien tech for himself.
         tag: "Armor",
         desc: "Militaristic, hate the weak and tickers (mutants), meritocracy, hateful, max tier scavenger guards",
-        winCon: ["Reach +3 morale, Wipe out the Listeners and 1 other faction, Defeat the Heart of Corruption"]
+        winCon: ["Reach +4 morale, Wipe out the Listeners and 1 other faction, subdue and conquer the Heart of Corruption"]
     },
     {
         name: "Terra Nova", //Demoractic society that uses aptitude testing to allow citizens to contribute the most optimal way towards the revival of society, use historical best practice to improve efficincy and minimize corruption.  Strongly leverage technology and reliance on science. Low emphasis on military, easily manipulated.
         tag: "Meds",
         desc: "Trying to rebuild society with hostorical best practice and science, democracy, weary, max tier android guards",
-        winCon: ["Reach +5 morale, Donate 1 of each pristine tech to the faction, Defeat the Heart of Corruption"]
+        winCon: ["Reach +5 morale, Donate 1000c to the faction, Destroy the Heart of Corruption"]
     },
     {
         name: "The Listeners", //Faction that belives the aliens are benevolent and accept mutation as a gift from the divine, society mostly consists of friendly mutated creatures and those who want to help them. Often require indoctrination/baptism to join, and rules to follow.
         tag: "Water",
         desc: "Simple-life, rescue dregs of society/mutants, worship the aliens, theocracy, friendly, max tier cultist guards",
-        winCon: ["Reach +5 morale, Wipe out The Metallion, fight random enemy faction minions + boss at the Heart of Corruption, Join the Heart and become agents of corruption"]
+        winCon: ["Reach +5 morale, Wipe out The Metallion, defend the Heart of Corruption from random enemy faction tier 6 guards then boss"]
     },
     {
-        name: "The Sundered Republic", //Faction that attempts to rebuild society as it was before.  Uses traditional representative republic government, beaurocratic processes, generally civilized and not violent. Slow to adapt, technologically stunted.
+        name: "Reborn Republic", //Faction that attempts to rebuild society as it was before. Uses traditional representative republic government, beaurocratic processes, generally civilized and not violent, religious based on old religions. Slow to adapt, technologically stunted.
         tag: "Weapons",
-        desc: "Bureaucratic progressive society, republic, weary, max tier scavenger guards",
-        winCon: ["Reach +4 morale, Bring a second faction to +4 morale, Collapse the Golden Path, Defeat the Heart of Corruption"]
+        desc: "Bureaucratic capitalistic society, republic, weary, max tier scavenger guards",
+        winCon: ["Reach +4 morale, Bring a second faction to +4 morale, Collapse the Golden Path, Destroy the Heart of Corruption"]
     },
     {
         name: "The Golden Path",  //A warmongering civilization that uses antiquated brutal diplomacy and enacts a caste system, provides minimal due process for disagreeables. Believe technology is the cause of their downfall and outlaws it.  Strive to conquer the wasteland through force. Strong faction pride.
         tag: "Technology",
         desc: "Communist monarchy, caste system, hateful, max tier cannibal guards",
-        winCon: ["Reach +3 morale, Collapse 3 other factions, Defeat the Heart of Corruption"]
+        winCon: ["Reach +4 morale, Collapse 3 other factions, Destroy the Heart of Corruption"]
     },
     {
         name: "The Alliance", //This faction is splintered groups of settlements that rely on eachother for trade but do not officially unite.  Most unogranized faction, but also most welcoming with no requirements of its members. Every man for himself. Have a strong army. Believe too large a society becomes an easy target for otherworldly Influences, prefer to keep small towns.
         tag: "Rations",
         desc: "Small town commune, anarchy, friendly, max tier scavenger guards",
-        winCon: ["Reach +3 morale, Have 3 other factions at +3 morale, Defeat the Heart of Corruption"]
+        winCon: ["Reach +3 morale, Have 3 other factions at +3 morale, Destroy the Heart of Corruption"]
     }
 ];
 
@@ -780,17 +780,18 @@ export const colLabels = ["1", "2", "3", "4", "5"];
 export const fixedWeights = [1, 2, 2, 1, 3, 6];
 
 export const miscTable = [
-  { name: "Armor Scrap",  effect: "Repair armor, 5c" },
-  { name: "Weapon Scrap",  effect: "Repair weapon, 5c" }, 
-  { name: "Tech Scrap",  effect: "Repair tech, 5c" },
+  { name: "Armor Scrap",  effect: "Repair Armor, 5c" },
+  { name: "Weapon Scrap",  effect: "Repair Weapon, 5c" }, 
+  { name: "Tech Scrap",  effect: "Repair Tech, 5c" },
   { name: "Clean Flesh",  effect: "-1 Hunger, 5c" },    
-  { name: "Animal Flesh",  effect: "-1 Hunger, tainted, 5c" },
-  { name: "Mutant Flesh",  effect: "-1 Hunger, -1 Injury, corrupted, 5c" },
-  { name: "Human Flesh",   effect: "-1 Hunger, addictive, 5c" },
+  { name: "Animal Flesh",  effect: "-1 Hunger, Tainted, 5c" },
+  { name: "Mutant Flesh",  effect: "-1 Hunger, -1 Injury, Corrupted, 5c" },
+  { name: "Human Flesh",   effect: "-1 Hunger, Addictive, 5c" },
   { name: "Eldritch Coin",   effect: "Reroll 1 die from ANY roll except critical successes, 20c" },
   { name: "Eldritch Candle",  effect: "Make a stat roll result a 6 instead of rolling, 30c" },
   { name: "Eldritch Knife",  effect: "Duplicate any item, both copies are blessed and cannot be duplicated, 50c" },
-  { name: "Serum",  effect: "Gain +1 to all stat rolls for 1 day, addictive, 20c" },  
+  { name: "Serum",  effect: "Gain +1 to all stat rolls for 1 day, Corrupted, Addictive, 20c" },  
+  { name: "Pelt",  effect: "Valuable pelts harvested from animals, Bulky, 20c" },    
     
 ];
 
