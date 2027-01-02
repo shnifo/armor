@@ -18,7 +18,7 @@ export const perkData = {
 
     AGILITY: [
         { name: "Specialist", desc: "Deal +1 damage with all attacks using a chosen weapon type." },
-        { name: "Sixth Sense", desc: "When you attempt to sneak or sprint without attacking, you also gain Defend." },
+        { name: "Sixth Sense", desc: "When you attempt to Sneak or Sprint without attacking, you also gain Defend." },
         { name: "Adrenaline Rush", desc: "When you use Resist on a roll and take a result below a 4, regain Resist. " },
         { name: "Gotta Go Fast", desc: "Sprint moves +1 distance and lets you destroy destructible tiles in melee without an action." },
         { name: "Ninja", desc: "You can attempt to Sneak on any terrain and can still move that turn or while Sneaking." },
@@ -90,6 +90,27 @@ export const backgroundData = [
     { name: "Engineer", desc: "Repairing technology takes 1 fewer scrap and does not require a roll." },
     { name: "Tailor", desc: "You can convert any 3 scrap into 2 of another scrap." },
     { name: "Electrician", desc: "You can convert Tech Scraps into Energy Cells and 3 Energy Cells ↔ 2 Energy Cores." }
+];
+
+export const recipeTable = [ //gain a random magazoine on crit scavenge, unlocking the next recipe from that book in order. 
+    { book: "Gunsmith Magazine", recipe: "1 Gun Scrap + gun = auto mod: -1 dmg, can attack twice per action" },
+    { book: "Gunsmith Magazine", recipe: "1 Gun Scrap + gun = scope mod: Use action to aim down scope. next attack while aiming gains +1 dice and +1 range. " },
+    { book: "Gunsmith Magazine", recipe: "1 Armor Scrap + melee/fist = pneumatic mod: +2 dmg, 2 turn cooldown" },
+    { book: "Gunsmith Magazine", recipe: "1 Tech Scrap + weapon = Underclock mod: -1 dmg, get an aimed shot on a 5." },
+    { book: "Gunsmith Magazine", recipe: "1 Tech Scrap + weapon = Overclock mod: +1 dmg, cannot get aimed shots except from crits. " },
+    { book: "Gunsmith Magazine", recipe: "1 Armor Scrap + gun + melee/fist = gunblade mod: -1 dmg to both, combine weapons, can attack with both weapons in same action" },
+    { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 Armor Scrap = 1 molatov: 9 X Splash+burn, mid, STR, 25c" },
+    { book: "Apocalypse Cookbook", recipe: "1 fuel + 3 water/rations = 3 cleaner water/rations (Corrupted > tainted > clean)" },
+    { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 animal flesh = 1 stimpak" },
+    { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 mutant flesh = 1 ambrosia" },
+    { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 human flesh = 1 adrenaline" },
+    { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 serum  = 1 panacea: -1 to all statuses, addictive, 30c" },
+    { book: "Tinker's Digest", recipe: "Pristine Autojacker + 1 of each scrap = Harness: adds 3 item slots, does not take up inventory slot, 50c" },
+    { book: "Tinker's Digest", recipe: "Pristine Hackerator + 1 of each scrap = Scouter: before initiative, learn weapon+armor of 1 enemy, or search any tile to short range, bulky, 50c"},
+    { book: "Tinker's Digest", recipe: "Pristine Hammerator + 1 of each scrap = Helmet: +1 all defense, bulky, 50c" },
+    { book: "Tinker's Digest", recipe: "Pristine Generator + 1 of each scrap = Stabilizer: +10 max HP, bulky, 50c" },
+    { book: "Tinker's Digest", recipe: "Pristine Breatherator + 1 of each scrap = Regulator: heal 10% HP when sleeping, bulky, 50c" },
+    { book: "Tinker's Digest", recipe: "Pristine Illuminator + 1 of each scrap = Targeter: +1 dmg with weapons, bulky, 50c" }
 ];
 
 /// ARMOR & WEAPONS ///
@@ -199,27 +220,6 @@ export /* crit = roll from chosen weapon type and then roll augmented effect. Au
         [99, "Firecracker", "11 X", "-", "melee", "END", "150c"]]
     };
 
-export const recipeTable = [ //gain a random magazoine on crit scavenge, unlocking the next recipe from that book in order. 
-    { book: "Gunsmith Magazine", recipe: "1 Gun Scrap + gun = auto mod: -1 dmg, can attack twice per action" },
-    { book: "Gunsmith Magazine", recipe: "1 Gun Scrap + gun = scope mod: Use action to aim down scope. next attack while aiming gains +1 dice and +1 range. " },
-    { book: "Gunsmith Magazine", recipe: "1 Armor Scrap + melee/fist = pneumatic mod: +2 dmg, 2 turn cooldown" },
-    { book: "Gunsmith Magazine", recipe: "1 Tech Scrap + weapon = Underclock mod: -1 dmg, get an aimed shot on a 5." },
-    { book: "Gunsmith Magazine", recipe: "1 Tech Scrap + weapon = Overclock mod: +1 dmg, cannot get aimed shots except from crits. " },
-    { book: "Gunsmith Magazine", recipe: "1 Armor Scrap + gun + melee/fist = gunblade mod: -1 dmg to both, combine weapons, can attack with both weapons in same action" },
-    { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 Armor Scrap = 1 molatov: 9 X Splash+burn, mid, STR, 25c" },
-    { book: "Apocalypse Cookbook", recipe: "1 fuel + 3 water/rations = 3 cleaner water/rations (Corrupted > tainted > clean)" },
-    { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 animal flesh = 1 stimpak" },
-    { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 mutant flesh = 1 ambrosia" },
-    { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 human flesh = 1 adrenaline" },
-    { book: "Apocalypse Cookbook", recipe: "1 fuel + 1 serum  = 1 panacea: -1 to all statuses, addictive, 30c" },
-    { book: "Tinker's Digest", recipe: "Pristine Autojacker + 1 of each scrap = Harness: adds 3 item slots, does not take up inventory slot, 50c" },
-    { book: "Tinker's Digest", recipe: "Pristine Hackerator + 1 of each scrap = Scouter: before initiative, learn weapon+armor of 1 enemy, or search any tile to short range, bulky, 50c"},
-    { book: "Tinker's Digest", recipe: "Pristine Hammerator + 1 of each scrap = Helmet: +1 all defense, bulky, 50c" },
-    { book: "Tinker's Digest", recipe: "Pristine Generator + 1 of each scrap = Stabilizer: +10 max HP, bulky, 50c" },
-    { book: "Tinker's Digest", recipe: "Pristine Breatherator + 1 of each scrap = Regulator: heal 10% HP when sleeping, bulky, 50c" },
-    { book: "Tinker's Digest", recipe: "Pristine Illuminator + 1 of each scrap = Targeter: +1 dmg with weapons, bulky, 50c" }
-];
-
 export const ammoTable = [ // crit = get ammo of your choice (random grenade tier) and find 1 eldritch knife (pointed tooth with a fleshy handle shaped into a knife)
     { type: "Small Rounds", roll: "1d6+6", cost: 5 }, 
     { type: "Energy Cells", roll: "1d6+4", cost: 10 },  
@@ -248,7 +248,7 @@ export const plants = [ // "Generates a resource every time you level up",
     {name: "Radovera", effect: "Generates 3 bandage on level up, bulky, 100c"},
     {name: "Agaroot", effect: "Generates 3 resin on level up, bulky, 100c"},
     {name: "Tobacoca", effect: "Generates 3 adrenaline on level up, bulky, 100c"}
-    ];
+];
 
 export const medTable = [ //crit = find chosen med and also find 2d3 Serum (+1 to all rolls for 1 day, addictive, 30c)
     { name: "Bandage", effect: "-1 Injury, +10% HP, 10c" }, //a medicated bandage that promotes healing of minor injuries
@@ -295,7 +295,7 @@ export const RuinsTable = { // abundant = +1 to roll, +1 reroll, and no multi-sc
     13: "Bunker: Scavenged items are pristine.",
     14: "Campground: Contains a map to buried treasure 3 random hexes away containing a treasure chest with 3d6*20c.",
     15: "University: Gain a random perk book. Read instead of sleeping/scavenging 3 times to gain that perk, bulky, 100c. ",
-    16: "Factory: Contains a random heavy multitech (functions as two techs combined)",
+    16: "Factory: Contains a random multitech (heavy, functions as two techs combined)",
     21: "Museum: Contains a random artifact you don't have.",
     22: "Armory: Scavenging armor is abundant.",
     23: "Park: Contains a random large plant. (heavy, +2 yield).",
@@ -325,7 +325,7 @@ export const RuinsTable = { // abundant = +1 to roll, +1 reroll, and no multi-sc
     63: "Hotel: Sleeping here grants 'Well Rested' and refreshes all Influence.",
     64: "Construction Yard: Copies the effect of any ruins you have encountered.",
     65: "Brewery: Scavenging water is abundant.",
-    66: "Church: No battle. Friendly cultist merchant with 2 max tier cultist guards sells 3 of each eldritch item."
+    66: "Church: No battle. Friendly cultist merchant with 2 max tier cultist guards sells a roll of each eldritch item."
 };
 
 // === Monster Data ===
